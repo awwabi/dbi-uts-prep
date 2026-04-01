@@ -1,0 +1,119 @@
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  LAB 8: COMPLEX TABLE (Rowspan + Colspan Combined)         ║
+║  Topic: Advanced table layout                               ║
+║                                                              ║
+║  LEARNING OBJECTIVES:                                        ║
+║  - Combine rowspan and colspan in a single table            ║
+║  - Create complex data layouts for real-world scenarios     ║
+║  - Build a complete product catalog table for TechShop      ║
+║                                                              ║
+║  PREREQUISITE:                                               ║
+║  Complete Labs 5, 6, and 7 first!                           ║
+║                                                              ║
+║  INSTRUCTIONS:                                               ║
+║  Complete all TODOs. This lab combines everything you       ║
+║  learned about tables. Take your time!                      ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TechShop - Complete Product Catalog</title>
+</head>
+<body>
+
+    <h1>TechShop - Complete Product Catalog</h1>
+
+    <!-- TODO 1: Create a product catalog table with BOTH rowspan and colspan.
+         This is the most complex table you've built so far!
+
+         STRUCTURE:
+
+         Row 1 (Main Header):
+         | Category (rowspan=2) | Product Info (colspan=2) | Pricing & Stock (colspan=2) | Rating |
+
+         Row 2 (Sub Header):
+         | [merged by rowspan] | Product Name | Description | Price | Stock | [merged by rowspan] |
+
+         Data:
+         Accessories (rowspan=3):
+           Wireless Mouse     | Optical, 2.4GHz      | Rp 350.000   | 150 | ★★★★☆
+           USB-C Hub          | 7-in-1, HDMI+USB 3.0 | Rp 450.000   | 200 | ★★★★☆
+           Mousepad XL        | Extended, 900x400mm  | Rp 120.000   | 300 | ★★★☆☆
+
+         Audio (rowspan=2):
+           Earbuds Pro        | ANC, 30hr battery    | Rp 1.500.000 | 80  | ★★★★★
+           Bluetooth Speaker  | 20W, waterproof      | Rp 750.000   | 45  | ★★★★☆
+
+         Displays (rowspan=2):
+           Monitor 27" FHD    | IPS, 75Hz            | Rp 2.800.000 | 25  | ★★★★★
+           Monitor 32" 4K     | IPS, 144Hz           | Rp 5.500.000 | 15  | ★★★★★
+
+         Bottom row (Total):
+         | TOTAL (colspan=3) | Total Products: 7 (colspan=2) | Avg: ★★★★☆ |
+
+         HINT: Draw this on paper first! Count your cells carefully.
+         - Row 1 has: 1 (rowspan) + 2 (colspan) + 2 (colspan) + 1 = 4 <th> elements
+         - Row 2 has: 0 (merged) + 1 + 1 + 1 + 1 + 0 (merged) = 4 <th> elements
+         - Data rows: remove cells that are merged by rowspan above
+         - Last row: use colspan to merge cells -->
+
+    <h2>TODO 1: Full Product Catalog</h2>
+    <table border="1" cellpadding="8" cellspacing="0">
+        <!-- Build this complex table -->
+        <!-- Take it step by step:
+             1. Write the two header rows first
+             2. Add Accessories rows (remember rowspan=3)
+             3. Add Audio rows (remember rowspan=2)
+             4. Add Displays rows (remember rowspan=2)
+             5. Add the Total row with colspan -->
+    </table>
+
+    <hr>
+
+    <!-- TODO 2: Create a class schedule table.
+         Use rowspan for classes that span multiple time slots
+         and colspan for merged days.
+
+         Header: | Time       | Monday | Tuesday | Wednesday | Thursday | Friday |
+
+         Data:
+         08:00-09:40  | Web Programming (colspan=2) | Database (colspan=2) | -
+         10:00-11:40  | - | Web Programming | - | Software Eng (colspan=2)
+         13:00-14:40  | Math (rowspan=2) | - | Math (rowspan=2) | - | -
+         15:00-16:40  | [merged] | OS | [merged] | Network | AI
+
+         HINT: This is tricky! Draw it on paper first.
+         The "Math" cells span 2 time slots on Mon and Wed.
+         The cells below them in the 15:00-16:40 row must be removed. -->
+
+    <h2>TODO 2: Class Schedule Table</h2>
+    <table border="1" cellpadding="8" cellspacing="0">
+        <!-- Build the class schedule here -->
+    </table>
+
+    <!--
+    ╔══════════════════════════════════════════════════════╗
+    ║  EXPLORATION CHALLENGES                              ║
+    ╠══════════════════════════════════════════════════════╣
+    ║  1. What's the maximum complexity table you can      ║
+    ║     build? Try creating a 3-level header with        ║
+    ║     both rowspan and colspan.                        ║
+    ║  2. Research: Why do modern websites rarely use      ║
+    ║     complex tables for layout? What replaced them?   ║
+    ║  3. When IS it appropriate to use a complex HTML    ║
+    ║     table? Name 3 good use cases.                    ║
+    ║  4. Create a pricing comparison table for 3 phone   ║
+    ║     plans (Basic, Pro, Enterprise) with features    ║
+    ║     compared side by side.                           ║
+    ╚══════════════════════════════════════════════════════╝
+    -->
+
+    <script src="checks.js"></script>
+    <script src="../../nav.js"></script>
+    <script src="../../correction.js"></script>
+</body>
+</html>

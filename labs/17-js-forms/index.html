@@ -1,0 +1,295 @@
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  LAB 17: JAVASCRIPT FORM HANDLING                           ║
+║  Topic: Form validation and dynamic form interaction         ║
+║                                                              ║
+║  LEARNING OBJECTIVES:                                        ║
+║  - Prevent default form submission                           ║
+║  - Read form input values with JavaScript                    ║
+║  - Validate form data programmatically                      ║
+║  - Show custom error messages                                ║
+║  - Calculate order totals dynamically                        ║
+║                                                              ║
+║  INSTRUCTIONS:                                               ║
+║  Complete all TODOs. The form HTML is provided;              ║
+║  focus on writing the JavaScript logic.                      ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TechShop - Smart Order Form</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px; max-width: 600px; margin: auto; }
+        h1 { color: #2c3e50; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; color: #2c3e50; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #3498db; }
+        .error { color: #e74c3c; font-size: 12px; margin-top: 3px; display: none; }
+        .input-error { border-color: #e74c3c !important; }
+        .input-success { border-color: #27ae60 !important; }
+        .order-summary {
+            background: white; padding: 20px; border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-top: 20px;
+        }
+        .order-summary h2 { color: #2c3e50; margin-bottom: 15px; }
+        .summary-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }
+        .summary-total { font-weight: bold; font-size: 18px; color: #2c3e50; }
+        .btn { padding: 12px 24px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin-top: 15px; }
+        .btn-submit { background: #27ae60; color: white; width: 100%; }
+        .btn-submit:hover { background: #219a52; }
+        .btn-submit:disabled { background: #999; cursor: not-allowed; }
+        .checkbox-group { display: flex; flex-wrap: wrap; gap: 15px; }
+        .checkbox-group label { display: flex; align-items: center; font-weight: normal; }
+        .checkbox-group input { width: auto; }
+        #result-message { padding: 15px; border-radius: 8px; margin-top: 15px; display: none; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+    </style>
+</head>
+<body>
+
+    <h1>TechShop - Place Your Order</h1>
+
+    <form id="order-form">
+        <div class="form-group">
+            <label for="customer-name">Full Name *</label>
+            <input type="text" id="customer-name" placeholder="Enter your full name">
+            <div class="error" id="name-error">Name must be at least 3 characters</div>
+        </div>
+
+        <div class="form-group">
+            <label for="customer-email">Email *</label>
+            <input type="email" id="customer-email" placeholder="email@example.com">
+            <div class="error" id="email-error">Please enter a valid email address</div>
+        </div>
+
+        <div class="form-group">
+            <label for="product">Product *</label>
+            <select id="product">
+                <option value="">-- Select a Product --</option>
+                <option value="350000" data-name="Wireless Mouse">Wireless Mouse - Rp 350.000</option>
+                <option value="850000" data-name="Mechanical Keyboard">Mechanical Keyboard - Rp 850.000</option>
+                <option value="450000" data-name="USB-C Hub">USB-C Hub - Rp 450.000</option>
+                <option value="2800000" data-name="Monitor 27&quot; FHD">Monitor 27" FHD - Rp 2.800.000</option>
+                <option value="1500000" data-name="Earbuds Pro">Earbuds Pro - Rp 1.500.000</option>
+                <option value="750000" data-name="Bluetooth Speaker">Bluetooth Speaker - Rp 750.000</option>
+            </select>
+            <div class="error" id="product-error">Please select a product</div>
+        </div>
+
+        <div class="form-group">
+            <label for="quantity">Quantity *</label>
+            <input type="number" id="quantity" min="1" max="99" value="1">
+            <div class="error" id="quantity-error">Quantity must be between 1 and 99</div>
+        </div>
+
+        <div class="form-group">
+            <label for="coupon">Coupon Code</label>
+            <input type="text" id="coupon" placeholder="Enter coupon code (try: DISKON10 or DISKON20)">
+            <div class="error" id="coupon-error">Invalid coupon code</div>
+        </div>
+
+        <div class="form-group">
+            <label>Add-on Services</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" id="gift-wrap" value="15000"> Gift Wrapping (+Rp 15.000)</label>
+                <label><input type="checkbox" id="insurance" value="10000"> Insurance (+Rp 10.000)</label>
+                <label><input type="checkbox" id="warranty" value="100000"> Extended Warranty (+Rp 100.000)</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="shipping">Shipping Method *</label>
+            <select id="shipping">
+                <option value="0">Regular (Free, 3-5 days)</option>
+                <option value="25000">Express (+Rp 25.000, 1-2 days)</option>
+                <option value="50000">Same Day (+Rp 50.000)</option>
+            </select>
+        </div>
+
+        <!-- ORDER SUMMARY (updated by JavaScript) -->
+        <div class="order-summary">
+            <h2>Order Summary</h2>
+            <div class="summary-row">
+                <span>Product:</span>
+                <span id="summary-product">-</span>
+            </div>
+            <div class="summary-row">
+                <span>Price per unit:</span>
+                <span id="summary-price">Rp 0</span>
+            </div>
+            <div class="summary-row">
+                <span>Quantity:</span>
+                <span id="summary-qty">0</span>
+            </div>
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span id="summary-subtotal">Rp 0</span>
+            </div>
+            <div class="summary-row">
+                <span>Discount:</span>
+                <span id="summary-discount">Rp 0</span>
+            </div>
+            <div class="summary-row">
+                <span>Add-ons:</span>
+                <span id="summary-addons">Rp 0</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping:</span>
+                <span id="summary-shipping">Rp 0</span>
+            </div>
+            <div class="summary-row summary-total">
+                <span>TOTAL:</span>
+                <span id="summary-total">Rp 0</span>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-submit">Place Order</button>
+    </form>
+
+    <div id="result-message"></div>
+
+    <script>
+        // ═══════════════════════════════════════════════
+        // COUPON DATA
+        // ═══════════════════════════════════════════════
+
+        const coupons = {
+            "DISKON10": { discount: 0.10, description: "10% off" },
+            "DISKON20": { discount: 0.20, description: "20% off" },
+            "TECHSHOP": { discount: 0.15, description: "15% off" },
+        };
+
+        // ═══════════════════════════════════════════════
+        // DOM ELEMENTS
+        // ═══════════════════════════════════════════════
+
+        // TODO 1: Get references to all form elements:
+        // - form (id: "order-form")
+        // - nameInput, emailInput, productSelect, quantityInput
+        // - couponInput, shippingSelect
+        // - giftWrap, insurance, warranty (checkboxes)
+        // - All summary display elements
+
+        // ═══════════════════════════════════════════════
+        // FORMAT HELPER
+        // ═══════════════════════════════════════════════
+
+        // TODO 2: Create formatRupiah(amount) function
+
+        // ═══════════════════════════════════════════════
+        // CALCULATION FUNCTIONS
+        // ═══════════════════════════════════════════════
+
+        // TODO 3: Create a function calculateOrder() that returns an object:
+        // {
+        //   productName: string,
+        //   unitPrice: number,
+        //   quantity: number,
+        //   subtotal: number,
+        //   discountPercent: number (0-100),
+        //   discountAmount: number,
+        //   addonsTotal: number,
+        //   shippingCost: number,
+        //   total: number
+        // }
+        // Read all values from the form inputs to calculate this!
+
+        // ═══════════════════════════════════════════════
+        // UPDATE SUMMARY DISPLAY
+        // ═══════════════════════════════════════════════
+
+        // TODO 4: Create a function updateSummary() that:
+        // - Calls calculateOrder() to get the order data
+        // - Updates all summary display elements with formatted values
+        // - Shows the discount description if a coupon is applied
+
+        // TODO 5: Add event listeners to update the summary WHENEVER
+        // any input changes:
+        // - product, quantity, coupon, shipping → 'change' event
+        // - all checkboxes → 'change' event
+        // - coupon → also 'input' event for real-time updates
+
+        // ═══════════════════════════════════════════════
+        // VALIDATION FUNCTIONS
+        // ═══════════════════════════════════════════════
+
+        // TODO 6: Create a function showError(inputEl, errorEl) that:
+        // - Adds "input-error" class to the input
+        // - Removes "input-success" class from the input
+        // - Sets display of error element to "block"
+
+        // TODO 7: Create a function showSuccess(inputEl, errorEl) that:
+        // - Removes "input-error" class from the input
+        // - Adds "input-success" class to the input
+        // - Sets display of error element to "none"
+
+        // TODO 8: Create a function validateName() that:
+        // - Returns true if name is at least 3 characters
+        // - Calls showError or showSuccess accordingly
+
+        // TODO 9: Create a function validateEmail() that:
+        // - Returns true if email contains "@" and "."
+        // - Calls showError or showSuccess accordingly
+
+        // TODO 10: Create a function validateQuantity() that:
+        // - Returns true if quantity is between 1 and 99
+
+        // TODO 11: Create a function validateCoupon() that:
+        // - Returns true if coupon is empty OR if it's a valid coupon code
+        // - Calls showError or showSuccess accordingly
+
+        // TODO 12: Add real-time validation:
+        // - nameInput → 'input' event → validateName()
+        // - emailInput → 'input' event → validateEmail()
+        // - quantityInput → 'input' event → validateQuantity()
+        // - couponInput → 'input' event → validateCoupon()
+
+        // ═══════════════════════════════════════════════
+        // FORM SUBMISSION
+        // ═══════════════════════════════════════════════
+
+        // TODO 13: Add a 'submit' event listener to the form that:
+        // - Prevents default form submission (event.preventDefault())
+        // - Runs ALL validations
+        // - If any validation fails, shows an alert "Please fix the errors above"
+        // - If all pass, shows a success message in #result-message:
+        //   "Order placed successfully! [Customer Name], your order for
+        //    [Quantity] x [Product Name] totals Rp [Total].
+        //    Thank you for shopping at TechShop!"
+        // - Also clear the form after successful submission
+
+    </script>
+
+    <!--
+    ╔══════════════════════════════════════════════════════╗
+    ║  EXPLORATION CHALLENGES                              ║
+    ╠══════════════════════════════════════════════════════╣
+    ║  1. Add a "Confirm Password" field and validate     ║
+    ║     that it matches the password (you'll need to    ║
+    ║     add a password field too).                       ║
+    ║  2. Show the discount amount in GREEN when a valid  ║
+    ║     coupon is applied.                               ║
+    ║  3. Add a progress bar that fills up as the user    ║
+    ║     completes each form field.                       ║
+    ║  4. Disable the "Place Order" button until all      ║
+    ║     required fields are valid.                      ║
+    ║  5. Add a "Save for Later" button that stores the   ║
+    ║     form data in localStorage and restores it when   ║
+    ║     the page loads.                                  ║
+    ║  6. Research: What is the Constraint Validation API? ║
+    ║     Try using input.validity.valid and               ║
+    ║     input.setCustomValidity().                       ║
+    ╚══════════════════════════════════════════════════════╝
+    -->
+
+    <script src="checks.js"></script>
+    <script src="../../nav.js"></script>
+    <script src="../../correction.js"></script>
+
+</body>
+</html>

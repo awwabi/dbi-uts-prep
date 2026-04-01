@@ -1,0 +1,392 @@
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  LAB 14: CSS LAYOUT WITH FLEXBOX                            ║
+║  Topic: Flexbox layout for product catalog                  ║
+║                                                              ║
+║  LEARNING OBJECTIVES:                                        ║
+║  - Use Flexbox for horizontal and vertical layouts           ║
+#  - Understand flex container vs flex items                   ║
+║  - Create a responsive product grid                          ║
+║  - Style a complete page layout (header, nav, main, footer) ║
+║                                                              ║
+║  INSTRUCTIONS:                                               ║
+║  Complete all TODOs in the <style> tag.                     ║
+║  Watch how flexbox transforms the layout!                    ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TechShop - Flexbox Layout</title>
+
+    <style>
+        /* RESET: Remove default browser styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f0f2f5;
+            color: #333;
+        }
+
+        /* ═══════════════════════════════════════════════
+           SECTION 1: PAGE LAYOUT
+           ═══════════════════════════════════════════════ */
+
+        /* TODO 1: Style the header:
+           - Background: #2c3e50
+           - Color: white
+           - Padding: 15px 20px
+           - Display: flex
+           - Justify content: space-between
+           - Align items: center
+           This creates a header with logo on left, nav on right */
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* TODO 2: Style the nav element inside header:
+           - Display: flex
+           - Gap: 20px */
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* ═══════════════════════════════════════════════
+           SECTION 2: PRODUCT GRID
+           ═══════════════════════════════════════════════ */
+
+        /* TODO 3: Style the product container:
+           - Display: flex
+           - Flex wrap: wrap
+           - Gap: 20px
+           - Padding: 20px
+           - Justify content: flex-start
+           This creates a flexible grid of product cards! */
+
+        /* TODO 4: Style the product card:
+           - Background: white
+           - Border radius: 8px
+           - Width: 250px (NOT percentage yet)
+           - Box shadow: 0 2px 8px rgba(0,0,0,0.1)
+           - Overflow: hidden
+           - Display: flex
+           - Flex direction: column */
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .product-info {
+            padding: 15px;
+            /* TODO 5: Make this take up remaining space
+               - Flex grow: 1
+               - Display: flex
+               - Flex direction: column
+               - Justify content: space-between */
+
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .product-desc {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        /* TODO 6: Style the price section:
+           - Display: flex
+           - Justify content: space-between
+           - Align items: center
+           - Margin top: auto (pushes to bottom of card) */
+
+        .price-current {
+            font-size: 18px;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        .price-old {
+            font-size: 13px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .btn-add {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .btn-add:hover {
+            background: #2980b9;
+        }
+
+        /* ═══════════════════════════════════════════════
+           SECTION 3: FILTER BAR
+           ═══════════════════════════════════════════════ */
+
+        /* TODO 7: Style the filter bar:
+           - Background: white
+           - Padding: 15px 20px
+           - Display: flex
+           - Gap: 10px
+           - Align items: center
+           - Margin: 20px
+           - Border radius: 8px
+           - Box shadow: 0 1px 3px rgba(0,0,0,0.1) */
+
+        .filter-label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .filter-btn {
+            padding: 6px 14px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+
+        /* ═══════════════════════════════════════════════
+           SECTION 4: FOOTER
+           ═══════════════════════════════════════════════ */
+
+        /* TODO 8: Style the footer:
+           - Background: #2c3e50
+           - Color: white
+           - Text align: center
+           - Padding: 20px
+           - Margin top: 30px */
+
+        .footer-content {
+            /* TODO 9: Display flex to arrange footer sections
+               - Display: flex
+               - Justify content: space-around
+               - Flex wrap: wrap
+               - Gap: 20px */
+
+        }
+
+        .footer-section h4 {
+            margin-bottom: 10px;
+            color: #3498db;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">TechShop</div>
+        <nav>
+            <a href="#" class="nav-link">Home</a>
+            <a href="#" class="nav-link">Products</a>
+            <a href="#" class="nav-link">Categories</a>
+            <a href="#" class="nav-link">About</a>
+            <a href="#" class="nav-link">Contact</a>
+        </nav>
+    </header>
+
+    <div class="filter-bar">
+        <span class="filter-label">Filter:</span>
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Accessories</button>
+        <button class="filter-btn">Audio</button>
+        <button class="filter-btn">Displays</button>
+        <button class="filter-btn">Storage</button>
+    </div>
+
+    <div class="product-container">
+
+        <div class="product-card">
+            <div class="product-image">[Product Image]</div>
+            <div class="product-info">
+                <div>
+                    <div class="product-title">Wireless Mouse</div>
+                    <div class="product-desc">Optical sensor, 2.4GHz, ergonomic design</div>
+                </div>
+                <div class="price-section">
+                    <div>
+                        <span class="price-current">Rp 350.000</span>
+                        <span class="price-old">Rp 450.000</span>
+                    </div>
+                    <button class="btn-add">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">[Product Image]</div>
+            <div class="product-info">
+                <div>
+                    <div class="product-title">Mechanical Keyboard</div>
+                    <div class="product-desc">RGB backlit, blue switches, full-size</div>
+                </div>
+                <div class="price-section">
+                    <div>
+                        <span class="price-current">Rp 850.000</span>
+                    </div>
+                    <button class="btn-add">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">[Product Image]</div>
+            <div class="product-info">
+                <div>
+                    <div class="product-title">USB-C Hub</div>
+                    <div class="product-desc">7-in-1, HDMI, USB 3.0, SD reader</div>
+                </div>
+                <div class="price-section">
+                    <div>
+                        <span class="price-current">Rp 450.000</span>
+                    </div>
+                    <button class="btn-add">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">[Product Image]</div>
+            <div class="product-info">
+                <div>
+                    <div class="product-title">Monitor 27" FHD</div>
+                    <div class="product-desc">IPS panel, 75Hz, HDMI + DisplayPort</div>
+                </div>
+                <div class="price-section">
+                    <div>
+                        <span class="price-current">Rp 2.800.000</span>
+                        <span class="price-old">Rp 3.200.000</span>
+                    </div>
+                    <button class="btn-add">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">[Product Image]</div>
+            <div class="product-info">
+                <div>
+                    <div class="product-title">Earbuds Pro</div>
+                    <div class="product-desc">Active Noise Cancelling, 30hr battery</div>
+                </div>
+                <div class="price-section">
+                    <div>
+                        <span class="price-current">Rp 1.500.000</span>
+                    </div>
+                    <button class="btn-add">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">[Product Image]</div>
+            <div class="product-info">
+                <div>
+                    <div class="product-title">Bluetooth Speaker</div>
+                    <div class="product-desc">20W output, waterproof IPX7</div>
+                </div>
+                <div class="price-section">
+                    <div>
+                        <span class="price-current">Rp 750.000</span>
+                    </div>
+                    <button class="btn-add">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About TechShop</h4>
+                <p>Your trusted tech partner since 2020</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: support@techshop.com</p>
+                <p>Phone: (021) 1234-5678</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <p>Facebook | Instagram | Twitter</p>
+            </div>
+        </div>
+        <p style="margin-top: 15px;">&copy; 2026 TechShop. All rights reserved.</p>
+    </footer>
+
+    <!--
+    ╔══════════════════════════════════════════════════════╗
+    ║  EXPLORATION CHALLENGES                              ║
+    ╠══════════════════════════════════════════════════════╣
+    ║  1. Change product-card width to a percentage      ║
+    ║     (e.g., calc(33.33% - 14px)). How does the      ║
+    ║     layout change?                                  ║
+    ║  2. Resize your browser window. Do the cards       ║
+    ║     rearrange automatically? Why? (Hint: flex-wrap)║
+    ║  3. Add align-items: center to the product         ║
+    ║     container. What changes?                        ║
+    ║  4. Research: What is CSS Grid? How is it           ║
+    ║     different from Flexbox?                         ║
+    ║  5. Try justify-content: center instead of          ║
+    ║     flex-start. What happens when the window is    ║
+    ║     wider than the cards?                           ║
+    ║  6. Add a media query:                              ║
+    ║     @media (max-width: 600px) {                    ║
+    ║         .product-card { width: 100%; }             ║
+    ║         header { flex-direction: column; }         ║
+    ║     }                                              ║
+    ║     Resize to see the mobile layout!               ║
+    ╚══════════════════════════════════════════════════════╝
+    -->
+
+    <script src="checks.js"></script>
+    <script src="../../nav.js"></script>
+    <script src="../../correction.js"></script>
+</body>
+</html>

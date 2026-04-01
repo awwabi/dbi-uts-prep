@@ -1,0 +1,113 @@
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  LAB 3: STATIC VS DYNAMIC WEBSITES                          ║
+║  Topic: Understanding the difference                        ║
+║                                                              ║
+║  LEARNING OBJECTIVES:                                        ║
+║  - Understand what makes a website "static" vs "dynamic"   ║
+║  - Build a static product page (content is hardcoded)      ║
+║  - See how a dynamic page would differ (preview)           ║
+║  - Understand when to use each approach                    ║
+║                                                              ║
+║  THIS IS THE STATIC VERSION                                  ║
+║  Compare with: 04-links-and-images/index.html (next lab)   ║
+║                                                              ║
+║  INSTRUCTIONS:                                               ║
+║  Complete all TODOs. This page shows hardcoded product      ║
+║  data - everything is written directly in HTML.             ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TechShop - Products (Static)</title>
+</head>
+<body>
+
+    <h1>TechShop - Product Catalog</h1>
+    <p><em>This is a <strong>static</strong> page. All product data is hardcoded in HTML.</em></p>
+
+    <!--
+        THINK ABOUT IT:
+        If we have 100 products, we would need to write 100 blocks of HTML.
+        If a price changes, we must edit the HTML file manually.
+        This is the limitation of static websites for data-driven content.
+    -->
+
+    <h2>Our Products</h2>
+
+    <!-- TODO 1: Create a product card using the structure below.
+         Each product has: name, price, description, and a "badge" if on sale.
+         Complete the product info for "Wireless Mouse" -->
+
+    <div>
+        <h3>Wireless Mouse</h3>
+        <!-- TODO 1a: Add the price as a paragraph, e.g. <p>Price: Rp 350.000</p> -->
+
+        <!-- TODO 1b: Add a description paragraph -->
+
+        <!-- TODO 1c: Add a paragraph that says "Status: In Stock" -->
+    </div>
+
+    <hr>
+
+    <!-- TODO 2: Create another product card for "Mechanical Keyboard"
+         Price: Rp 850.000
+         Description: RGB backlit mechanical keyboard with blue switches
+         Status: On Sale! (use <strong> for emphasis) -->
+
+    <div>
+        <h3>Mechanical Keyboard</h3>
+        <!-- Complete this product card -->
+    </div>
+
+    <hr>
+
+    <!-- TODO 3: Create another product card for "USB-C Hub"
+         Price: Rp 450.000
+         Description: 7-in-1 USB-C hub with HDMI, USB 3.0, and SD card reader
+         Status: In Stock -->
+
+    <div>
+        <h3>USB-C Hub</h3>
+        <!-- Complete this product card -->
+    </div>
+
+    <hr>
+
+    <h2>Static vs Dynamic - Key Differences</h2>
+
+    <!-- TODO 4: Create a comparison using a description list (dl):
+         - Static Website → Content is fixed, same for every visitor
+         - Dynamic Website → Content can change based on user, time, or database
+         - HTML → The language for static pages
+         - JavaScript → Adds interactivity (a step toward dynamic pages) -->
+
+    <dl>
+        <!-- Complete this description list -->
+    </dl>
+
+    <!--
+    ╔══════════════════════════════════════════════════════╗
+    ║  EXPLORATION CHALLENGES                              ║
+    ╠══════════════════════════════════════════════════════╣
+    ║  1. Add 3 more product cards. Notice how repetitive  ║
+    ║     it gets? This is why dynamic websites exist!     ║
+    ║  2. If the price of every product increased by 10%,  ║
+    ║     how many places would you need to edit?          ║
+    ║  3. Research: Name 3 popular dynamic websites and   ║
+    ║     explain WHY they need to be dynamic.             ║
+    ║  4. Can a static website use CSS and JavaScript?     ║
+    ║     What makes it "static" then?                     ║
+    ║  5. Think about this: Is Wikipedia static or         ║
+    ║     dynamic? How about a simple personal blog?       ║
+    ╚══════════════════════════════════════════════════════╝
+    -->
+
+    <script src="checks.js"></script>
+    <script src="../../nav.js"></script>
+    <script src="../../correction.js"></script>
+</body>
+</html>

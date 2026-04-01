@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechShop - Learning Lab</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        /* ── Header ─────────────────────────────────── */
+        .header {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            color: #fff;
+            padding: 24px 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .header-icon svg { width: 24px; height: 24px; }
+
+        .header h1 { font-size: 22px; font-weight: 700; }
+        .header p { font-size: 13px; color: #94a3b8; margin-top: 2px; }
+
+        /* ── Layout ─────────────────────────────────── */
+        .container {
+            max-width: 900px;
+            margin: 32px auto;
+            padding: 0 24px;
+        }
+
+        /* ── Progress ───────────────────────────────── */
+        .progress-bar {
+            background: #e2e8f0;
+            border-radius: 6px;
+            height: 8px;
+            margin-bottom: 28px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 6px;
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        /* ── Group ──────────────────────────────────── */
+        .group {
+            margin-bottom: 28px;
+        }
+
+        .group-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #64748b;
+            padding: 0 4px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 8px;
+        }
+
+        .group-items {
+            display: grid;
+            gap: 6px;
+        }
+
+        /* ── Lab Card ───────────────────────────────── */
+        .lab-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            background: #fff;
+            border-radius: 10px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.15s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .lab-card:hover {
+            border-color: #818cf8;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .lab-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: #6366f1;
+            flex-shrink: 0;
+        }
+
+        .lab-card:hover .lab-num {
+            background: #6366f1;
+            color: #fff;
+        }
+
+        .lab-info { flex: 1; min-width: 0; }
+
+        .lab-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .lab-subtitle {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 1px;
+        }
+
+        .lab-arrow {
+            color: #cbd5e1;
+            flex-shrink: 0;
+            transition: color 0.15s;
+        }
+
+        .lab-card:hover .lab-arrow { color: #6366f1; }
+
+        /* ── Footer ─────────────────────────────────── */
+        .footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        /* ── Responsive ─────────────────────────────── */
+        @media (max-width: 640px) {
+            .container { padding: 0 16px; margin: 20px auto; }
+            .header { padding: 20px; }
+            .header h1 { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            </svg>
+        </div>
+        <div>
+            <h1>Learning Lab</h1>
+            <p>TechShop Web Programming Lab Series — 19 hands-on exercises</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="progress-text">Your Progress</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div id="lab-list"></div>
+
+        <div class="footer">TechShop Lab Series &mdash; HTML, CSS &amp; JavaScript Fundamentals</div>
+    </div>
+
+    <script>
+        var STORAGE_KEY = 'techshop_lab_progress';
+
+        var labs = [
+            { group: 'Phase 1 — HTML Fundamentals', items: [
+                { num: '01', title: 'Basic HTML Structure', desc: 'DOCTYPE, head, body, headings, paragraphs', path: 'labs/01-basic-structure/index.html' },
+                { num: '02', title: 'HTML Elements & Tags', desc: 'Lists, text formatting, nested elements', path: 'labs/02-html-elements/index.html' },
+                { num: '03', title: 'Static vs Dynamic', desc: 'Understanding website types, hardcoded data', path: 'labs/03-static-vs-dynamic/index.html' },
+                { num: '04', title: 'Links, Images & Semantic', desc: 'Navigation, hyperlinks, img, semantic HTML', path: 'labs/04-links-and-images/index.html' }
+            ]},
+            { group: 'Phase 2 — HTML Tables', items: [
+                { num: '05', title: 'Basic Table Creation', desc: 'table, thead, tbody, th, td', path: 'labs/05-basic-table/index.html' },
+                { num: '06', title: 'Table with Rowspan', desc: 'Merging cells vertically', path: 'labs/06-table-rowspan/index.html' },
+                { num: '07', title: 'Table with Colspan', desc: 'Merging cells horizontally', path: 'labs/07-table-colspan/index.html' },
+                { num: '08', title: 'Complex Table', desc: 'Combined rowspan + colspan', path: 'labs/08-complex-table/index.html' }
+            ]},
+            { group: 'Phase 3 — HTML Forms', items: [
+                { num: '09', title: 'Basic Form (Text Inputs)', desc: 'text, email, number, textarea, buttons', path: 'labs/09-basic-form/index.html' },
+                { num: '10', title: 'Selection Inputs', desc: 'Radio, checkbox, select, dropdown', path: 'labs/10-selection-inputs/index.html' },
+                { num: '11', title: 'Complete Order Form', desc: 'fieldset, optgroup, all inputs combined', path: 'labs/11-complete-form/index.html' },
+                { num: '12', title: 'HTML5 Validation', desc: 'required, pattern, min, max, type validation', path: 'labs/12-form-validation/index.html' }
+            ]},
+            { group: 'Phase 4 — CSS Styling', items: [
+                { num: '13', title: 'CSS Basics', desc: 'Selectors, colors, box model, table styling', path: 'labs/13-css-basics/index.html' },
+                { num: '14', title: 'CSS Flexbox Layout', desc: 'Flex container, flex items, responsive grid', path: 'labs/14-css-layout/index.html' }
+            ]},
+            { group: 'Phase 5 — JavaScript', items: [
+                { num: '15', title: 'JS Basics', desc: 'Variables, functions, arrays, objects', path: 'labs/15-js-basics/index.html' },
+                { num: '16', title: 'DOM Manipulation', desc: 'Creating elements, event listeners', path: 'labs/16-js-dom/index.html' },
+                { num: '17', title: 'Form Handling', desc: 'Real-time validation, dynamic summary', path: 'labs/17-js-forms/index.html' },
+                { num: '18', title: 'Shopping Cart', desc: 'Add/remove, totals, localStorage', path: 'labs/18-js-shopping-cart/index.html' }
+            ]},
+            { group: 'Phase 6 — Final Project', items: [
+                { num: '19', title: 'Complete TechShop Website', desc: 'Capstone: build everything from scratch', path: 'labs/19-final-project/index.html' }
+            ]}
+        ];
+
+        // Load progress from localStorage
+        var progress = {};
+        try {
+            var saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) progress = JSON.parse(saved);
+        } catch(e) {}
+
+        var list = document.getElementById('lab-list');
+
+        // Build lab list
+        labs.forEach(function (group) {
+            var section = document.createElement('div');
+            section.className = 'group';
+
+            var title = document.createElement('div');
+            title.className = 'group-title';
+            title.textContent = group.group;
+            section.appendChild(title);
+
+            var grid = document.createElement('div');
+            grid.className = 'group-items';
+
+            group.items.forEach(function (lab) {
+                var a = document.createElement('a');
+                a.className = 'lab-card';
+                a.href = lab.path;
+                a.target = '_blank';
+                a.innerHTML =
+                    '<div class="lab-num">' + lab.num + '</div>' +
+                    '<div class="lab-info">' +
+                        '<div class="lab-title">' + lab.title + '</div>' +
+                        '<div class="lab-subtitle">' + lab.desc + '</div>' +
+                    '</div>' +
+                    '<div class="lab-arrow">&rsaquo;</div>';
+                grid.appendChild(a);
+            });
+
+            section.appendChild(grid);
+            list.appendChild(section);
+        });
+
+        // Update progress bar
+        var completed = Object.keys(progress).filter(function(k) { return progress[k]; }).length;
+        var total = 0;
+        labs.forEach(function(g) { total += g.items.length; });
+        var pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+        document.getElementById('progress-fill').style.width = pct + '%';
+    </script>
+</body>
+</html>

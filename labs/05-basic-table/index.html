@@ -1,0 +1,101 @@
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  LAB 5: BASIC HTML TABLE                                    ║
+║  Topic: Creating a simple product data table                ║
+║                                                              ║
+║  LEARNING OBJECTIVES:                                        ║
+║  - Create a table with <table>, <tr>, <th>, <td>           ║
+║  - Add a table header with <thead> and <tbody>             ║
+║  - Understand the difference between <th> and <td>         ║
+║  - Display TechShop product data in tabular form           ║
+║                                                              ║
+║  INSTRUCTIONS:                                               ║
+║  Complete all TODOs. Build the table step by step.          ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TechShop - Product List</title>
+</head>
+<body>
+
+    <h1>TechShop Product Catalog</h1>
+
+    <!-- STEP 1: A simple table -->
+
+    <h2>Step 1: Basic Table Structure</h2>
+
+    <!-- TODO 1: Create a table with a single row and two cells:
+         | Product Name | Price |
+         Use <th> for header cells (they are bold by default) -->
+
+    <table border="1">
+        <tr>
+            <!-- Add two <th> cells here -->
+        </tr>
+    </table>
+
+    <!-- STEP 2: Add more rows -->
+
+    <h2>Step 2: Adding Product Data</h2>
+
+    <!-- TODO 2: Create a complete product table with 3 columns:
+         Product Name | Category | Price
+
+         Use <thead> for the header row and <tbody> for data rows.
+
+         Include these 4 products:
+         1. Wireless Mouse     | Accessories | Rp 350.000
+         2. Mechanical Keyboard| Accessories | Rp 850.000
+         3. USB-C Hub          | Accessories | Rp 450.000
+         4. Monitor 27"        | Displays    | Rp 3.200.000 -->
+
+    <table border="1">
+        <!-- Build the table here -->
+    </table>
+
+    <!-- STEP 3: Add more columns -->
+
+    <h2>Step 3: Extended Product Table</h2>
+
+    <!-- TODO 3: Create a more detailed table with 5 columns:
+         No. | Product Name | Category | Price | Stock
+
+         Include these products:
+         1. Wireless Mouse      | Accessories | Rp 350.000    | 150
+         2. Mechanical Keyboard | Accessories | Rp 850.000    | 75
+         3. USB-C Hub           | Accessories | Rp 450.000    | 200
+         4. Monitor 27"         | Displays    | Rp 3.200.000  | 30
+         5. Webcam HD           | Accessories | Rp 650.000    | 90 -->
+
+    <table border="1">
+        <!-- Build the extended table here -->
+    </table>
+
+    <!--
+    ╔══════════════════════════════════════════════════════╗
+    ║  EXPLORATION CHALLENGES                              ║
+    ╠══════════════════════════════════════════════════════╣
+    ║  1. What happens if you remove border="1"? Can you   ║
+    ║     make the border thicker (try border="3")?       ║
+    ║  2. Add cellpadding="10" to the table. What         ║
+    ║     changes? Try cellspacing="5" too.                ║
+    ║  3. Research: Why is it better to style tables       ║
+    ║     with CSS instead of these HTML attributes?       ║
+    ║  4. Add a <caption> element right after <table>      ║
+    ║     with text "TechShop Product Inventory".          ║
+    ║     Where does it appear?                            ║
+    ║  5. Add a 6th product with stock = 0. How would     ║
+    ║     you visually indicate it's out of stock using    ║
+    ║     only HTML tags?                                  ║
+    ╚══════════════════════════════════════════════════════╝
+    -->
+
+    <script src="checks.js"></script>
+    <script src="../../nav.js"></script>
+    <script src="../../correction.js"></script>
+</body>
+</html>

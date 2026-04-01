@@ -1,0 +1,199 @@
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  LAB 15: JAVASCRIPT BASICS                                  ║
+║  Topic: Variables, data types, operators, functions          ║
+║                                                              ║
+║  LEARNING OBJECTIVES:                                        ║
+║  - Declare variables with let and const                      ║
+║  - Work with strings, numbers, and arrays                   ║
+║  - Write functions                                           ║
+║  - Use console.log() for debugging                           ║
+║  - Perform basic calculations for TechShop products          ║
+║                                                              ║
+║  INSTRUCTIONS:                                               ║
+║  Complete all TODOs inside the <script> tag.                ║
+║  Open the browser's Developer Tools (F12) → Console tab     ║
+║  to see the output of console.log().                         ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TechShop - JavaScript Basics</title>
+</head>
+<body>
+
+    <h1>TechShop - JavaScript Playground</h1>
+    <p>Open the browser Console (F12) to see the output!</p>
+
+    <script>
+        // ═══════════════════════════════════════════════
+        // SECTION 1: VARIABLES AND DATA TYPES
+        // ═══════════════════════════════════════════════
+
+        // TODO 1: Declare a const variable STORE_NAME with value "TechShop"
+        // TODO 2: Declare a const variable STORE_YEAR with value 2020
+        // TODO 3: Declare a let variable totalRevenue and set it to 0
+
+        console.log("=== SECTION 1: Variables ===");
+        console.log("Store:", STORE_NAME);
+        console.log("Founded:", STORE_YEAR);
+
+        // ═══════════════════════════════════════════════
+        // SECTION 2: STRINGS
+        // ═══════════════════════════════════════════════
+
+        console.log("\n=== SECTION 2: Strings ===");
+
+        // TODO 4: Create a string variable productName = "Wireless Mouse"
+        // TODO 5: Create a string variable productCategory = "Accessories"
+
+        // TODO 6: Use template literals to create a description:
+        // "${productName} is a ${productCategory} product at TechShop"
+        // Store it in a variable called productDescription
+
+        console.log(productDescription);
+
+        // TODO 7: Convert productName to uppercase and log it
+        // TODO 8: Find the length of productName and log it
+
+        // ═══════════════════════════════════════════════
+        // SECTION 3: NUMBERS AND CALCULATIONS
+        // ═══════════════════════════════════════════════
+
+        console.log("\n=== SECTION 3: Numbers ===");
+
+        const price = 350000;
+        const quantity = 5;
+        const discount = 0.1; // 10% discount
+
+        // TODO 9: Calculate subtotal (price * quantity)
+        // TODO 10: Calculate discount amount (subtotal * discount)
+        // TODO 11: Calculate total (subtotal - discountAmount)
+
+        console.log("Price per unit: Rp " + price);
+        console.log("Quantity: " + quantity);
+        console.log("Subtotal: Rp " + subtotal);
+        console.log("Discount (10%): Rp " + discountAmount);
+        console.log("Total: Rp " + total);
+
+        // ═══════════════════════════════════════════════
+        // SECTION 4: ARRAYS
+        // ═══════════════════════════════════════════════
+
+        console.log("\n=== SECTION 4: Arrays ===");
+
+        // TODO 12: Create an array called products with 4 product names:
+        // "Wireless Mouse", "Mechanical Keyboard", "USB-C Hub", "Monitor 27\""
+
+        // TODO 13: Log the first product (index 0)
+        // TODO 14: Log the last product (use products.length - 1)
+        // TODO 15: Add "Earbuds Pro" to the end of the array using push()
+        // TODO 16: Log the entire array
+
+        // TODO 17: Create an array prices = [350000, 850000, 450000, 2800000, 1500000]
+        // TODO 18: Calculate and log the total of all prices using a for loop
+
+        // ═══════════════════════════════════════════════
+        // SECTION 5: FUNCTIONS
+        // ═══════════════════════════════════════════════
+
+        console.log("\n=== SECTION 5: Functions ===");
+
+        // TODO 19: Create a function formatRupiah(amount) that:
+        // - Takes a number as parameter
+        // - Returns a string formatted as "Rp X.XXX.XXX"
+        // - Hint: Use .toLocaleString('id-ID') method
+
+        // TODO 20: Create a function calculateTotal(price, quantity, discountPercent) that:
+        // - Takes 3 parameters
+        // - Returns the total after discount
+        // - discountPercent is a number from 0 to 100
+
+        // TODO 21: Create a function getProductInfo(name, price, stock) that:
+        // - Returns a string: "PRODUCT: [name] | PRICE: Rp [formatted price] | STOCK: [stock] units"
+        // - Use the formatRupiah function inside it!
+
+        // Test your functions:
+        console.log(formatRupiah(350000));
+        console.log(calculateTotal(850000, 2, 15));
+        console.log(getProductInfo("Wireless Mouse", 350000, 150));
+
+        // ═══════════════════════════════════════════════
+        // SECTION 6: CONDITIONALS
+        // ═══════════════════════════════════════════════
+
+        console.log("\n=== SECTION 6: Conditionals ===");
+
+        // TODO 22: Create a function getStockStatus(stock) that returns:
+        // - "In Stock" if stock > 50
+        // - "Low Stock" if stock > 0 and stock <= 50
+        // - "Out of Stock" if stock === 0
+
+        // TODO 23: Create a function getDiscountTier(totalSpent) that returns:
+        // - "Bronze Member" if totalSpent < 1000000
+        // - "Silver Member" if totalSpent >= 1000000 and < 5000000
+        // - "Gold Member" if totalSpent >= 5000000 and < 10000000
+        // - "Platinum Member" if totalSpent >= 10000000
+
+        // Test:
+        console.log(getStockStatus(100));    // "In Stock"
+        console.log(getStockStatus(25));     // "Low Stock"
+        console.log(getStockStatus(0));      // "Out of Stock"
+        console.log(getDiscountTier(500000));   // "Bronze Member"
+        console.log(getDiscountTier(3000000));  // "Silver Member"
+        console.log(getDiscountTier(8000000));  // "Gold Member"
+        console.log(getDiscountTier(15000000)); // "Platinum Member"
+
+        // ═══════════════════════════════════════════════
+        // SECTION 7: OBJECTS
+        // ═══════════════════════════════════════════════
+
+        console.log("\n=== SECTION 7: Objects ===");
+
+        // TODO 24: Create a product object:
+        // const product = {
+        //     name: "Wireless Mouse",
+        //     category: "Accessories",
+        //     price: 350000,
+        //     stock: 150,
+        //     rating: 4.5,
+        //     inStock: function() { return this.stock > 0; }
+        // };
+
+        // TODO 25: Log each property using dot notation (product.name, etc.)
+        // TODO 26: Call product.inStock() and log the result
+        // TODO 27: Add a new property product.color = "Black"
+        // TODO 28: Change the price to 320000 and log it
+
+    </script>
+
+    <!--
+    ╔══════════════════════════════════════════════════════╗
+    ║  EXPLORATION CHALLENGES                              ║
+    ╠══════════════════════════════════════════════════════╣
+    ║  1. What is the difference between let, const, and   ║
+    ║     var? Try reassigning a const — what happens?    ║
+    ║  2. Create an array of product objects (at least    ║
+    ║     3 products) and loop through them using         ║
+    ║     forEach(). Log each product's name and price.   ║
+    ║  3. What does typeof return for different values?   ║
+    ║     Try: typeof 42, typeof "hello", typeof true,    ║
+    ║     typeof undefined, typeof null.                   ║
+    ║  4. Research: What is the difference between        ║
+    ║     == and === in JavaScript?                       ║
+    ║  5. Create a function that calculates the average   ║
+    ║     rating from an array of numbers.                ║
+    ║  6. What happens if you call a function with        ║
+    ║     more or fewer arguments than it expects?        ║
+    ╚══════════════════════════════════════════════════════╝
+    -->
+
+    <script src="checks.js"></script>
+    <script src="../../nav.js"></script>
+    <script src="../../correction.js"></script>
+
+</body>
+</html>

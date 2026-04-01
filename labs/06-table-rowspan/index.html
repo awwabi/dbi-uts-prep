@@ -1,0 +1,136 @@
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  LAB 6: TABLE WITH ROWSPAN                                  ║
+║  Topic: Merging rows in HTML tables                         ║
+║                                                              ║
+║  LEARNING OBJECTIVES:                                        ║
+║  - Use the rowspan attribute to merge cells vertically      ║
+║  - Understand how rowspan affects the table structure       ║
+║  - Create a product table grouped by category               ║
+║                                                              ║
+║  KEY CONCEPT:                                                ║
+║  rowspan="N" makes a cell span N rows. The cells below      ║
+║  that would normally be in those rows must be REMOVED.       ║
+║                                                              ║
+║  INSTRUCTIONS:                                               ║
+║  Complete all TODOs. Pay attention to which <td> elements   ║
+║  you REMOVE when using rowspan!                              ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TechShop - Product Table with Rowspan</title>
+</head>
+<body>
+
+    <h1>TechShop - Products by Category</h1>
+
+    <!-- EXAMPLE: Look at this table carefully.
+         The "Electronics" category spans 3 rows.
+         Notice: the 2nd and 3rd rows only have 3 <td> cells
+         (not 4!), because the category cell from row 1
+         extends down into them. -->
+
+    <h2>Example: Rowspan Demo</h2>
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Category</th>
+            <th>Product</th>
+            <th>Price</th>
+        </tr>
+        <tr>
+            <td rowspan="3">Electronics</td>
+            <td>Laptop 15"</td>
+            <td>Rp 12.000.000</td>
+        </tr>
+        <tr>
+            <!-- NO <td> for Category here — rowspan covers it! -->
+            <td>Tablet 10"</td>
+            <td>Rp 5.500.000</td>
+        </tr>
+        <tr>
+            <!-- NO <td> for Category here either! -->
+            <td>Smartphone</td>
+            <td>Rp 4.000.000</td>
+        </tr>
+        <tr>
+            <td>Accessories</td>
+            <td>Mouse</td>
+            <td>Rp 350.000</td>
+        </tr>
+    </table>
+
+    <hr>
+
+    <!-- TODO 1: Create a product table grouped by category.
+         Use rowspan for categories that have multiple products.
+
+         Data:
+         Category        | Product              | Price        | Stock
+         ─────────────────────────────────────────────────────────
+         Accessories     | Wireless Mouse       | Rp 350.000   | 150
+         Accessories     | USB-C Hub            | Rp 450.000   | 200
+         Accessories     | Mousepad XL          | Rp 120.000   | 300
+         Audio           | Earbuds Pro          | Rp 1.500.000 | 80
+         Audio           | Bluetooth Speaker    | Rp 750.000   | 45
+         Displays        | Monitor 27" FHD      | Rp 2.800.000 | 25
+         Displays        | Monitor 32" 4K       | Rp 5.500.000 | 15
+
+         Hint: "Accessories" has rowspan="3", "Audio" has rowspan="2",
+         "Displays" has rowspan="2". -->
+
+    <h2>TODO 1: Product Table by Category</h2>
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Category</th>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Stock</th>
+        </tr>
+        <!-- Build the table rows here -->
+        <!-- Remember: when using rowspan, skip the <td> for that
+             column in subsequent rows! -->
+    </table>
+
+    <!-- TODO 2: Create a table showing TechShop store locations.
+         Group by city using rowspan.
+
+         Data:
+         City       | Branch     | Manager      | Employees
+         ──────────────────────────────────────────────────
+         Jakarta    | Central    | Budi Santoso | 25
+         Jakarta    | South      | Ani Wijaya   | 18
+         Jakarta    | North      | Doni Pratama | 12
+         Bandung    | Dago       | Sari Dewi    | 15
+         Bandung    | Cibiru     | Rudi Hermawan| 10
+         Surabaya   | Central    | Lina Kusuma  | 20 -->
+
+    <h2>TODO 2: Store Locations by City</h2>
+    <table border="1" cellpadding="8">
+        <!-- Build this table -->
+    </table>
+
+    <!--
+    ╔══════════════════════════════════════════════════════╗
+    ║  EXPLORATION CHALLENGES                              ║
+    ╠══════════════════════════════════════════════════════╣
+    ║  1. What happens if you DON'T remove the extra <td>  ║
+    ║     cells when using rowspan? Try it and see!        ║
+    ║  2. Can you combine rowspan with <th>? Make a        ║
+    ║     category header that spans multiple rows.        ║
+    ║  3. Create a weekly schedule table where each        ║
+    ║     subject spans multiple periods (like a real      ║
+    ║     school timetable).                               ║
+    ║  4. What happens if two cells in the same column    ║
+    ║     both try to use rowspan? Is that allowed?       ║
+    ╚══════════════════════════════════════════════════════╝
+    -->
+
+    <script src="checks.js"></script>
+    <script src="../../nav.js"></script>
+    <script src="../../correction.js"></script>
+</body>
+</html>

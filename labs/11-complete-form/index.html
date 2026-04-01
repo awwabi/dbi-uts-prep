@@ -1,0 +1,154 @@
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  LAB 11: COMPLETE ORDER FORM                                ║
+║  Topic: Combining all form elements                         ║
+║                                                              ║
+║  LEARNING OBJECTIVES:                                        ║
+║  - Combine all input types in one form                      ║
+║  - Use <fieldset> and <legend> for form organization        ║
+║  - Understand form layout best practices                    ║
+║  - Build a complete customer order form for TechShop        ║
+║                                                              ║
+║  PREREQUISITE:                                               ║
+║  Complete Labs 9 and 10 first!                              ║
+║                                                              ║
+║  INSTRUCTIONS:                                               ║
+║  Complete all TODOs. This is a full-featured form.           ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TechShop - Complete Order Form</title>
+</head>
+<body>
+
+    <h1>TechShop - Place Your Order</h1>
+
+    <form method="get" action="#">
+
+        <!-- SECTION 1: Customer Details -->
+        <!-- TODO 1: Wrap this section in a <fieldset> with <legend>Customer Details</legend> -->
+
+        <!-- TODO 2: Create a text input for Full Name (required) -->
+
+        <!-- TODO 3: Create an email input for Email (required) -->
+
+        <!-- TODO 4: Create a tel (telephone) input for Phone Number
+             Pattern hint: pattern="[0-9]{10,13}"
+             Placeholder: "08xxxxxxxxxx"
+             Required -->
+
+        <!-- TODO 5: Create a date input for Date of Birth -->
+
+        <!-- TODO 6: Create radio buttons for Gender (Male, Female, Other) -->
+
+        <!-- End fieldset -->
+
+        <br>
+
+        <!-- SECTION 2: Shipping Address -->
+        <!-- TODO 7: Wrap in <fieldset> with <legend>Shipping Address</legend> -->
+
+        <!-- TODO 8: Create a textarea for Full Address (required, rows=3) -->
+
+        <!-- TODO 9: Create a dropdown for City (required)
+             Options: Jakarta, Bandung, Surabaya, Semarang, Yogyakarta,
+             Medan, Makassar, Denpasar, Other -->
+
+        <!-- TODO 10: Create a text input for Postal Code
+             Pattern: pattern="[0-9]{5}" -->
+
+        <!-- End fieldset -->
+
+        <br>
+
+        <!-- SECTION 3: Order Details -->
+        <!-- TODO 11: Wrap in <fieldset> with <legend>Order Details</legend> -->
+
+        <!-- TODO 12: Create a dropdown for Product (required)
+             Group products by category using <optgroup>!
+
+             Accessories group:
+               Wireless Mouse (Rp 350.000)
+               Mechanical Keyboard (Rp 850.000)
+               USB-C Hub (Rp 450.000)
+               Mousepad XL (Rp 120.000)
+
+             Audio group:
+               Earbuds Pro (Rp 1.500.000)
+               Bluetooth Speaker (Rp 750.000)
+
+             Displays group:
+               Monitor 27" FHD (Rp 2.800.000)
+               Monitor 32" 4K (Rp 5.500.000) -->
+
+        <!-- TODO 13: Create a number input for Quantity (min=1, max=99, default=1) -->
+
+        <!-- TODO 14: Create radio buttons for Color
+             Options: Black (checked), White, Silver, Blue -->
+
+        <!-- TODO 15: Create checkboxes for Add-ons
+             - Gift Wrapping (+Rp 15.000)
+             - Product Insurance (+Rp 10.000)
+             - Extended Warranty 1 Year (+Rp 100.000)
+             - Priority Support (+Rp 25.000) -->
+
+        <!-- End fieldset -->
+
+        <br>
+
+        <!-- SECTION 4: Payment -->
+        <!-- TODO 16: Wrap in <fieldset> with <legend>Payment Method</legend> -->
+
+        <!-- TODO 17: Create radio buttons for Payment
+             - Bank Transfer (checked)
+             - Credit Card
+             - GoPay
+             - OVO
+             - DANA
+             - COD -->
+
+        <!-- TODO 18: If Credit Card is selected, show these fields:
+             - Card Number (text input, placeholder="xxxx-xxxx-xxxx-xxxx")
+             - Expiry Date (month input)
+             - CVV (text input, maxlength=3, placeholder="xxx") -->
+
+        <!-- TODO 19: Create a checkbox with text
+             "I agree to the Terms and Conditions" (required) -->
+
+        <!-- End fieldset -->
+
+        <br>
+
+        <!-- TODO 20: Add Submit button "Place Order" and Reset button "Clear Form" -->
+
+    </form>
+
+    <!--
+    ╔══════════════════════════════════════════════════════╗
+    ║  EXPLORATION CHALLENGES                              ║
+    ╠══════════════════════════════════════════════════════╣
+    ║  1. Submit the form and examine ALL the query        ║
+    ║     parameters in the URL. Which inputs send data    ║
+    ║     and which don't? (Hint: unchecked checkboxes)    ║
+    ║  2. Try using <datalist> to provide autocomplete    ║
+    ║     suggestions for the City field.                  ║
+    ║  3. Research: What is the difference between        ║
+    ║     <input type="file"> and <input type="text">?    ║
+    ║     Add a file upload for "Proof of Payment".        ║
+    ║  4. Add a hidden input <input type="hidden"> with    ║
+    ║     name="store_id" value="TS-JKT-001". Submit and  ║
+    ║     check if it appears in the URL.                  ║
+    ║  5. What is the <output> element? How could it be    ║
+    ║     used to show the order total?                    ║
+    ╚══════════════════════════════════════════════════════╝
+    -->
+
+    <script src="checks.js"></script>
+    <script src="../../nav.js"></script>
+    <script src="../../correction.js"></script>
+</body>
+</html>

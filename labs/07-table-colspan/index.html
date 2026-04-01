@@ -1,0 +1,133 @@
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  LAB 7: TABLE WITH COLSPAN                                  ║
+║  Topic: Merging columns in HTML tables                      ║
+║                                                              ║
+║  LEARNING OBJECTIVES:                                        ║
+║  - Use the colspan attribute to merge cells horizontally    ║
+║  - Understand how colspan affects the table structure       ║
+║  - Create tables with grouped column headers                ║
+║                                                              ║
+║  KEY CONCEPT:                                                ║
+║  colspan="N" makes a cell span N columns. When using        ║
+║  colspan, the row will have FEWER <td>/<th> elements.       ║
+║                                                              ║
+║  INSTRUCTIONS:                                               ║
+║  Complete all TODOs. Compare with Lab 6 (rowspan).          ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TechShop - Product Table with Colspan</title>
+</head>
+<body>
+
+    <h1>TechShop - Product Reports</h1>
+
+    <!-- EXAMPLE: A table with a grouped header.
+         "Product Details" spans 2 columns. -->
+
+    <h2>Example: Colspan in Header</h2>
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>No.</th>
+            <th colspan="2">Product Details</th>
+            <th>Price</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Mouse</td>
+            <td>Accessories</td>
+            <td>Rp 350.000</td>
+        </tr>
+    </table>
+
+    <hr>
+
+    <!-- TODO 1: Create a product table with a two-level header.
+         First header row (grouped):
+         | No. | Product Info (colspan=2) | Pricing (colspan=2) |
+
+         Second header row (detailed):
+         |     | Name        | Category   | Price     | Stock |
+
+         Data rows (3 products):
+         1. Wireless Mouse    | Accessories | Rp 350.000   | 150
+         2. Mechanical Keyboard| Accessories | Rp 850.000  | 75
+         3. Monitor 27"       | Displays    | Rp 2.800.000 | 30 -->
+
+    <h2>TODO 1: Two-Level Header Table</h2>
+    <table border="1" cellpadding="8">
+        <!-- Build the table here -->
+        <!-- Row 1: Use colspan for grouped headers -->
+        <!-- Row 2: Detailed column headers -->
+        <!-- Rows 3-5: Product data -->
+    </table>
+
+    <hr>
+
+    <!-- TODO 2: Create a monthly sales summary table.
+         Use colspan for the "Total" row.
+
+         Header: | Month    | Units Sold | Revenue   |
+         Data:
+         | January | 245       | Rp 48.500.000 |
+         | February| 312       | Rp 62.400.000 |
+         | March   | 287       | Rp 55.900.000 |
+         | Total   | 844 (colspan=1) | Rp 166.800.000 (colspan=1) |
+
+         Wait — that doesn't need colspan. Instead, make the TOTAL row like this:
+         | TOTAL (colspan=2) | Rp 166.800.000 |
+         This merges "Month" and "Units Sold" into one cell! -->
+
+    <h2>TODO 2: Monthly Sales Summary</h2>
+    <table border="1" cellpadding="8">
+        <!-- Build this table -->
+        <!-- Last row uses colspan="2" to merge the first two columns -->
+    </table>
+
+    <hr>
+
+    <!-- TODO 3: Create a customer order table with colspan.
+
+         Header:
+         | Order ID | Customer (colspan=2) | Order Details (colspan=3) |
+
+         Sub-header:
+         |          | Name   | Email | Product | Qty | Total |
+
+         Data:
+         | #1001 | Ahmad Rizki | ahmad@email.com | Wireless Mouse | 2 | Rp 700.000 |
+         | #1002 | Siti Nurhaliza | siti@email.com | Monitor 27" | 1 | Rp 2.800.000 |
+         | #1003 | Budi Hartono | budi@email.com | USB-C Hub | 3 | Rp 1.350.000 | -->
+
+    <h2>TODO 3: Customer Orders Table</h2>
+    <table border="1" cellpadding="8">
+        <!-- Build this table with grouped headers -->
+    </table>
+
+    <!--
+    ╔══════════════════════════════════════════════════════╗
+    ║  EXPLORATION CHALLENGES                              ║
+    ╠══════════════════════════════════════════════════════╣
+    ║  1. Can you use colspan AND rowspan in the same     ║
+    ║     table? Try making a cell that spans 2 rows      ║
+    ║     AND 2 columns (both attributes on one <td>).   ║
+    ║  2. What happens if colspan value is larger than    ║
+    ║     the actual number of columns?                   ║
+    ║  3. Compare: When would you use rowspan vs colspan? ║
+    ║     Think of real-world examples for each.          ║
+    ║  4. Create a grade report table with colspan for    ║
+    ║     semester totals (similar to your university     ║
+    ║     transcript format).                              ║
+    ╚══════════════════════════════════════════════════════╝
+    -->
+
+    <script src="checks.js"></script>
+    <script src="../../nav.js"></script>
+    <script src="../../correction.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  LAB 10: SELECTION INPUTS                                   ║
+║  Topic: Radio buttons, checkboxes, and dropdowns            ║
+║                                                              ║
+║  LEARNING OBJECTIVES:                                        ║
+║  - Create radio buttons (<input type="radio">)              ║
+║  - Create checkboxes (<input type="checkbox">)              ║
+║  - Create dropdown menus (<select> and <option>)            ║
+║  - Understand when to use each input type                   ║
+║                                                              ║
+║  KEY CONCEPT:                                                ║
+║  - Radio buttons: Only ONE can be selected (same name!)     ║
+║  - Checkboxes: MULTIPLE can be selected                     ║
+║  - Select/Dropdown: Choose ONE from a list                  ║
+║                                                              ║
+║  INSTRUCTIONS:                                               ║
+║  Complete all TODOs. This builds a product filter/order form║
+╚══════════════════════════════════════════════════════════════╝
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TechShop - Product Order</title>
+</head>
+<body>
+
+    <h1>Product Order Form</h1>
+
+    <form method="get" action="#">
+
+        <h2>1. Select Product Category</h2>
+        <!-- TODO 1: Create radio buttons for category selection.
+             Use the SAME name="category" for all radio buttons
+             so only one can be selected at a time.
+
+             Options:
+             - Accessories (value="accessories", checked by default)
+             - Audio (value="audio")
+             - Displays (value="displays")
+             - Storage (value="storage")
+
+             Wrap each in a <label> for better usability. -->
+
+        <h2>2. Select Product</h2>
+        <!-- TODO 2: Create a dropdown (<select>) for product selection.
+             Name: "product"
+
+             Options:
+             - (default/placeholder) "-- Choose a product --" (disabled, selected)
+             - Wireless Mouse (value="wireless-mouse")
+             - Mechanical Keyboard (value="keyboard")
+             - USB-C Hub (value="usb-hub")
+             - Monitor 27" (value="monitor-27")
+             - Monitor 32" (value="monitor-32") -->
+
+        <h2>3. Select Shipping Method</h2>
+        <!-- TODO 3: Create radio buttons for shipping.
+             Name: "shipping"
+
+             Options:
+             - Regular (3-5 days, Free) — value="regular", checked
+             - Express (1-2 days, Rp 25.000) — value="express"
+             - Same Day (Rp 50.000) — value="sameday" -->
+
+        <h2>4. Additional Services</h2>
+        <!-- TODO 4: Create CHECKBOXES (not radio!) for add-on services.
+             Use DIFFERENT names for each checkbox (multiple selections).
+
+             Options:
+             - Gift Wrapping (+Rp 15.000) — name="gift_wrap", value="yes"
+             - Insurance (+Rp 10.000) — name="insurance", value="yes"
+             - Installation Service (+Rp 50.000) — name="installation", value="yes"
+             - Extended Warranty (+Rp 100.000) — name="warranty", value="yes" -->
+
+        <h2>5. Payment Method</h2>
+        <!-- TODO 5: Create a dropdown for payment method.
+             Name: "payment"
+
+             Options:
+             - "-- Select Payment --" (disabled, selected)
+             - Bank Transfer (value="bank_transfer")
+             - Credit Card (value="credit_card")
+             - E-Wallet (GoPay) (value="gopay")
+             - E-Wallet (OVO) (value="ovo")
+             - E-Wallet (DANA) (value="dana")
+             - COD (Cash on Delivery) (value="cod") -->
+
+        <h2>6. Quantity</h2>
+        <!-- TODO 6: Create a number input for quantity.
+             Name: "quantity"
+             Min: 1, Max: 100, Value: 1 -->
+
+        <h2>7. Customer Information</h2>
+        <!-- TODO 7: Create a text input for customer name (required) -->
+
+        <!-- TODO 8: Create a text input for shipping address.
+             Use <textarea> with rows="3" cols="40" (required) -->
+
+        <!-- TODO 9: Create a dropdown for city.
+             Options: Jakarta, Bandung, Surabaya, Semarang, Yogyakarta,
+             Medan, Makassar, Bali -->
+
+        <!-- TODO 10: Create radio buttons for customer type.
+             Name: "customer_type"
+             - Personal (checked)
+             - Business -->
+
+        <br><br>
+        <!-- TODO 11: Add Submit and Reset buttons -->
+
+    </form>
+
+    <!--
+    ╔══════════════════════════════════════════════════════╗
+    ║  EXPLORATION CHALLENGES                              ║
+    ╠══════════════════════════════════════════════════════╣
+    ║  1. Submit the form with different radio/checkbox    ║
+    ║     selections. Look at the URL — which values      ║
+    ║     appear and which don't?                           ║
+    ║  2. What happens if you give two radio buttons       ║
+    ║     DIFFERENT names? Can you select both?            ║
+    ║  3. Add the <fieldset> and <legend> tags around      ║
+    ║     each section. How does it look?                  ║
+    ║  4. Research: What is the <optgroup> tag? Use it     ║
+    ║     inside the payment <select> to group E-Wallet    ║
+    ║     options together.                                 ║
+    ║  5. Can a checkbox be checked by default? Try        ║
+    ║     adding the "checked" attribute.                  ║
+    ║  6. Create a dropdown where MULTIPLE items can be    ║
+    ║     selected. Hint: look up the "multiple"          ║
+    ║     attribute on <select>.                           ║
+    ╚══════════════════════════════════════════════════════╝
+    -->
+
+    <script src="checks.js"></script>
+    <script src="../../nav.js"></script>
+    <script src="../../correction.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  LAB 12: FORM VALIDATION                                    ║
+║  Topic: HTML5 built-in form validation                      ║
+║                                                              ║
+║  LEARNING OBJECTIVES:                                        ║
+║  - Use HTML5 validation attributes (required, min, max,     ║
+║    pattern, minlength, maxlength)                            ║
+║  - Understand browser-native validation vs custom validation║
+║  - Create a user-friendly registration form                 ║
+║                                                              ║
+║  KEY CONCEPT:                                                ║
+║  HTML5 provides built-in validation — no JavaScript needed! ║
+║  The browser will show error messages automatically when    ║
+║  the form is submitted with invalid data.                   ║
+║                                                              ║
+║  INSTRUCTIONS:                                               ║
+║  Complete all TODOs. Try submitting with invalid data to    ║
+║  see the browser's validation in action.                    ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TechShop - Customer Registration</title>
+</head>
+<body>
+
+    <h1>Create Your TechShop Account</h1>
+    <p>Fields marked with * are required</p>
+
+    <form method="get" action="#">
+
+        <!-- VALIDATION 1: Required fields -->
+        <h2>1. Required Fields</h2>
+
+        <!-- TODO 1: Create a text input for "Username"
+             - Required
+             - Minimum length: 4 characters
+             - Maximum length: 20 characters
+             - Pattern: only letters and numbers (pattern="[a-zA-Z0-9]+")
+             Hint: Add title="Username must be 4-20 characters, letters and numbers only" -->
+
+        <!-- TODO 2: Create an email input for "Email"
+             - Required
+             - The "email" type already validates email format! -->
+
+        <!-- TODO 3: Create a password input for "Password"
+             - Required
+             - Minimum length: 8 characters
+             Hint: title="Password must be at least 8 characters" -->
+
+        <hr>
+
+        <!-- VALIDATION 2: Number ranges -->
+        <h2>2. Number Validation</h2>
+
+        <!-- TODO 4: Create a number input for "Age"
+             - Required
+             - Minimum: 17
+             - Maximum: 100
+             Hint: What happens if you type 15? -->
+
+        <!-- TODO 5: Create a number input for "Monthly Budget (Rp)"
+             - Required
+             - Minimum: 100000
+             - Maximum: 100000000
+             - Step: 50000
+             Hint: Try typing 125000 — it should round to nearest step -->
+
+        <!-- TODO 6: Create a range input for "Price Range Preference"
+             - Min: 0, Max: 10000000, Step: 500000, Default: 3000000
+             - This creates a slider! -->
+
+        <hr>
+
+        <!-- VALIDATION 3: Date validation -->
+        <h2>3. Date Validation</h2>
+
+        <!-- TODO 7: Create a date input for "Delivery Date"
+             - Required
+             - Minimum: today's date (use min="2026-04-01")
+             Hint: What happens if you pick a past date? -->
+
+        <!-- TODO 8: Create a month input for "Credit Card Expiry"
+             - Required
+             - Minimum: "2026-04" (current month)
+             Hint: format is YYYY-MM for month input -->
+
+        <hr>
+
+        <!-- VALIDATION 4: Pattern matching -->
+        <h2>4. Pattern Matching</h2>
+
+        <!-- TODO 9: Create a tel input for "Phone Number"
+             - Required
+             - Pattern: Indonesian phone format
+             - Pattern: "^(08|\\+62)[0-9]{8,12}$"
+             - Placeholder: "08xxxxxxxxxx or +62xxx" -->
+
+        <!-- TODO 10: Create a text input for "Postal Code"
+             - Pattern: exactly 5 digits
+             - Pattern: "[0-9]{5}"
+             - Placeholder: "e.g. 12345" -->
+
+        <!-- TODO 11: Create a url input for "Website" (optional)
+             - Not required
+             - The "url" type validates URL format automatically -->
+
+        <hr>
+
+        <!-- VALIDATION 5: Custom validation messages -->
+        <h2>5. Controlling Validation</h2>
+
+        <!-- TODO 12: Create a text input for "Referral Code"
+             - NOT required (it's optional!)
+             - Pattern: uppercase letters and numbers only
+             - Pattern: "[A-Z0-9]{6}"
+             Hint: Since it's optional, the pattern only applies
+             when the user types something. Try it! -->
+
+        <!-- TODO 13: Create a submit button.
+             BUT: Add formnovalidate to create a SECOND submit button
+             labeled "Save as Draft" that BYPASSES all validation.
+             Hint: <button type="submit" formnovalidate>Save as Draft</button> -->
+
+    </form>
+
+    <!--
+    ╔══════════════════════════════════════════════════════╗
+    ║  EXPLORATION CHALLENGES                              ║
+    ╠══════════════════════════════════════════════════════╣
+    ║  1. Try submitting the form without filling anything. ║
+    ║     What error messages does the browser show?       ║
+    ║  2. Add novalidate to the <form> tag. What          ║
+    ║     happens when you submit with invalid data?       ║
+    ║  3. Research: Can you customize the browser's        ║
+    ║     validation error messages with HTML alone?       ║
+    ║     (Hint: look up the setCustomValidity method)     ║
+    ║  4. What is the difference between "minlength"      ║
+    ║     and "pattern"? When would you use each?          ║
+    ║  5. Create a "Confirm Password" field. Can you       ║
+    ║     validate that it matches the password using      ║
+    ║     only HTML attributes? (Spoiler: you can't.       ║
+    ║     You need JavaScript — we'll cover this later!)   ║
+    ║  6. Test this form in different browsers (Chrome,   ║
+    ║     Firefox, Safari). Do the error messages look     ║
+    ║     the same?                                        ║
+    ╚══════════════════════════════════════════════════════╝
+    -->
+
+    <script src="checks.js"></script>
+    <script src="../../nav.js"></script>
+    <script src="../../correction.js"></script>
+
+</body>
+</html>

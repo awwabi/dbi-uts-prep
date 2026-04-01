@@ -1,0 +1,349 @@
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  LAB 18: JAVASCRIPT SHOPPING CART                            ║
+║  Topic: Complete shopping cart with add, remove, and total    ║
+║                                                              ║
+║  LEARNING OBJECTIVES:                                        ║
+║  - Manage application state with JavaScript objects/arrays    ║
+║  - Implement add to cart, remove, and update quantity         ║
+║  - Calculate cart totals dynamically                         ║
+║  - Persist data with localStorage                            ║
+║  - Build a complete interactive shopping experience           ║
+║                                                              ║
+║  INSTRUCTIONS:                                               ║
+║  Complete all TODOs. This is the most complex JavaScript lab.║
+║  Take it step by step! The CSS and HTML are provided.         ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TechShop - Shopping Cart</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f0f2f5; color: #333; }
+
+        /* Header */
+        .header {
+            background: #2c3e50; color: white; padding: 15px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 100;
+        }
+        .logo { font-size: 22px; font-weight: bold; }
+        .cart-badge {
+            background: #e74c3c; color: white; padding: 4px 10px;
+            border-radius: 12px; font-size: 14px; font-weight: bold;
+        }
+
+        /* Layout */
+        .container { max-width: 1200px; margin: 20px auto; padding: 0 20px; }
+        .main-content { display: flex; gap: 20px; }
+        .products-section { flex: 2; }
+        .cart-section { flex: 1; }
+
+        /* Section headers */
+        h2 { color: #2c3e50; margin-bottom: 15px; padding-bottom: 8px; border-bottom: 2px solid #3498db; }
+
+        /* Product Grid */
+        .product-grid { display: flex; flex-wrap: wrap; gap: 15px; }
+        .product-card {
+            background: white; border-radius: 8px; padding: 15px; width: 220px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: transform 0.2s;
+        }
+        .product-card:hover { transform: translateY(-2px); }
+        .product-name { font-size: 15px; font-weight: bold; color: #2c3e50; margin-bottom: 5px; }
+        .product-price { font-size: 16px; color: #e74c3c; font-weight: bold; margin-bottom: 8px; }
+        .product-stock { font-size: 12px; color: #666; margin-bottom: 10px; }
+        .btn {
+            padding: 8px 14px; border: none; border-radius: 4px;
+            cursor: pointer; font-size: 13px; width: 100%;
+        }
+        .btn-add { background: #3498db; color: white; }
+        .btn-add:hover { background: #2980b9; }
+        .btn-add:disabled { background: #bbb; cursor: not-allowed; }
+
+        /* Cart */
+        .cart-panel {
+            background: white; border-radius: 8px; padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: sticky; top: 70px;
+        }
+        .cart-empty { text-align: center; padding: 30px; color: #999; }
+        .cart-item {
+            display: flex; align-items: center; gap: 10px; padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-item-info { flex: 1; }
+        .cart-item-name { font-size: 13px; font-weight: bold; }
+        .cart-item-price { font-size: 12px; color: #666; }
+        .qty-controls { display: flex; align-items: center; gap: 5px; }
+        .qty-btn {
+            width: 24px; height: 24px; border: 1px solid #ddd; background: white;
+            border-radius: 3px; cursor: pointer; font-size: 14px; display: flex;
+            align-items: center; justify-content: center;
+        }
+        .qty-btn:hover { background: #f0f0f0; }
+        .qty-value { font-size: 14px; font-weight: bold; min-width: 20px; text-align: center; }
+        .btn-remove { background: none; color: #e74c3c; border: none; cursor: pointer; font-size: 18px; padding: 0 5px; }
+        .btn-remove:hover { color: #c0392b; }
+
+        /* Cart Summary */
+        .cart-summary { margin-top: 15px; padding-top: 15px; border-top: 2px solid #eee; }
+        .summary-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 14px; }
+        .summary-row.total { font-weight: bold; font-size: 16px; color: #2c3e50; padding-top: 10px; border-top: 1px solid #ddd; }
+        .btn-checkout { background: #27ae60; color: white; padding: 12px; font-size: 15px; margin-top: 15px; width: 100%; }
+        .btn-checkout:hover { background: #219a52; }
+        .btn-checkout:disabled { background: #bbb; cursor: not-allowed; }
+        .btn-clear { background: #e74c3c; color: white; padding: 8px; font-size: 12px; margin-top: 8px; width: 100%; }
+        .btn-clear:hover { background: #c0392b; }
+
+        /* Notification */
+        .notification {
+            position: fixed; top: 70px; right: 20px; padding: 12px 20px;
+            background: #27ae60; color: white; border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2); z-index: 200;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+        /* Checkout Modal */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5); z-index: 300;
+            justify-content: center; align-items: center;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: white; border-radius: 12px; padding: 30px;
+            max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto;
+        }
+        .modal h2 { margin-bottom: 20px; }
+        .modal-close { float: right; background: none; border: none; font-size: 24px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">TechShop</div>
+        <span class="cart-badge" id="cart-count">Cart: 0 items</span>
+    </div>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- PRODUCTS -->
+            <div class="products-section">
+                <h2>Products</h2>
+                <div id="product-grid" class="product-grid">
+                    <!-- Rendered by JavaScript -->
+                </div>
+            </div>
+
+            <!-- CART -->
+            <div class="cart-section">
+                <h2>Shopping Cart</h2>
+                <div class="cart-panel">
+                    <div id="cart-items">
+                        <div class="cart-empty">Your cart is empty</div>
+                    </div>
+                    <div id="cart-summary" class="cart-summary" style="display:none;">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="cart-subtotal">Rp 0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping:</span>
+                            <span id="cart-shipping">Free</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="cart-total">Rp 0</span>
+                        </div>
+                        <button class="btn btn-checkout" id="btn-checkout" disabled>Checkout</button>
+                        <button class="btn btn-clear" id="btn-clear">Clear Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <h2>Checkout Summary</h2>
+            <div id="checkout-content"></div>
+        </div>
+    </div>
+
+    <script>
+        // ═══════════════════════════════════════════════
+        // PRODUCT DATA
+        // ═══════════════════════════════════════════════
+
+        const products = [
+            { id: 1, name: "Wireless Mouse", price: 350000, stock: 150, category: "Accessories", image: "🖱️" },
+            { id: 2, name: "Mechanical Keyboard", price: 850000, stock: 10, category: "Accessories", image: "⌨️" },
+            { id: 3, name: "USB-C Hub", price: 450000, stock: 200, category: "Accessories", image: "🔌" },
+            { id: 4, name: "Monitor 27\" FHD", price: 2800000, stock: 25, category: "Displays", image: "🖥️" },
+            { id: 5, name: "Monitor 32\" 4K", price: 5500000, stock: 15, category: "Displays", image: "🖥️" },
+            { id: 6, name: "Earbuds Pro", price: 1500000, stock: 0, category: "Audio", image: "🎧" },
+            { id: 7, name: "Bluetooth Speaker", price: 750000, stock: 45, category: "Audio", image: "🔊" },
+            { id: 8, name: "Mousepad XL", price: 120000, stock: 300, category: "Accessories", image: "📐" },
+            { id: 9, name: "Webcam HD", price: 650000, stock: 60, category: "Accessories", image: "📷" },
+            { id: 10, name: "SSD 1TB", price: 1200000, stock: 80, category: "Storage", image: "💾" },
+        ];
+
+        // ═══════════════════════════════════════════════
+        // CART STATE
+        // ═══════════════════════════════════════════════
+
+        // TODO 1: Create a cart array (empty at start)
+        // This will hold objects like: { productId, name, price, quantity }
+
+        // TODO 2: Create a function loadCart() that:
+        // - Reads cart from localStorage: JSON.parse(localStorage.getItem('techshop_cart'))
+        // - If found, sets cart to the loaded data
+        // - If not found, keeps cart as empty array
+
+        // TODO 3: Create a function saveCart() that:
+        // - Saves cart to localStorage: localStorage.setItem('techshop_cart', JSON.stringify(cart))
+
+        // ═══════════════════════════════════════════════
+        // HELPER FUNCTIONS
+        // ═══════════════════════════════════════════════
+
+        // TODO 4: Create formatRupiah(amount)
+
+        // TODO 5: Create showNotification(message) - show briefly, auto-hide after 2 seconds
+
+        // TODO 6: Create getCartItem(productId) - find and return cart item, or null
+
+        // ═══════════════════════════════════════════════
+        // CART OPERATIONS
+        // ═══════════════════════════════════════════════
+
+        // TODO 7: Create addToCart(productId) that:
+        // - Finds the product from products array
+        // - Checks if already in cart → increment quantity
+        // - If not in cart → push new item { productId, name, price, quantity: 1 }
+        // - Saves cart
+        // - Re-renders cart
+        // - Shows notification "[name] added to cart!"
+
+        // TODO 8: Create removeFromCart(productId) that:
+        // - Filters out the item from cart array
+        // - Saves cart
+        // - Re-renders cart
+        // - Shows notification "[name] removed from cart"
+
+        // TODO 9: Create updateQuantity(productId, newQuantity) that:
+        // - If newQuantity <= 0, remove the item (call removeFromCart)
+        // - If newQuantity > product stock, cap at stock and show warning
+        // - Otherwise, update the quantity
+        // - Saves cart
+        // - Re-renders cart
+
+        // TODO 10: Create clearCart() that:
+        // - Empties the cart array
+        // - Saves cart
+        // - Re-renders cart
+        // - Shows notification "Cart cleared!"
+
+        // ═══════════════════════════════════════════════
+        // CART CALCULATIONS
+        // ═══════════════════════════════════════════════
+
+        // TODO 11: Create getCartSubtotal() that returns sum of (price * quantity) for all items
+
+        // TODO 12: Create getCartItemCount() that returns total quantity of all items
+
+        // TODO 13: Create getShippingCost() that:
+        // - Returns 0 if subtotal >= 1000000 (free shipping over 1 million)
+        // - Returns 25000 otherwise
+
+        // TODO 14: Create getCartTotal() that returns subtotal + shipping cost
+
+        // ═══════════════════════════════════════════════
+        // RENDER FUNCTIONS
+        // ═══════════════════════════════════════════════
+
+        // TODO 15: Create renderProducts() that:
+        // - Gets #product-grid element
+        // - Loops through products array
+        // - For each product, creates a card with:
+        //   - Emoji image placeholder
+        //   - Product name, price, stock status
+        //   - "Add to Cart" button (disabled if stock === 0)
+        //   - Button onclick calls addToCart(product.id)
+        // - Uses innerHTML for simplicity
+
+        // TODO 16: Create renderCart() that:
+        // - Gets #cart-items element
+        // - If cart is empty, show "Your cart is empty"
+        // - Otherwise, for each cart item, render:
+        //   - Item name and unit price
+        //   - Quantity controls (- button, qty display, + button)
+        //   - Item total (price * quantity)
+        //   - Remove button (×)
+        // - Update cart summary display (subtotal, shipping, total)
+        // - Update cart count badge in header
+        // - Enable/disable checkout button
+
+        // TODO 17: Create checkout() that:
+        // - If cart is empty, show alert "Cart is empty!"
+        // - Otherwise, show the checkout modal with:
+        //   - List of all items with quantities and prices
+        //   - Subtotal, shipping, and total
+        //   - A "Confirm Order" button
+        //   - On confirm: show success message, clear cart, close modal
+
+        // ═══════════════════════════════════════════════
+        // EVENT LISTENERS
+        // ═══════════════════════════════════════════════
+
+        // TODO 18: Wire up event listeners:
+        // - #btn-clear → click → clearCart()
+        // - #btn-checkout → click → checkout()
+        // - #modal-close → click → close modal
+
+        // ═══════════════════════════════════════════════
+        // INITIALIZE
+        // ═══════════════════════════════════════════════
+
+        // TODO 19: On page load:
+        // - Call loadCart()
+        // - Call renderProducts()
+        // - Call renderCart()
+
+    </script>
+
+    <!--
+    ╔══════════════════════════════════════════════════════╗
+    ║  EXPLORATION CHALLENGES                              ║
+    ╠══════════════════════════════════════════════════════╣
+    ║  1. Add a "Search" input above the product grid     ║
+    ║     that filters products by name in real-time.     ║
+    ║  2. Add category filter buttons (All, Accessories,   ║
+    ║     Audio, Displays, Storage).                       ║
+    ║  3. Add a "Sort By" dropdown: Price Low-High,       ║
+    ║     Price High-Low, Name A-Z, Name Z-A.             ║
+    ║  4. Show a "You saved Rp X on shipping!" message    ║
+    ║     when the subtotal qualifies for free shipping.   ║
+    ║  5. Add a quantity stepper (+/-) on the product      ║
+    ║     card itself, so users can add multiple items     ║
+    ║     at once.                                         ║
+    ║  6. Add an "Undo" feature: after removing an item,   ║
+    ║     show a notification with an "Undo" link that     ║
+    ║     adds the item back.                              ║
+    ║  7. Add localStorage persistence for the cart —     ║
+    ║     the cart should survive page refreshes!          ║
+    ╚══════════════════════════════════════════════════════╝
+    -->
+
+    <script src="checks.js"></script>
+    <script src="../../nav.js"></script>
+    <script src="../../correction.js"></script>
+
+</body>
+</html>

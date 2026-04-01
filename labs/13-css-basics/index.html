@@ -1,0 +1,210 @@
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  LAB 13: CSS BASICS                                         ║
+║  Topic: Colors, fonts, box model, selectors                ║
+║                                                              ║
+║  LEARNING OBJECTIVES:                                        ║
+║  - Apply CSS styles using inline, internal, and external    ║
+║  - Use CSS selectors (element, class, id, descendant)       ║
+║  - Understand the CSS box model (margin, padding, border)   ║
+║  - Style the TechShop product catalog                        ║
+║                                                              ║
+║  INSTRUCTIONS:                                               ║
+║  Complete all TODOs inside the <style> tag.                 ║
+║  This lab uses internal CSS (in the <head>).                ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TechShop - Styled Product Catalog</title>
+
+    <style>
+        /* ═══════════════════════════════════════════════
+           SECTION 1: CSS SELECTORS
+           ═══════════════════════════════════════════════ */
+
+        /* TODO 1: Set the body background color to #f5f5f5 (light gray)
+           and font family to Arial, sans-serif */
+
+        /* TODO 2: Style all h1 headings:
+           - Color: #2c3e50 (dark blue)
+           - Text alignment: center
+           - Add a bottom border: 3px solid #3498db
+           - Padding bottom: 10px */
+
+        /* TODO 3: Style all h2 headings:
+           - Color: #2980b9
+           - Border left: 4px solid #3498db
+           - Padding left: 10px */
+
+        /* ═══════════════════════════════════════════════
+           SECTION 2: PRODUCT CARDS
+           ═══════════════════════════════════════════════ */
+
+        /* TODO 4: Style elements with class "product-card":
+           - Background: white
+           - Border: 1px solid #ddd
+           - Border radius: 8px
+           - Padding: 20px
+           - Margin: 15px
+           - Width: 300px
+           Hint: This creates a card-like appearance */
+
+        /* TODO 5: Style elements with class "product-name":
+           - Font size: 18px
+           - Color: #2c3e50
+           - Margin bottom: 5px */
+
+        /* TODO 6: Style elements with class "price":
+           - Font size: 20px
+           - Color: #e74c3c (red)
+           - Font weight: bold */
+
+        /* TODO 7: Style elements with class "old-price":
+           - Font size: 14px
+           - Color: #999
+           - Text decoration: line-through */
+
+        /* TODO 8: Style elements with class "badge":
+           - Background: #e74c3c
+           - Color: white
+           - Padding: 3px 8px
+           - Border radius: 3px
+           - Font size: 12px */
+
+        /* TODO 9: Style elements with class "stock-available":
+           - Color: #27ae60 (green) */
+
+        /* TODO 10: Style elements with class "stock-low":
+           - Color: #f39c12 (orange)
+           - Font weight: bold */
+
+        /* TODO 11: Style elements with class "stock-out":
+           - Color: #e74c3c (red)
+           - Font weight: bold */
+
+        /* ═══════════════════════════════════════════════
+           SECTION 3: TABLE STYLING
+           ═══════════════════════════════════════════════ */
+
+        /* TODO 12: Style the product table:
+           - Border collapse: collapse
+           - Width: 100%
+           - Margin top: 20px */
+
+        /* TODO 13: Style th elements inside the table:
+           - Background: #2c3e50
+           - Color: white
+           - Padding: 12px
+           - Text align: left */
+
+        /* TODO 14: Style td elements inside the table:
+           - Padding: 10px
+           - Border bottom: 1px solid #ddd */
+
+        /* TODO 15: Add a hover effect to table rows (tr:hover):
+           - Background: #f0f8ff */
+
+    </style>
+</head>
+<body>
+
+    <h1>TechShop - Product Catalog</h1>
+
+    <h2>Featured Products</h2>
+
+    <div class="product-card">
+        <h3 class="product-name">Wireless Mouse</h3>
+        <span class="badge">NEW</span>
+        <p class="old-price">Rp 450.000</p>
+        <p class="price">Rp 350.000</p>
+        <p class="stock-available">In Stock (150 units)</p>
+        <p>Optical sensor, 2.4GHz wireless, ergonomic design</p>
+    </div>
+
+    <div class="product-card">
+        <h3 class="product-name">Mechanical Keyboard</h3>
+        <span class="badge">SALE</span>
+        <p class="old-price">Rp 1.200.000</p>
+        <p class="price">Rp 850.000</p>
+        <p class="stock-low">Low Stock (only 10 left!)</p>
+        <p>RGB backlit, blue switches, full-size layout</p>
+    </div>
+
+    <div class="product-card">
+        <h3 class="product-name">Vintage Headphones</h3>
+        <p class="price">Rp 2.500.000</p>
+        <p class="stock-out">Out of Stock</p>
+        <p>Classic design, premium leather, studio quality</p>
+    </div>
+
+    <h2>Product Inventory</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Wireless Mouse</td>
+                <td>Accessories</td>
+                <td>Rp 350.000</td>
+                <td class="stock-available">150</td>
+            </tr>
+            <tr>
+                <td>Mechanical Keyboard</td>
+                <td>Accessories</td>
+                <td>Rp 850.000</td>
+                <td class="stock-low">10</td>
+            </tr>
+            <tr>
+                <td>Vintage Headphones</td>
+                <td>Audio</td>
+                <td>Rp 2.500.000</td>
+                <td class="stock-out">0</td>
+            </tr>
+            <tr>
+                <td>Monitor 27" FHD</td>
+                <td>Displays</td>
+                <td>Rp 2.800.000</td>
+                <td class="stock-available">25</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!--
+    ╔══════════════════════════════════════════════════════╗
+    ║  EXPLORATION CHALLENGES                              ║
+    ╠══════════════════════════════════════════════════════╣
+    ║  1. Change the product card to have a subtle shadow  ║
+    ║     using: box-shadow: 0 2px 5px rgba(0,0,0,0.1); ║
+    ║  2. Make the product card change its border color   ║
+    ║     when hovered.                                    ║
+    ║  3. Add a transition effect:                         ║
+    ║     transition: transform 0.2s;                     ║
+    ║     And on hover: transform: scale(1.02);           ║
+    ║  4. Create a "featured" class that adds a gold      ║
+    ║     border to the product card.                      ║
+    ║  5. Style the table to have alternating row colors  ║
+    ║     (zebra striping) using tr:nth-child(even).      ║
+    ║  6. Research: What is the CSS box model? Draw a     ║
+    ║     diagram showing content, padding, border,       ║
+    ║     and margin. What does box-sizing: border-box    ║
+    ║     do?                                              ║
+    ╚══════════════════════════════════════════════════════╝
+    -->
+
+    <script src="checks.js"></script>
+    <script src="../../nav.js"></script>
+    <script src="../../correction.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  LAB 9: BASIC HTML FORM                                     ║
+║  Topic: Text inputs, labels, and form structure              ║
+║                                                              ║
+║  LEARNING OBJECTIVES:                                        ║
+║  - Create a form with <form> tag                            ║
+║  - Use <label> with <input> for text fields                ║
+║  - Understand name, id, placeholder, required attributes    ║
+║  - Create a product registration form for TechShop          ║
+║                                                              ║
+║  INSTRUCTIONS:                                               ║
+║  Complete all TODOs. Submit the form to see how the         ║
+║  data is sent (it will show in the URL with method="get").  ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TechShop - Add New Product</title>
+</head>
+<body>
+
+    <h1>Add New Product</h1>
+
+    <!-- TODO 1: Create a form that uses GET method.
+         Action can be "#" (stays on same page).
+         <form method="get" action="#"> -->
+
+    <!-- TODO 2: Create a text input for "Product Name"
+         Use <label> connected to the input via "for" attribute.
+         Add placeholder="e.g. Wireless Mouse"
+         Make it required. -->
+
+    <!-- TODO 3: Create a text input for "Brand"
+         Placeholder: "e.g. Logitech"
+         Not required. -->
+
+    <!-- TODO 4: Create a number input for "Price (Rp)"
+         Minimum value: 0
+         Placeholder: "e.g. 350000"
+         Required. -->
+
+    <!-- TODO 5: Create a number input for "Stock Quantity"
+         Minimum value: 0
+         Placeholder: "e.g. 100"
+         Required. -->
+
+    <!-- TODO 6: Create a text input for "Product Description"
+         This should be a <textarea> instead of <input>!
+         Add rows="4" and cols="50"
+         Placeholder: "Describe the product features..."
+         Required. -->
+
+    <!-- TODO 7: Create a text input for "Product Code / SKU"
+         Placeholder: "e.g. TS-MOUSE-001"
+         Use the pattern attribute to require uppercase letters and numbers only.
+         Hint: pattern="[A-Z0-9-]+" -->
+
+    <!-- TODO 8: Create an email input for "Supplier Email"
+         Type should be "email" for automatic validation
+         Required. -->
+
+    <!-- TODO 9: Add a Submit button with value "Add Product" -->
+
+    <!-- TODO 10: Add a Reset button to clear the form -->
+
+    <!-- End form -->
+
+    <!--
+    ╔══════════════════════════════════════════════════════╗
+    ║  EXPLORATION CHALLENGES                              ║
+    ╠══════════════════════════════════════════════════════╣
+    ║  1. Submit the form and look at the URL. What do     ║
+    ║     you see? Now change method="get" to              ║
+    ║     method="post". What's different?                 ║
+    ║  2. Remove the "for" attribute from a <label>.       ║
+    ║     Can you still click the label to focus the       ║
+    ║     input? Now wrap the <input> INSIDE the <label>.  ║
+    ║     Does that work?                                  ║
+    ║  3. Add autocomplete="off" to the form. What         ║
+    ║     does it do?                                      ║
+    ║  4. Try the "password" input type. How is it         ║
+    ║     different from "text"?                           ║
+    ║  5. Research: What is the difference between        ║
+    ║     id and name attributes? Why do we need both?     ║
+    ║  6. Add maxlength="50" to the product name. Try     ║
+    ║     typing more than 50 characters.                  ║
+    ╚══════════════════════════════════════════════════════╝
+    -->
+
+    <script src="checks.js"></script>
+    <script src="../../nav.js"></script>
+    <script src="../../correction.js"></script>
+</body>
+</html>

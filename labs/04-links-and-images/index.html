@@ -1,0 +1,111 @@
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  LAB 4: LINKS, IMAGES & SEMANTIC HTML                       ║
+║  Topic: Navigation and Media Elements                       ║
+║                                                              ║
+║  LEARNING OBJECTIVES:                                        ║
+║  - Create hyperlinks with <a> tag (absolute & relative)     ║
+║  - Embed images with <img> tag                             ║
+║  - Understand semantic HTML elements                       ║
+║  - Build a navigation structure for TechShop               ║
+║                                                              ║
+║  INSTRUCTIONS:                                               ║
+║  Complete all TODOs. Use placeholder images from            ║
+║  https://picsum.photos for testing.                        ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TechShop - Home</title>
+</head>
+<body>
+
+    <!-- TODO 1: Create a navigation bar using a <nav> element.
+         Inside, add links (anchor tags) for:
+         - Home (links to current page using #)
+         - Products (links to #products)
+         - Contact (links to #contact)
+         Hint: Use a <ul> with <li> for each link -->
+
+    <!-- TODO 2: Add a logo text "TechShop" as an <a> link that goes to # -->
+
+    <hr>
+
+    <header>
+        <h1>Welcome to TechShop</h1>
+        <p>Your trusted technology partner since 2020</p>
+    </header>
+
+    <main>
+        <section id="products">
+            <h2>Featured Products</h2>
+
+            <!-- TODO 3: Add an image for a laptop product.
+                 Use: <img src="https://picsum.photos/seed/laptop/300/200" alt="Laptop">
+                 The alt attribute describes the image for screen readers -->
+
+            <h3>ProBook Ultra 15"</h3>
+            <p>Powerful laptop for professionals.</p>
+            <!-- TODO 4: Add a "View Details" link that goes to # -->
+            <!-- TODO 5: Make the link open in a NEW TAB using the target attribute -->
+
+        </section>
+
+        <section>
+            <h2>Product Gallery</h2>
+
+            <!-- TODO 6: Add 3 product images using different seed values:
+                 - https://picsum.photos/seed/phone/200/200 (alt="Smartphone")
+                 - https://picsum.photos/seed/headphones/200/200 (alt="Headphones")
+                 - https://picsum.photos/seed/watch/200/200 (alt="Smart Watch")
+                 Hint: The seed value ensures you get a consistent image -->
+
+            <!-- TODO 7: Make each image a clickable link.
+                 Wrap each <img> inside an <a> tag that links to # -->
+
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>Email us at:</p>
+            <!-- TODO 8: Create a mailto link for "support@techshop.com" -->
+
+            <p>Follow us on social media:</p>
+            <!-- TODO 9: Create a link to "https://facebook.com/techshop" with text "Facebook"
+                 Add title="Visit our Facebook page" as a tooltip -->
+
+        </section>
+    </main>
+
+    <!-- TODO 10: Add a <footer> with copyright info:
+         "© 2026 TechShop. All rights reserved." -->
+
+    <!--
+    ╔══════════════════════════════════════════════════════╗
+    ║  EXPLORATION CHALLENGES                              ║
+    ╠══════════════════════════════════════════════════════╣
+    ║  1. What happens if you remove the alt attribute     ║
+    ║     from an image? Why is alt important?             ║
+    ║  2. Create an internal link from "Home" to the      ║
+    ║     "Contact" section. (Hint: You already have      ║
+    ║     id="contact" on the section)                    ║
+    ║  3. What is the difference between a relative link   ║
+    ║     (e.g., "about.html") and an absolute link       ║
+    ║     (e.g., "https://...")?                          ║
+    ║  4. Research: What are semantic HTML tags and why    ║
+    ║     are they important? (header, nav, main, etc.)   ║
+    ║  5. Try adding width="150" to an image. What        ║
+    ║     happens? Is this the best way to resize images?  ║
+    ║  6. What does the <figure> and <figcaption> tag do?  ║
+    ║     Try wrapping an image with them.                 ║
+    ╚══════════════════════════════════════════════════════╝
+    -->
+
+    <script src="checks.js"></script>
+    <script src="../../nav.js"></script>
+    <script src="../../correction.js"></script>
+</body>
+</html>
