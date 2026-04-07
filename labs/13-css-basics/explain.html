@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 13: CSS Basics — Concept Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f8fafc; color: #1e293b; line-height: 1.7;
+            max-width: 820px; margin: 0 auto; padding: 32px 24px;
+        }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #6366f1; text-decoration: none; font-size: 14px;
+            font-weight: 500; margin-bottom: 24px; padding: 6px 14px;
+            background: #eef2ff; border-radius: 6px; transition: background .15s;
+        }
+        .back-link:hover { background: #e0e7ff; }
+        h1 { font-size: 28px; font-weight: 700; color: #1e293b; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 3px solid #6366f1; }
+        .subtitle { font-size: 15px; color: #64748b; margin-bottom: 28px; }
+        h2 { font-size: 20px; font-weight: 700; color: #1e293b; margin: 32px 0 12px; padding: 8px 0 8px 12px; border-left: 4px solid #6366f1; }
+        h3 { font-size: 16px; font-weight: 600; color: #334155; margin: 20px 0 8px; }
+        p { margin-bottom: 12px; font-size: 15px; }
+        ul, ol { margin: 8px 0 16px 24px; font-size: 15px; }
+        li { margin-bottom: 4px; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 16px 20px; border-radius: 8px; overflow-x: auto; margin: 12px 0 16px; font-size: 13px; line-height: 1.6; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        code { background: #e2e8f0; color: #6366f1; padding: 2px 6px; border-radius: 4px; font-size: 13px; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        pre code { background: none; color: inherit; padding: 0; }
+        .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px; margin: 12px 0 16px; overflow-x: auto; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; font-size: 13px; line-height: 1.4; color: #334155; white-space: pre; }
+        .tip-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #22c55e; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .tip-box strong { color: #15803d; }
+        .warning-box { background: #fef3c7; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .warning-box strong { color: #b45309; }
+        .danger-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .danger-box strong { color: #dc2626; }
+        table.compare { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 14px; }
+        table.compare th, table.compare td { border: 1px solid #e2e8f0; padding: 10px 14px; text-align: left; }
+        table.compare th { background: #1e293b; color: #fff; font-weight: 600; }
+        table.compare tr:nth-child(even) { background: #f8fafc; }
+        .try-it { background: #eef2ff; border: 1px dashed #a5b4fc; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .try-it strong { color: #4f46e5; }
+        @media (max-width: 768px) { body { padding: 20px 16px; } h1 { font-size: 22px; } pre, .diagram { font-size: 11px; } }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">&larr; Back to Lab Exercise</a>
+
+    <h1>Lab 13: CSS Basics</h1>
+    <p class="subtitle">A beginner-friendly guide to making your HTML pages look great with CSS (Cascading Style Sheets).</p>
+
+    <!-- ============================== -->
+    <h2>1. What is CSS?</h2>
+
+    <p>CSS stands for <strong>Cascading Style Sheets</strong>. It is the language used to control how HTML elements look on a web page &mdash; things like colors, fonts, spacing, borders, and layout.</p>
+
+    <p>Think of it this way:</p>
+    <ul>
+        <li><strong>HTML</strong> is the <em>structure</em> &mdash; the walls, floors, and rooms of a building.</li>
+        <li><strong>CSS</strong> is the <em>style</em> &mdash; the paint colors, furniture placement, lighting, and decorations.</li>
+    </ul>
+
+    <p>Without CSS, a web page shows all its content with the browser&rsquo;s default styling &mdash; plain black text on a white background, no colors, no spacing, nothing special. CSS is what turns that raw content into a polished, professional-looking page.</p>
+
+    <div class="tip-box">
+        <strong>Analogy:</strong> Imagine a recipe website. The HTML lists the ingredients and instructions. The CSS decides whether the page uses a warm orange theme with a fun handwritten font, or a sleek dark theme with clean modern typography &mdash; same content, completely different feel.
+    </div>
+
+    <!-- ============================== -->
+    <h2>2. Three Ways to Add CSS</h2>
+
+    <p>There are three methods for applying CSS to your HTML. Each has its own use case:</p>
+
+    <h3>Inline CSS</h3>
+    <p>Write the style directly inside the HTML tag using the <code>style</code> attribute.</p>
+    <pre><code>&lt;!-- A travel blog post title in blue --&gt;
+&lt;h1 style="color: blue; text-align: center;"&gt;My Trip to Kyoto&lt;/h1&gt;</code></pre>
+    <p><strong>Pros:</strong> Quick for one-off changes. <strong>Cons:</strong> Hard to maintain. If you have 50 headings, you must copy the same style 50 times.</p>
+
+    <h3>Internal CSS</h3>
+    <p>Place a <code>&lt;style&gt;</code> block inside the <code>&lt;head&gt;</code> of your HTML file.</p>
+    <pre><code>&lt;head&gt;
+  &lt;style&gt;
+    h1 {
+      color: blue;
+      text-align: center;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;</code></pre>
+    <p><strong>Pros:</strong> Keeps all styles in one place within the file. <strong>Cons:</strong> Only works for that single HTML page &mdash; not reusable across multiple pages.</p>
+
+    <h3>External CSS</h3>
+    <p>Write your styles in a separate <code>.css</code> file and link it from your HTML.</p>
+    <pre><code>&lt;!-- Inside &lt;head&gt; of your HTML file --&gt;
+&lt;link rel="stylesheet" href="styles.css"&gt;</code></pre>
+    <pre><code>/* Inside styles.css */
+h1 {
+  color: blue;
+  text-align: center;
+}</code></pre>
+    <p><strong>Pros:</strong> One CSS file can style many HTML pages. Easy to update. <strong>Cons:</strong> Requires an extra file. This is the <strong>recommended approach</strong> for any real project.</p>
+
+    <table class="compare">
+        <tr>
+            <th>Method</th>
+            <th>Where</th>
+            <th>Best For</th>
+            <th>Reusability</th>
+        </tr>
+        <tr>
+            <td>Inline</td>
+            <td><code>style=""</code> on a tag</td>
+            <td>Quick, one-time fixes</td>
+            <td>Poor</td>
+        </tr>
+        <tr>
+            <td>Internal</td>
+            <td><code>&lt;style&gt;</code> in <code>&lt;head&gt;</code></td>
+            <td>Single-page projects</td>
+            <td>Medium</td>
+        </tr>
+        <tr>
+            <td>External</td>
+            <td><code>.css</code> file + <code>&lt;link&gt;</code></td>
+            <td>Multi-page websites</td>
+            <td>Best</td>
+        </tr>
+    </table>
+
+    <!-- ============================== -->
+    <h2>3. CSS Selectors</h2>
+
+    <p>A <strong>selector</strong> tells the browser <em>which</em> HTML elements to style. This is the first part of every CSS rule.</p>
+
+    <div class="diagram">Element:    p { color: red; }         &lt;-- All &lt;p&gt; tags on the page
+Class:      .recipe-card { ... }     &lt;-- Elements with class="recipe-card"
+ID:         #main-title { ... }     &lt;-- The element with id="main-title"
+Descendant: .recipe-card h3 { ... } &lt;-- &lt;h3&gt; tags inside .recipe-card</div>
+
+    <h3>Element Selectors</h3>
+    <p>Targets every instance of an HTML tag. Broad and simple.</p>
+    <pre><code>/* Makes ALL paragraphs on the page use a larger font */
+p {
+  font-size: 18px;
+}</code></pre>
+
+    <h3>Class Selectors</h3>
+    <p>Targets elements that have a specific <code>class</code> attribute. The most commonly used selector because classes are <strong>reusable</strong> &mdash; you can apply the same class to many elements.</p>
+    <pre><code>/* In HTML: */
+&lt;div class="recipe-card"&gt;Pancake Recipe&lt;/div&gt;
+&lt;div class="recipe-card"&gt;Pasta Recipe&lt;/div&gt;
+
+/* In CSS: */
+.recipe-card {
+  background: #fff8e7;
+  border: 2px solid #f0c040;
+  padding: 16px;
+  border-radius: 8px;
+}</code></pre>
+
+    <h3>ID Selectors</h3>
+    <p>Targets the <strong>single</strong> element with a specific <code>id</code> attribute. IDs must be unique on a page &mdash; no two elements should share the same ID.</p>
+    <pre><code>/* In HTML: */
+&lt;h1 id="main-title"&gt;Grandma's Kitchen&lt;/h1&gt;
+
+/* In CSS: */
+#main-title {
+  font-size: 36px;
+  color: #c0392b;
+}</code></pre>
+
+    <h3>Descendant Selectors</h3>
+    <p>Targets elements that are <strong>nested inside</strong> another element. You write the outer selector, then a space, then the inner selector.</p>
+    <pre><code>/* Only &lt;h3&gt; tags that are inside .recipe-card get styled */
+.recipe-card h3 {
+  color: #e67e22;
+  margin-bottom: 8px;
+}</code></pre>
+
+    <div class="tip-box">
+        <strong>When to use which?</strong> Use <strong>class selectors</strong> for most of your styling &mdash; they are flexible and reusable. Use <strong>element selectors</strong> for global defaults (like setting a base font for the whole page). Use <strong>ID selectors</strong> sparingly &mdash; only for truly unique elements like the page header or a specific section.
+    </div>
+
+    <!-- ============================== -->
+    <h2>4. The Box Model</h2>
+
+    <p>This is one of the most important concepts in CSS. <strong>Every HTML element is a rectangular box.</strong> The box model describes the layers that make up that box, from inside out: <strong>content &rarr; padding &rarr; border &rarr; margin</strong>.</p>
+
+    <div class="diagram">+--------------------- margin ---------------------+
+|  +--------------- border ---------------+        |
+|  |  +----------- padding -----------+   |        |
+|  |  |                               |   |        |
+|  |  |          CONTENT              |   |        |
+|  |  |       (text, images)          |   |        |
+|  |  |                               |   |        |
+|  |  +-------------------------------+   |        |
+|  +---------------------------------------+        |
++---------------------------------------------------+
+
+Total width = margin-left + border-left + padding-left
+            + content-width + padding-right + border-right + margin-right</div>
+
+    <h3>Each Layer Explained</h3>
+    <ul>
+        <li><strong>Content</strong> &mdash; The actual stuff inside the element: text, images, etc. You set its width and height.</li>
+        <li><strong>Padding</strong> &mdash; Space <em>between</em> the content and the border. Pushes the content inward, giving it breathing room.</li>
+        <li><strong>Border</strong> &mdash; The visible line around the padding. Can be solid, dashed, dotted, etc.</li>
+        <li><strong>Margin</strong> &mdash; Space <em>outside</em> the border. Creates distance between this element and its neighbors.</li>
+    </ul>
+
+    <p>Imagine a framed photograph on a wall:</p>
+    <ul>
+        <li><strong>Content</strong> = the photo itself</li>
+        <li><strong>Padding</strong> = the mat board around the photo</li>
+        <li><strong>Border</strong> = the picture frame</li>
+        <li><strong>Margin</strong> = the empty wall space between frames</li>
+    </ul>
+
+    <pre><code>/* A recipe card with all box model layers */
+.recipe-card {
+  /* Content */
+  width: 300px;
+
+  /* Padding: 20px on all sides */
+  padding: 20px;
+
+  /* Border: 2px, solid line, golden color */
+  border: 2px solid #f0c040;
+
+  /* Margin: 16px on all sides */
+  margin: 16px;
+
+  background: #fff8e7;
+}</code></pre>
+
+    <div class="tip-box">
+        <strong>Always use <code>box-sizing: border-box</code>!</strong><br>
+        By default, CSS adds padding and border <em>on top of</em> the width you set. So a <code>width: 300px</code> element with <code>padding: 20px</code> actually becomes 340px wide &mdash; which can break your layout!<br><br>
+        <code>box-sizing: border-box</code> makes padding and border <em>included</em> in the width. So <code>width: 300px</code> stays 300px total, and the content area shrinks to fit.<br><br>
+        Most developers apply this to every element globally:
+        <pre><code>*, *::before, *::after {
+  box-sizing: border-box;
+}</code></pre>
+    </div>
+
+    <!-- ============================== -->
+    <h2>5. Colors in CSS</h2>
+
+    <p>CSS gives you several ways to specify colors:</p>
+
+    <h3>Named Colors</h3>
+    <p>CSS has 147 predefined color names. Easy to remember.</p>
+    <pre><code>/* A sports team website */
+.team-banner {
+  background: crimson;       /* A deep red */
+  color: white;
+}
+.score-display {
+  color: darkgreen;          /* A dark shade of green */
+}</code></pre>
+    <p>Common named colors: <code>red</code>, <code>blue</code>, <code>green</code>, <code>orange</code>, <code>purple</code>, <code>black</code>, <code>white</code>, <code>gray</code>, <code>gold</code>, <code>crimson</code>, <code>teal</code>, <code>coral</code>, and many more.</p>
+
+    <h3>Hexadecimal (Hex) Colors</h3>
+    <p>A 6-character code preceded by <code>#</code>. Each pair of characters represents Red, Green, and Blue values from <code>00</code> (none) to <code>ff</code> (full).</p>
+    <pre><code>/* Hex color breakdown: #RRGGBB */
+background: #ff0000;  /* Pure red   (ff red, 00 green, 00 blue) */
+background: #3498db;  /* Sky blue   (34 red, 98 green, db blue) */
+background: #2ecc71;  /* Emerald    (2e red, cc green, 71 blue) */
+background: #f39c12;  /* Orange     (f3 red, 9c green, 12 blue) */</code></pre>
+
+    <h3>RGB Colors</h3>
+    <p>Uses the <code>rgb()</code> function with three numbers from 0 to 255 for Red, Green, and Blue.</p>
+    <pre><code>background: rgb(255, 0, 0);    /* Pure red */
+background: rgb(52, 152, 219);  /* Sky blue */
+background: rgb(46, 204, 113);  /* Emerald */</code></pre>
+
+    <h3>RGBA Colors (with Transparency)</h3>
+    <p>Add an alpha (opacity) value from 0 (fully transparent) to 1 (fully opaque).</p>
+    <pre><code>/* A semi-transparent dark overlay for a photo gallery */
+.photo-overlay {
+  background: rgba(0, 0, 0, 0.5);  /* 50% transparent black */
+  color: white;
+}</code></pre>
+
+    <div class="tip-box">
+        <strong>Picking colors:</strong> You don&rsquo;t need to memorize hex codes. Use a color picker tool (search &ldquo;color picker&rdquo; in Google) to visually choose a color and copy its hex or RGB value.
+    </div>
+
+    <!-- ============================== -->
+    <h2>6. CSS Shorthand Properties</h2>
+
+    <p>CSS lets you combine multiple related properties into a single line. This makes your code shorter and easier to read.</p>
+
+    <h3>Border Shorthand</h3>
+    <p>Instead of writing three separate properties, you can combine them:</p>
+    <pre><code>/* Long form (three separate lines) */
+border-width: 3px;
+border-style: solid;
+border-color: #3498db;
+
+/* Shorthand (one line!) */
+border: 3px solid #3498db;</code></pre>
+
+    <div class="diagram">border: 3px solid #3498db;
+         |     |      |
+         |     |      +-- border-color
+         |     +--------- border-style (solid, dashed, dotted, etc.)
+         +--------------- border-width</div>
+
+    <h3>Other Common Shorthands</h3>
+    <pre><code>/* Padding shorthand: top, right, bottom, left (clockwise) */
+padding: 10px 20px 10px 20px;
+
+/* When top/bottom are equal AND left/right are equal: */
+padding: 10px 20px;   /* 10px top/bottom, 20px left/right */
+
+/* When all four sides are equal: */
+padding: 16px;        /* 16px on every side */
+
+/* Margin works the same way */
+margin: 10px 20px;
+margin: 16px;
+
+/* Background shorthand */
+background: #f0c040 url("pattern.png") no-repeat center;</code></pre>
+
+    <div class="warning-box">
+        <strong>Remember the clockwise order:</strong> When you write <code>padding: 10px 20px 10px 20px</code>, the values go <strong>top, right, bottom, left</strong> (think of a clock: 12, 3, 6, 9). This pattern applies to padding, margin, and border-radius.
+    </div>
+
+    <!-- ============================== -->
+    <h2>7. The <code>:hover</code> Pseudo-class</h2>
+
+    <p>A <strong>pseudo-class</strong> is a keyword you add to a selector to style an element in a special state. The most common one is <code>:hover</code>, which applies styles when the user moves their mouse pointer over an element.</p>
+
+    <pre><code>/* A sports league table &mdash; rows highlight on hover */
+.league-table tr:hover {
+  background-color: #e8f4fd;
+}
+
+/* Navigation links that change color on hover */
+.nav-link:hover {
+  color: #e74c3c;
+  text-decoration: underline;
+}
+
+/* A travel destination card that lifts up on hover */
+.destination-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}</code></pre>
+
+    <p>How it works: the browser watches for mouse events. When the cursor enters the element, the <code>:hover</code> styles activate. When the cursor leaves, they deactivate and the original styles return.</p>
+
+    <div class="tip-box">
+        <strong>Hover works on more than just links!</strong> You can use <code>:hover</code> on any HTML element &mdash; table rows, divs, buttons, images, list items, and more. It is a great way to give users visual feedback that an element is interactive.
+    </div>
+
+    <!-- ============================== -->
+    <h2>8. Common Mistakes</h2>
+
+    <h3>Mistake 1: Forgetting <code>#</code> for IDs and <code>.</code> for Classes</h3>
+    <p>The selector prefix tells CSS what <em>type</em> of selector you are using. Mix them up and your styles won&rsquo;t apply.</p>
+    <pre><code>/* WRONG - these won't work as intended */
+header { }       /* This targets &lt;header&gt; elements, NOT id="header" */
+featured { }     /* This is invalid - nothing matches */
+
+/* CORRECT */
+#header { }      /* Targets id="header" */
+.featured { }    /* Targets class="featured" */</code></pre>
+
+    <h3>Mistake 2: Margin Collapsing</h3>
+    <p>When two vertical margins touch each other (e.g., the bottom margin of one element meets the top margin of the next), they <strong>collapse</strong> &mdash; they overlap instead of adding up. The larger margin wins.</p>
+    <pre><code>/* Two recipe cards stacked vertically */
+.card {
+  margin-bottom: 30px;  /* You might expect 60px gap between cards... */
+}
+
+/* But the actual gap is only 30px, not 60px! */
+/* The two 30px margins collapse into one 30px margin. */</code></pre>
+    <div class="warning-box">
+        <strong>Heads up:</strong> Margin collapsing only happens with <strong>vertical</strong> (top/bottom) margins. Horizontal (left/right) margins always add up normally.
+    </div>
+
+    <h3>Mistake 3: Not Setting <code>box-sizing: border-box</code></h3>
+    <p>Without <code>box-sizing: border-box</code>, padding and border are added <em>outside</em> your declared width. This means elements become wider than you expect, causing layouts to break.</p>
+    <pre><code>/* WITHOUT border-box */
+.card {
+  width: 300px;
+  padding: 20px;    /* Actual rendered width = 340px! */
+  border: 2px solid #ccc;  /* Now it's 344px! */
+}
+
+/* WITH border-box */
+.card {
+  box-sizing: border-box;
+  width: 300px;     /* Actual rendered width = 300px (content shrinks) */
+  padding: 20px;
+  border: 2px solid #ccc;
+}</code></pre>
+
+    <h3>Mistake 4: Forgetting <code>border-collapse: collapse</code> on Tables</h3>
+    <p>By default, HTML tables have <strong>double borders</strong> &mdash; each cell has its own border, and they don&rsquo;t merge with neighboring cells. This looks messy.</p>
+    <pre><code>/* A scoreboard table */
+.scoreboard {
+  border-collapse: collapse;  /* This merges adjacent cell borders */
+}
+
+.scoreboard th,
+.scoreboard td {
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+}</code></pre>
+    <div class="danger-box">
+        <strong>Always add <code>border-collapse: collapse</code></strong> to your table styling. Without it, every cell will have a visible gap between its border and the neighbor&rsquo;s border, creating an ugly double-line effect.
+    </div>
+
+    <div class="try-it">
+        <strong>Try it yourself:</strong> Open any website, right-click on an element, and choose &ldquo;Inspect&rdquo; (in Chrome/Firefox/Edge). Look at the <em>Computed</em> and <em>Box Model</em> panels to see how padding, border, and margin are applied in real time. You can even edit the CSS values live and watch the page change instantly!
+    </div>
+
+    <script src="../../nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 04: Links, Images &amp; Semantic HTML — Concept Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f8fafc; color: #1e293b; line-height: 1.7;
+            max-width: 820px; margin: 0 auto; padding: 32px 24px;
+        }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #6366f1; text-decoration: none; font-size: 14px;
+            font-weight: 500; margin-bottom: 24px; padding: 6px 14px;
+            background: #eef2ff; border-radius: 6px; transition: background .15s;
+        }
+        .back-link:hover { background: #e0e7ff; }
+        h1 { font-size: 28px; font-weight: 700; color: #1e293b; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 3px solid #6366f1; }
+        .subtitle { font-size: 15px; color: #64748b; margin-bottom: 28px; }
+        h2 { font-size: 20px; font-weight: 700; color: #1e293b; margin: 32px 0 12px; padding: 8px 0 8px 12px; border-left: 4px solid #6366f1; }
+        h3 { font-size: 16px; font-weight: 600; color: #334155; margin: 20px 0 8px; }
+        p { margin-bottom: 12px; font-size: 15px; }
+        ul, ol { margin: 8px 0 16px 24px; font-size: 15px; }
+        li { margin-bottom: 4px; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 16px 20px; border-radius: 8px; overflow-x: auto; margin: 12px 0 16px; font-size: 13px; line-height: 1.6; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        code { background: #e2e8f0; color: #6366f1; padding: 2px 6px; border-radius: 4px; font-size: 13px; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        pre code { background: none; color: inherit; padding: 0; }
+        .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px; margin: 12px 0 16px; overflow-x: auto; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; font-size: 13px; line-height: 1.4; color: #334155; white-space: pre; }
+        .tip-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #22c55e; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .tip-box strong { color: #15803d; }
+        .warning-box { background: #fef3c7; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .warning-box strong { color: #b45309; }
+        .danger-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .danger-box strong { color: #dc2626; }
+        table.compare { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 14px; }
+        table.compare th, table.compare td { border: 1px solid #e2e8f0; padding: 10px 14px; text-align: left; }
+        table.compare th { background: #1e293b; color: #fff; font-weight: 600; }
+        table.compare tr:nth-child(even) { background: #f8fafc; }
+        .try-it { background: #eef2ff; border: 1px dashed #a5b4fc; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .try-it strong { color: #4f46e5; }
+        @media (max-width: 768px) { body { padding: 20px 16px; } h1 { font-size: 22px; } pre, .diagram { font-size: 11px; } }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">&larr; Back to Lab Exercise</a>
+
+    <h1>Lab 04: Links, Images &amp; Semantic HTML</h1>
+    <p class="subtitle">A beginner-friendly guide to connecting pages, displaying pictures, and writing meaningful HTML structure.</p>
+
+    <!-- ============================================================ -->
+    <h2>1. Hyperlinks (&lt;a&gt; Tag)</h2>
+
+    <p>
+        The <code>&lt;a&gt;</code> tag (short for <strong>anchor</strong>) is how we create clickable links in HTML.
+        Without links, every web page would be an isolated island. Links are what turn individual pages into a <em>web</em>.
+    </p>
+
+    <p>
+        The most important attribute of the <code>&lt;a&gt;</code> tag is <code>href</code> (hypertext reference) &mdash;
+        it tells the browser <strong>where</strong> to go when the user clicks the link.
+    </p>
+
+    <h3>Basic Syntax</h3>
+    <pre><code>&lt;a href="DESTINATION"&gt;Click here&lt;/a&gt;</code></pre>
+
+    <h3>Travel Website Example</h3>
+    <p>Imagine you are building a travel blog called <strong>Wanderlust Journeys</strong>. You want to link to an external booking site and also link between your own pages:</p>
+
+    <pre><code>&lt;!-- Absolute URL: links to a completely different website --&gt;
+&lt;p&gt;Book your next trip on
+  &lt;a href="https://www.booking.com"&gt;Booking.com&lt;/a&gt;
+&lt;/p&gt;
+
+&lt;!-- Relative URL: links to another page on YOUR site --&gt;
+&lt;p&gt;Read our &lt;a href="destinations/bali.html"&gt;Bali Travel Guide&lt;/a&gt;&lt;/p&gt;
+
+&lt;p&gt;Back to &lt;a href="../index.html"&gt;Home&lt;/a&gt;&lt;/p&gt;</code></pre>
+
+    <div class="tip-box">
+        <strong>Key idea:</strong> The text between <code>&lt;a&gt;</code> and <code>&lt;/a&gt;</code> is what the user actually sees and clicks on. It is called the <strong>link text</strong>. Always make it descriptive &mdash; "Read our Bali Travel Guide" is much better than "click here".
+    </div>
+
+    <!-- ============================================================ -->
+    <h2>2. Absolute vs Relative URLs</h2>
+
+    <p>Every link uses a <strong>URL</strong> (Uniform Resource Locator) to specify the destination.
+    There are two types:</p>
+
+    <h3>Absolute URL</h3>
+    <p>The full, complete address including the protocol (<code>https://</code>), domain name, and path.
+    It works from <strong>any page on the internet</strong>.</p>
+    <pre><code>https://www.lonelyplanet.com/bali</code></pre>
+
+    <h3>Relative URL</h3>
+    <p>A shorter path that is relative to the <strong>current file's location</strong>.
+    It only works when the linked file is on the same website.</p>
+    <pre><code>destinations/bali.html       &lt;!-- go into "destinations" folder --&gt;
+../index.html                &lt;!-- go up one folder, then open index.html --&gt;
+gallery/photos.html          &lt;!-- go into "gallery" folder --&gt;</code></pre>
+
+    <div class="diagram">Absolute URL (full address):
+https://www.example.com/about
++-----------------------------+
+Works from ANY page
+
+Relative URL (path from current file):
+about.html
+pages/contact.html
+../index.html
++------------------+
+Only works relative to current location</div>
+
+    <table class="compare">
+        <tr>
+            <th>Feature</th>
+            <th>Absolute URL</th>
+            <th>Relative URL</th>
+        </tr>
+        <tr>
+            <td>Example</td>
+            <td><code>https://www.booking.com/hotels</code></td>
+            <td><code>hotels/budget.html</code></td>
+        </tr>
+        <tr>
+            <td>Points to</td>
+            <td>External sites or any specific page</td>
+            <td>Pages on your own site</td>
+        </tr>
+        <tr>
+            <td>Works from anywhere?</td>
+            <td>Yes</td>
+            <td>No &mdash; depends on current file location</td>
+        </tr>
+        <tr>
+            <td>When to use</td>
+            <td>Linking to other websites</td>
+            <td>Linking between your own pages</td>
+        </tr>
+    </table>
+
+    <div class="tip-box">
+        <strong>Rule of thumb:</strong> If the link goes to a <strong>different website</strong>, use an absolute URL.
+        If it goes to <strong>another page on your own site</strong>, use a relative URL. Relative URLs keep your project portable &mdash; you can move the entire folder and the links still work.
+    </div>
+
+    <!-- ============================================================ -->
+    <h2>3. Link Targets</h2>
+
+    <p>By default, when a user clicks a link, the new page opens in the <strong>same browser tab</strong>, replacing the current page. Sometimes you want the link to open in a <strong>new tab</strong> instead.</p>
+
+    <p>Use the <code>target</code> attribute with the value <code>_blank</code>:</p>
+
+    <pre><code>&lt;!-- Opens in the SAME tab (default behavior) --&gt;
+&lt;a href="https://www.booking.com"&gt;Book Now&lt;/a&gt;
+
+&lt;!-- Opens in a NEW tab --&gt;
+&lt;a href="https://www.booking.com" target="_blank"&gt;Book Now&lt;/a&gt;</code></pre>
+
+    <div class="warning-box">
+        <strong>When to use <code>target="_blank"</code>:</strong> Only use it for links that leave your site (external links).
+        Do <strong>not</strong> use it for links within your own site &mdash; it confuses users when tabs keep piling up.
+        Imagine a recipe site where every click opens a new tab &mdash; you would end up with 20 tabs open!
+    </div>
+
+    <div class="tip-box">
+        <strong>Good practice:</strong> When linking to an external site, add <code>target="_blank"</code> so the user does not lose their place on your page.
+    </div>
+
+    <!-- ============================================================ -->
+    <h2>4. Images (&lt;img&gt;)</h2>
+
+    <p>The <code>&lt;img&gt;</code> tag displays images on your page. It is a <strong>self-closing</strong> tag &mdash;
+    it has no <code>&lt;/img&gt;</code> closing tag.</p>
+
+    <p>The two most important attributes are:</p>
+    <ul>
+        <li><code>src</code> &mdash; the <strong>source</strong> (path to the image file)</li>
+        <li><code>alt</code> &mdash; the <strong>alternative text</strong> (description of the image)</li>
+    </ul>
+
+    <h3>Photo Gallery Example</h3>
+    <p>Imagine you are building a nature photography portfolio:</p>
+
+    <pre><code>&lt;h2&gt;Nature Photography Gallery&lt;/h2&gt;
+
+&lt;img src="photos/sunset-beach.jpg"
+     alt="Orange and pink sunset over a calm ocean with palm trees"&gt;
+
+&lt;img src="photos/mountain-lake.jpg"
+     alt="Crystal clear lake surrounded by snow-capped mountains"&gt;
+
+&lt;img src="photos/tropical-bird.jpg"
+     alt="Colorful scarlet macaw perched on a tree branch"&gt;</code></pre>
+
+    <h3>Why the <code>alt</code> Attribute Matters</h3>
+    <ol>
+        <li><strong>Accessibility:</strong> Screen readers (used by visually impaired people) read the <code>alt</code> text aloud so the user knows what the image shows. Without <code>alt</code>, the user hears nothing or the filename like "img_0837.jpg" which is useless.</li>
+        <li><strong>Broken images:</strong> If the image file is missing or the internet is down, the browser displays the <code>alt</code> text instead of a blank gap. The user still knows what was <em>supposed</em> to be there.</li>
+        <li><strong>SEO:</strong> Search engines (Google, Bing) cannot "see" images. They rely on <code>alt</code> text to understand what the image is about. Good <code>alt</code> text helps your page rank higher in image search results.</li>
+    </ol>
+
+    <div class="danger-box">
+        <strong>Never skip the <code>alt</code> attribute!</strong> Even if you write <code>alt=""</code> (empty), it tells screen readers to skip the image intentionally. Leaving <code>alt</code> out entirely is a mistake.
+    </div>
+
+    <!-- ============================================================ -->
+    <h2>5. Semantic HTML</h2>
+
+    <p>Semantic HTML means using tags that describe the <strong>meaning</strong> of the content, not just how it looks.</p>
+    <p>For example, <code>&lt;header&gt;</code> tells the browser "this is the header area of the page." A <code>&lt;div&gt;</code> just says "this is a generic box" &mdash; it tells you nothing about what is inside.</p>
+
+    <div class="diagram">+---------------------------------------+
+| &lt;header&gt;                              |
+|   Logo + Site Title                   |
++---------------------------------------+
+| &lt;nav&gt;                                 |
+|   Home | Products | About | Contact   |
++---------------------------------------+
+| &lt;main&gt;                                |
+|   &lt;section id="products"&gt;             |
+|     Product cards...                  |
+|   &lt;/section&gt;                          |
+|   &lt;section id="about"&gt;                |
+|     About us content...               |
+|   &lt;/section&gt;                          |
++---------------------------------------+
+| &lt;footer&gt;                              |
+|   Copyright, links                    |
++---------------------------------------+</div>
+
+    <h3>Common Semantic Tags</h3>
+    <table class="compare">
+        <tr>
+            <th>Tag</th>
+            <th>Purpose</th>
+            <th>Typical Content</th>
+        </tr>
+        <tr>
+            <td><code>&lt;header&gt;</code></td>
+            <td>Introductory area of the page or a section</td>
+            <td>Logo, site title, tagline</td>
+        </tr>
+        <tr>
+            <td><code>&lt;nav&gt;</code></td>
+            <td>Navigation links</td>
+            <td>Main menu: Home, About, Contact</td>
+        </tr>
+        <tr>
+            <td><code>&lt;main&gt;</code></td>
+            <td>The primary content of the page</td>
+            <td>Articles, products, main text</td>
+        </tr>
+        <tr>
+            <td><code>&lt;section&gt;</code></td>
+            <td>A thematic grouping of content</td>
+            <td>Each major topic on the page</td>
+        </tr>
+        <tr>
+            <td><code>&lt;article&gt;</code></td>
+            <td>Self-contained content that makes sense on its own</td>
+            <td>Blog post, news story, recipe</td>
+        </tr>
+        <tr>
+            <td><code>&lt;footer&gt;</code></td>
+            <td>Footer area of the page or a section</td>
+            <td>Copyright, legal links, contact info</td>
+        </tr>
+    </table>
+
+    <div class="tip-box">
+        <strong>Why semantic tags?</strong> They help screen readers navigate the page, they help search engines understand your content, and they make your code easier for other developers to read. Think of it like labeling folders &mdash; "Receipts 2025" is much more useful than "Folder 3".
+    </div>
+
+    <!-- ============================================================ -->
+    <h2>6. Anchor Links (Page Jumps)</h2>
+
+    <p>Anchor links let you create links that jump to a <strong>specific section on the same page</strong>. This is useful for long pages with a table of contents.</p>
+
+    <p>It works in two steps:</p>
+    <ol>
+        <li><strong>Mark the destination</strong> with an <code>id</code> attribute on any element.</li>
+        <li><strong>Create the link</strong> with <code>href="#id"</code> (the <code>#</code> means "jump to").</li>
+    </ol>
+
+    <h3>Recipe Website Example</h3>
+    <pre><code>&lt;!-- Table of Contents --&gt;
+&lt;h2&gt;Quick Navigation&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href="#ingredients"&gt;Ingredients&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#steps"&gt;Cooking Steps&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#tips"&gt;Chef's Tips&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Sections with id attributes --&gt;
+&lt;h2 id="ingredients"&gt;Ingredients&lt;/h2&gt;
+&lt;p&gt;2 cups flour, 3 eggs, 1 cup sugar...&lt;/p&gt;
+
+&lt;h2 id="steps"&gt;Cooking Steps&lt;/h2&gt;
+&lt;p&gt;1. Preheat oven to 180 degrees...&lt;/p&gt;
+
+&lt;h2 id="tips"&gt;Chef's Tips&lt;/h2&gt;
+&lt;p&gt;For extra flavor, add vanilla extract...&lt;/p&gt;</code></pre>
+
+    <p>When someone clicks "Ingredients" in the table of contents, the browser instantly scrolls down to the <code>&lt;h2 id="ingredients"&gt;</code> element.</p>
+
+    <div class="tip-box">
+        <strong>How it works:</strong> The <code>#</code> in <code>href="#ingredients"</code> tells the browser to look for an element with <code>id="ingredients"</code> on the <strong>current page</strong> and scroll to it. The <code>id</code> value must be unique &mdash; you cannot have two elements with the same <code>id</code> on one page.
+    </div>
+
+    <!-- ============================================================ -->
+    <h2>7. Common Mistakes</h2>
+
+    <h3>Mistake 1: Forgetting the <code>alt</code> Attribute on Images</h3>
+    <div class="danger-box">
+        <strong>Wrong:</strong> <code>&lt;img src="cat.jpg"&gt;</code><br>
+        <strong>Right:</strong> <code>&lt;img src="cat.jpg" alt="Fluffy orange cat sleeping on a couch"&gt;</code><br>
+        Without <code>alt</code>, screen reader users have no idea what the image shows, and if the image breaks, visitors see a blank box.
+    </div>
+
+    <h3>Mistake 2: Using <code>#</code> as href Without Understanding It</h3>
+    <div class="danger-box">
+        <strong>Wrong:</strong> <code>&lt;a href="#"&gt;Click here&lt;/a&gt;</code><br>
+        Using <code>#</code> alone makes the page jump to the top when clicked. If you need a placeholder link while developing, use <code>href="#"</code> temporarily, but always replace it with a real destination before publishing. A link should go somewhere meaningful.
+    </div>
+
+    <h3>Mistake 3: Using Absolute URLs for Local Files</h3>
+    <div class="danger-box">
+        <strong>Wrong:</strong> <code>&lt;a href="file:///Users/you/Desktop/project/about.html"&gt;About&lt;/a&gt;</code><br>
+        <strong>Right:</strong> <code>&lt;a href="about.html"&gt;About&lt;/a&gt;</code><br>
+        Absolute file paths with <code>file://</code> will break as soon as you move the project to another computer. Always use relative URLs for files within your own project.
+    </div>
+
+    <h3>Mistake 4: Using <code>&lt;b&gt;</code> and <code>&lt;i&gt;</code> for Visual Styling Instead of Semantic Meaning</h3>
+    <div class="danger-box">
+        <strong>Avoid:</strong> <code>&lt;b&gt;Important&lt;/b&gt;</code> and <code>&lt;i&gt;Note&lt;/i&gt;</code> just to make text bold or italic.<br>
+        <strong>Better:</strong> Use semantic tags that convey meaning:<br>
+        &bull; <code>&lt;strong&gt;</code> for content that is <strong>important</strong><br>
+        &bull; <code>&lt;em&gt;</code> for content that needs <em>emphasis</em><br>
+        Screen readers pronounce <code>&lt;strong&gt;</code> and <code>&lt;em&gt;</code> differently, but <code>&lt;b&gt;</code> and <code>&lt;i&gt;</code> give no extra information.
+    </div>
+
+    <div class="try-it">
+        <strong>Try it yourself:</strong> Create a simple HTML file with three sections, each with a unique <code>id</code>. Then add a navigation list at the top with anchor links (<code>&lt;a href="#id"&gt;</code>) that jump to each section. Click the links and watch the page scroll!
+    </div>
+
+    <script src="../../nav.js"></script>
+</body>
+</html>

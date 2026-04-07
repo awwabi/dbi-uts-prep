@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 03: Static vs Dynamic Websites — Concept Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f8fafc; color: #1e293b; line-height: 1.7;
+            max-width: 820px; margin: 0 auto; padding: 32px 24px;
+        }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #6366f1; text-decoration: none; font-size: 14px;
+            font-weight: 500; margin-bottom: 24px; padding: 6px 14px;
+            background: #eef2ff; border-radius: 6px; transition: background .15s;
+        }
+        .back-link:hover { background: #e0e7ff; }
+        h1 { font-size: 28px; font-weight: 700; color: #1e293b; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 3px solid #6366f1; }
+        .subtitle { font-size: 15px; color: #64748b; margin-bottom: 28px; }
+        h2 { font-size: 20px; font-weight: 700; color: #1e293b; margin: 32px 0 12px; padding: 8px 0 8px 12px; border-left: 4px solid #6366f1; }
+        h3 { font-size: 16px; font-weight: 600; color: #334155; margin: 20px 0 8px; }
+        p { margin-bottom: 12px; font-size: 15px; }
+        ul, ol { margin: 8px 0 16px 24px; font-size: 15px; }
+        li { margin-bottom: 4px; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 16px 20px; border-radius: 8px; overflow-x: auto; margin: 12px 0 16px; font-size: 13px; line-height: 1.6; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        code { background: #e2e8f0; color: #6366f1; padding: 2px 6px; border-radius: 4px; font-size: 13px; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        pre code { background: none; color: inherit; padding: 0; }
+        .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px; margin: 12px 0 16px; overflow-x: auto; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; font-size: 13px; line-height: 1.4; color: #334155; white-space: pre; }
+        .tip-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #22c55e; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .tip-box strong { color: #15803d; }
+        .warning-box { background: #fef3c7; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .warning-box strong { color: #b45309; }
+        .danger-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .danger-box strong { color: #dc2626; }
+        table.compare { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 14px; }
+        table.compare th, table.compare td { border: 1px solid #e2e8f0; padding: 10px 14px; text-align: left; }
+        table.compare th { background: #1e293b; color: #fff; font-weight: 600; }
+        table.compare tr:nth-child(even) { background: #f8fafc; }
+        .try-it { background: #eef2ff; border: 1px dashed #a5b4fc; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .try-it strong { color: #4f46e5; }
+        @media (max-width: 768px) { body { padding: 20px 16px; } h1 { font-size: 22px; } pre, .diagram { font-size: 11px; } }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">&larr; Back to Lab Exercise</a>
+
+    <h1>Lab 03: Static vs Dynamic Websites — Concept Guide</h1>
+    <p class="subtitle">Understanding the difference between fixed content and content that can change.</p>
+
+    <!-- ===== SECTION 1: What is a Static Website? ===== -->
+    <h2>1. What is a Static Website?</h2>
+    <p>
+        A <strong>static website</strong> is built entirely from HTML files. Every piece of content &mdash;
+        text, images, links &mdash; is <strong>written directly into the HTML</strong> by the developer.
+        When a visitor opens the page, the browser simply reads the file and displays it exactly as it was
+        written.
+    </p>
+    <p>
+        Think of it like a <strong>printed newspaper</strong>. Every reader gets the same content. If you
+        want to change an article, someone has to physically edit the original file and republish it.
+    </p>
+    <h3>Characteristics of Static Websites</h3>
+    <ul>
+        <li>Content is the same for <strong>every visitor</strong>, every time.</li>
+        <li>No database, no server-side processing, no runtime logic.</li>
+        <li>Changes require editing the HTML file directly.</li>
+        <li>Fast to load because there is nothing to compute &mdash; the browser just reads a file.</li>
+        <li>Simple to build and host &mdash; you just need a web server (or even no server at all, just open the HTML file).</li>
+    </ul>
+
+    <div class="tip-box">
+        <strong>Static does not mean ugly!</strong> A static website can still use CSS for beautiful styling
+        and even basic JavaScript for small interactions (like a hamburger menu toggle). "Static" only means
+        the <em>content</em> does not change based on who is viewing it.
+    </div>
+
+    <!-- ===== SECTION 2: What is a Dynamic Website? ===== -->
+    <h2>2. What is a Dynamic Website?</h2>
+    <p>
+        A <strong>dynamic website</strong> generates its HTML content <strong>at runtime</strong> (when the
+        page is requested). Instead of reading a pre-written file, the server runs code (using languages
+        like PHP, Python, Node.js, Ruby, etc.) that assembles the HTML on the fly. The content can be
+        different for each visitor based on things like:
+    </p>
+    <ul>
+        <li>The current time or date</li>
+        <li>User login status (logged in vs not logged in)</li>
+        <li>User preferences or location</li>
+        <li>Data stored in a database (articles, products, user profiles)</li>
+        <liSearch queries or form submissions</li>
+    </ul>
+    <p>
+        Think of it like a <strong>personalized letter</strong>. The template might be the same, but the
+        recipient's name, address, and content are filled in dynamically based on who will receive it.
+    </p>
+
+    <h3>Characteristics of Dynamic Websites</h3>
+    <ul>
+        <li>Content can be <strong>different for each visitor</strong> or each page load.</li>
+        <li>Usually powered by a <strong>database</strong> that stores content.</li>
+        <li>Server-side code generates HTML before sending it to the browser.</li>
+        <li>Can handle user accounts, forms, search, e-commerce, and more.</li>
+        <li>More complex to build and deploy (needs a server, database, and backend code).</li>
+    </ul>
+
+    <!-- ===== SECTION 3: Visual Comparison ===== -->
+    <h2>3. Visual Comparison</h2>
+
+    <div class="diagram">STATIC WEBSITE:
+
+  Your computer                     Web server                Browser
+  +-----------+     upload      +------------------+      +-----------+
+  | index.html | ----------------> | index.html file  | ---> |  Displays |
+  | about.html | ----------------> | about.html file  | ---> |  the page |
+  | styles.css | ----------------> | styles.css file  | ---> |  as-is    |
+  +-----------+                   +------------------+      +-----------+
+
+  Every visitor sees the EXACT SAME content.
+
+
+
+DYNAMIC WEBSITE:
+
+  Browser                          Server                      Database
+  +-----------+   request     +-----------------------+    +----------+
+  | Visitor A | ------------> | Run code (PHP/Python) | -> | Articles |
+  | (Jakarta)  | <----------- | Build HTML with A's   | <- | Users    |
+  +-----------+   response    | location & articles   |    | Settings |
+                                +-----------------------+    +----------+
+  +-----------+   request     +-----------------------+
+  | Visitor B | ------------> | Run code (PHP/Python) | -> +----------+
+  | (Surabaya) | <----------- | Build HTML with B's   | <- |          |
+  +-----------+   response    | location & articles   |    +----------+
+
+  Different visitors can see DIFFERENT content.</div>
+
+    <table class="compare">
+        <tr>
+            <th>Aspect</th>
+            <th>Static</th>
+            <th>Dynamic</th>
+        </tr>
+        <tr>
+            <td><strong>Content</strong></td>
+            <td>Fixed, same for everyone</td>
+            <td>Can change per visitor or situation</td>
+        </tr>
+        <tr>
+            <td><strong>Database</strong></td>
+            <td>Not needed</td>
+            <td>Usually required</td>
+        </tr>
+        <tr>
+            <td><strong>Backend code</strong></td>
+            <td>None</td>
+            <td>PHP, Python, Node.js, etc.</td>
+        </tr>
+        <tr>
+            <td><strong>Complexity</strong></td>
+            <td>Simple</td>
+            <td>More complex</td>
+        </tr>
+        <tr>
+            <td><strong>Speed</strong></td>
+            <td>Very fast (just files)</td>
+            <td>Slightly slower (server must compute)</td>
+        </tr>
+        <tr>
+            <td><strong>Examples</strong></td>
+            <td>Portfolio, resume, documentation</td>
+            <td>Social media, e-commerce, email</td>
+        </tr>
+        <tr>
+            <td><strong>Can use CSS/JS?</strong></td>
+            <td>Yes</td>
+            <td>Yes</td>
+        </tr>
+    </table>
+
+    <!-- ===== SECTION 4: Static Example ===== -->
+    <h2>4. Static Example</h2>
+    <p>
+        Here is a simple static HTML page &mdash; a recipe card. Notice that every piece of content is
+        hardcoded directly in the HTML. No database, no variables, no logic. What you write is what
+        everyone sees.
+    </p>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Grandma's Banana Bread Recipe&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Grandma's Banana Bread&lt;/h1&gt;
+    &lt;p&gt;A classic recipe passed down through three generations.&lt;/p&gt;
+
+    &lt;h2&gt;Ingredients&lt;/h2&gt;
+    &lt;ul&gt;
+        &lt;li&gt;3 ripe bananas&lt;/li&gt;
+        &lt;li&gt;1/3 cup melted butter&lt;/li&gt;
+        &lt;li&gt;3/4 cup sugar&lt;/li&gt;
+        &lt;li&gt;1 egg, beaten&lt;/li&gt;
+        &lt;li&gt;1 teaspoon vanilla extract&lt;/li&gt;
+        &lt;li&gt;1 teaspoon baking soda&lt;/li&gt;
+        &lt;li&gt;Pinch of salt&lt;/li&gt;
+        &lt;li&gt;1 1/2 cups all-purpose flour&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;h2&gt;Instructions&lt;/h2&gt;
+    &lt;ol&gt;
+        &lt;li&gt;Preheat oven to 175 degrees Celsius.&lt;/li&gt;
+        &lt;li&gt;Mash the bananas in a large bowl.&lt;/li&gt;
+        &lt;li&gt;Stir in melted butter.&lt;/li&gt;
+        &lt;li&gt;Mix in sugar, egg, and vanilla.&lt;/li&gt;
+        &lt;li&gt;Sprinkle baking soda and salt, then mix.&lt;/li&gt;
+        &lt;li&gt;Fold in the flour.&lt;/li&gt;
+        &lt;li&gt;Pour batter into a greased loaf pan.&lt;/li&gt;
+        &lt;li&gt;Bake for 60-65 minutes.&lt;/li&gt;
+        &lt;li&gt;Cool before slicing. Enjoy!&lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;p&gt;&lt;small&gt;Makes one loaf. Best served warm with butter.&lt;/small&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <p>
+        If you open this file in a browser, it will look the same for you, your friend, your instructor,
+        and anyone else in the world. The only way to change the recipe is to open the HTML file in a
+        text editor and modify the text yourself.
+    </p>
+
+    <!-- ===== SECTION 5: How JavaScript Adds Dynamism ===== -->
+    <h2>5. How JavaScript Adds "Dynamism"</h2>
+    <p>
+        While static websites have fixed HTML, you can add a layer of interactivity using
+        <strong>JavaScript</strong>. JavaScript runs <em>in the browser</em> (not on the server) and can
+        change the page <strong>after</strong> it has loaded &mdash; without needing to reload the page.
+    </p>
+    <p>
+        This is different from server-side dynamic sites. With JavaScript, the HTML file itself does not
+        change on disk, but the <em>displayed</em> content in the browser changes in response to user
+        actions.
+    </p>
+
+    <h3>Example: A Button That Changes Text</h3>
+    <p>
+        Here is a simple example. When the user clicks the button, JavaScript changes the text on the page:
+    </p>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Sports Trivia&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Sports Trivia&lt;/h1&gt;
+
+    &lt;h2&gt;Question&lt;/h2&gt;
+    &lt;p id="question"&gt;Click the button to reveal the answer!&lt;/p&gt;
+
+    &lt;button onclick="showAnswer()"&gt;Show Answer&lt;/button&gt;
+
+    &lt;script&gt;
+        function showAnswer() {
+            // Find the paragraph with id="question"
+            // and change its text content
+            document.getElementById("question").textContent =
+                "A soccer match lasts 90 minutes!";
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <p>How it works, step by step:</p>
+    <ol>
+        <li>The page loads and displays the initial text: "Click the button to reveal the answer!"</li>
+        <li>The user clicks the <code>&lt;button&gt;</code>.</li>
+        <li>The <code>onclick</code> attribute triggers the <code>showAnswer()</code> JavaScript function.</li>
+        <li>JavaScript finds the element with <code>id="question"</code> and replaces its text with "A soccer match lasts 90 minutes!"</li>
+        <li>The page updates instantly &mdash; no reload needed.</li>
+    </ol>
+
+    <div class="tip-box">
+        <strong>Key insight:</strong> JavaScript can make a static HTML file <em>behave</em> dynamically.
+        The file on disk is still static, but the browser can modify what is shown in real time. This is
+        how things like image carousels, dropdown menus, and form validation work on the client side.
+    </div>
+
+    <!-- ===== SECTION 6: When to Use Static vs Dynamic ===== -->
+    <h2>6. When to Use Static vs Dynamic</h2>
+
+    <table class="compare">
+        <tr>
+            <th>Use a Static Site When...</th>
+            <th>Use a Dynamic Site When...</th>
+        </tr>
+        <tr>
+            <td>Content rarely changes</td>
+            <td>Content changes frequently</td>
+        </tr>
+        <tr>
+            <td>One person or a small team maintains it</td>
+            <td>Multiple people or users add content</td>
+        </tr>
+        <tr>
+            <td>No user accounts or login needed</td>
+            <td>Users need to log in and see personalized content</td>
+        </tr>
+        <tr>
+            <td>No forms that save data</td>
+            <td>Data needs to be stored (orders, messages, profiles)</td>
+        </tr>
+        <tr>
+            <td>Portfolio, resume, documentation, landing page</td>
+            <td>E-commerce, social network, blog with CMS, web app</td>
+        </tr>
+        <tr>
+            <td>You want simplicity and speed</td>
+            <td>You need interactivity and data-driven content</td>
+        </tr>
+    </table>
+
+    <h3>Real-World Examples</h3>
+    <ul>
+        <li><strong>Static:</strong> A personal portfolio page, a class syllabus, a restaurant menu that rarely changes, a documentation site.</li>
+        <li><strong>Dynamic:</strong> An online store (different products, prices, cart), a weather website (different data each time), a social media feed (different content per user).</li>
+    </ul>
+
+    <div class="try-it">
+        <strong>Think about it:</strong> Is a blog static or dynamic? It depends! A blog with just a few
+        hand-written HTML pages is static. But a blog powered by WordPress (with a database, admin panel,
+        and comments) is dynamic. The same <em>type</em> of site can be built either way depending on
+        how much flexibility you need.
+    </div>
+
+    <!-- ===== SECTION 7: Common Mistakes ===== -->
+    <h2>7. Common Mistakes</h2>
+
+    <h3>Mistake 1: Thinking "static" means ugly or boring</h3>
+    <div class="danger-box">
+        <strong>Wrong:</strong> Assuming a static site cannot have good design.<br>
+        <strong>Right:</strong> A static site can be visually stunning. CSS handles all styling (colors,
+        fonts, layouts, animations). The "static" part only refers to the <em>content</em> being fixed,
+        not the appearance.
+    </div>
+    <p>
+        A beautifully designed static portfolio site with smooth CSS transitions will look far more
+        professional than a plain-looking dynamic site. Design quality is independent of whether the
+        site is static or dynamic.
+    </p>
+
+    <h3>Mistake 2: Confusing CSS animations with dynamic content</h3>
+    <div class="danger-box">
+        <strong>Wrong:</strong> "My site has a moving animation, so it must be dynamic."<br>
+        <strong>Right:</strong> CSS animations (hover effects, transitions, keyframe animations) run in
+        the browser regardless of whether the site is static or dynamic. They do not change the
+        <em>content</em> of the page &mdash; only its visual presentation.
+    </div>
+    <pre><code>&lt;!-- This is still a STATIC site --&gt;
+&lt;style&gt;
+    .bounce {
+        animation: bounce 1s infinite;
+    }
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+&lt;/style&gt;
+
+&lt;h1 class="bounce"&gt;Welcome to My Sports Blog!&lt;/h1&gt;
+&lt;p&gt;The heading bounces, but the content is still fixed HTML.&lt;/p&gt;</code></pre>
+
+    <h3>Mistake 3: Thinking dynamic content always needs JavaScript</h3>
+    <div class="danger-box">
+        <strong>Wrong:</strong> "If content changes, JavaScript must be doing it."<br>
+        <strong>Right:</strong> Most dynamic content is generated <strong>on the server</strong> by
+        backend code (PHP, Python, Ruby, etc.) before the page even reaches the browser. JavaScript is
+        only one way to add dynamism, and it runs on the client side.
+    </div>
+
+    <div class="diagram">  DYNAMIC CONTENT SOURCES
+
+  +--------------------+       +---------------------+
+  | Server-side code   |       | Client-side code    |
+  | (PHP, Python,      |       | (JavaScript)        |
+  |  Ruby, Node.js)    |       |                     |
+  +--------------------+       +---------------------+
+  | Runs BEFORE the    |       | Runs AFTER the      |
+  | page reaches the   |       | page loads in the   |
+  | browser.           |       | browser.            |
+  |                    |       |                     |
+  | Examples:          |       | Examples:           |
+  | - News articles    |       | - Button clicks     |
+  | - User profiles    |       | - Form validation   |
+  | - Search results   |       | - Image carousels   |
+  | - Shopping cart    |       | - Toggle menus      |
+  +--------------------+       +---------------------+
+
+  Both can make a website "dynamic" in different ways!</div>
+
+    <p>
+        For example, when you visit a weather website and see the forecast for your city, that content
+        was generated by server-side code (likely Python or Node.js) pulling data from a database. No
+        JavaScript was needed to generate that content &mdash; the server built the HTML and sent it to
+        your browser.
+    </p>
+    <p>
+        On the other hand, when you click a "Show More" button on a social media feed and new posts
+        appear without the page reloading, <em>that</em> is JavaScript fetching new data and updating
+        the page in real time.
+    </p>
+
+    <div class="tip-box">
+        <strong>Summary:</strong> "Dynamic" simply means the content can change. It can change on the
+        <strong>server</strong> (before the page loads) or in the <strong>browser</strong> (after the page
+        loads, via JavaScript). Both are valid approaches, and many websites use both.
+    </div>
+
+    <script src="../../nav.js"></script>
+</body>
+</html>

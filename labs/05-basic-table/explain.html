@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 05: Basic Table Creation — Concept Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f8fafc; color: #1e293b; line-height: 1.7;
+            max-width: 820px; margin: 0 auto; padding: 32px 24px;
+        }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #6366f1; text-decoration: none; font-size: 14px;
+            font-weight: 500; margin-bottom: 24px; padding: 6px 14px;
+            background: #eef2ff; border-radius: 6px; transition: background .15s;
+        }
+        .back-link:hover { background: #e0e7ff; }
+        h1 { font-size: 28px; font-weight: 700; color: #1e293b; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 3px solid #6366f1; }
+        .subtitle { font-size: 15px; color: #64748b; margin-bottom: 28px; }
+        h2 { font-size: 20px; font-weight: 700; color: #1e293b; margin: 32px 0 12px; padding: 8px 0 8px 12px; border-left: 4px solid #6366f1; }
+        h3 { font-size: 16px; font-weight: 600; color: #334155; margin: 20px 0 8px; }
+        p { margin-bottom: 12px; font-size: 15px; }
+        ul, ol { margin: 8px 0 16px 24px; font-size: 15px; }
+        li { margin-bottom: 4px; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 16px 20px; border-radius: 8px; overflow-x: auto; margin: 12px 0 16px; font-size: 13px; line-height: 1.6; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        code { background: #e2e8f0; color: #6366f1; padding: 2px 6px; border-radius: 4px; font-size: 13px; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        pre code { background: none; color: inherit; padding: 0; }
+        .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px; margin: 12px 0 16px; overflow-x: auto; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; font-size: 13px; line-height: 1.4; color: #334155; white-space: pre; }
+        .tip-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #22c55e; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .tip-box strong { color: #15803d; }
+        .warning-box { background: #fef3c7; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .warning-box strong { color: #b45309; }
+        .danger-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .danger-box strong { color: #dc2626; }
+        table.compare { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 14px; }
+        table.compare th, table.compare td { border: 1px solid #e2e8f0; padding: 10px 14px; text-align: left; }
+        table.compare th { background: #1e293b; color: #fff; font-weight: 600; }
+        table.compare tr:nth-child(even) { background: #f8fafc; }
+        .try-it { background: #eef2ff; border: 1px dashed #a5b4fc; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .try-it strong { color: #4f46e5; }
+        @media (max-width: 768px) { body { padding: 20px 16px; } h1 { font-size: 22px; } pre, .diagram { font-size: 11px; } }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">&larr; Back to Lab Exercise</a>
+
+    <h1>Lab 05: Basic Table Creation</h1>
+    <p class="subtitle">A beginner-friendly guide to organizing data into rows and columns using HTML tables.</p>
+
+    <!-- ============================================================ -->
+    <h2>1. Why Tables?</h2>
+
+    <p>
+        HTML tables are used to display <strong>tabular data</strong> &mdash; information that naturally fits into rows and columns.
+        Think of a spreadsheet, a train schedule, a sports leaderboard, or a class roster. All of these are best presented as tables.
+    </p>
+
+    <p>Examples of data that belongs in a table:</p>
+    <ul>
+        <li>A <strong>football league standings</strong> table (team, wins, losses, points)</li>
+        <li>A <strong>weather forecast</strong> table (day, temperature, condition)</li>
+        <li>A <strong>student grades</strong> table (name, subject, score)</li>
+        <li>A <strong>currency exchange</strong> table (currency, code, rate)</li>
+    </ul>
+
+    <div class="warning-box">
+        <strong>Historical note:</strong> In the early days of the web (1990s), many developers used HTML tables to create page layouts &mdash;
+        placing navigation in one cell and content in another. This is now considered <strong>very bad practice</strong>.
+        Today we use CSS (Flexbox, Grid) for layout and reserve tables exclusively for <strong>data</strong>.
+    </div>
+
+    <!-- ============================================================ -->
+    <h2>2. Table Structure</h2>
+
+    <p>A table is built from several nested tags, each with a specific role:</p>
+
+    <div class="diagram">&lt;table&gt;
++---------------------------------------------+
+| &lt;thead&gt;                                     |
+|  &lt;tr&gt;                                       |
+|   &lt;th&gt;Name&lt;/th&gt; &lt;th&gt;Age&lt;/th&gt; &lt;th&gt;City&lt;/th&gt; |
+|  &lt;/tr&gt;                                      |
++---------------------------------------------+
+| &lt;tbody&gt;                                     |
+|  &lt;tr&gt;                                       |
+|   &lt;td&gt;Alice&lt;/td&gt; &lt;td&gt;25&lt;/td&gt; &lt;td&gt;JKT&lt;/td&gt;  |
+|  &lt;/tr&gt;                                      |
+|  &lt;tr&gt;                                       |
+|   &lt;td&gt;Bob&lt;/td&gt;   &lt;td&gt;30&lt;/td&gt; &lt;td&gt;BDG&lt;/td&gt;  |
+|  &lt;/tr&gt;                                      |
++---------------------------------------------+
+&lt;/table&gt;</div>
+
+    <p>Think of it like a spreadsheet:</p>
+    <ul>
+        <li>The <strong>table</strong> is the entire spreadsheet</li>
+        <li>Each <strong>row</strong> is a horizontal line of cells</li>
+        <li>Each <strong>cell</strong> holds one piece of data</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h2>3. &lt;th&gt; vs &lt;td&gt;</h2>
+
+    <p>There are two types of cells in a table:</p>
+
+    <table class="compare">
+        <tr>
+            <th>Tag</th>
+            <th>Stands For</th>
+            <th>Default Style</th>
+            <th>Used For</th>
+        </tr>
+        <tr>
+            <td><code>&lt;th&gt;</code></td>
+            <td>Table Header</td>
+            <td>Bold and centered</td>
+            <td>Column or row titles</td>
+        </tr>
+        <tr>
+            <td><code>&lt;td&gt;</code></td>
+            <td>Table Data</td>
+            <td>Normal text, left-aligned</td>
+            <td>Regular data values</td>
+        </tr>
+    </table>
+
+    <h3>Sports League Example</h3>
+    <pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Team&lt;/th&gt;
+    &lt;th&gt;Played&lt;/th&gt;
+    &lt;th&gt;Won&lt;/th&gt;
+    &lt;th&gt;Lost&lt;/th&gt;
+    &lt;th&gt;Points&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Lions FC&lt;/td&gt;
+    &lt;td&gt;20&lt;/td&gt;
+    &lt;td&gt;15&lt;/td&gt;
+    &lt;td&gt;3&lt;/td&gt;
+    &lt;td&gt;48&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Eagles SC&lt;/td&gt;
+    &lt;td&gt;20&lt;/td&gt;
+    &lt;td&gt;12&lt;/td&gt;
+    &lt;td&gt;5&lt;/td&gt;
+    &lt;td&gt;41&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+
+    <p>Notice how the first row uses <code>&lt;th&gt;</code> for column headers, while the data rows use <code>&lt;td&gt;</code> for each value.</p>
+
+    <!-- ============================================================ -->
+    <h2>4. Table Parts Explained</h2>
+
+    <p>Each tag in a table has a specific purpose. Here is a breakdown:</p>
+
+    <h3><code>&lt;table&gt;</code> &mdash; The Wrapper</h3>
+    <p>The outermost tag that wraps the entire table. Everything related to the table goes inside it. Think of it as the container that tells the browser "everything inside here is a table."</p>
+    <pre><code>&lt;table&gt;
+  ... all rows and cells go here ...
+&lt;/table&gt;</code></pre>
+
+    <h3><code>&lt;thead&gt;</code> &mdash; The Header Section</h3>
+    <p>Groups the header row(s) of the table. It is optional but recommended because it clearly separates the column titles from the data. Screen readers can also jump straight to the header to announce column names.</p>
+    <pre><code>&lt;thead&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Ingredient&lt;/th&gt;
+    &lt;th&gt;Quantity&lt;/th&gt;
+    &lt;th&gt;Unit&lt;/th&gt;
+  &lt;/tr&gt;
+&lt;/thead&gt;</code></pre>
+
+    <h3><code>&lt;tbody&gt;</code> &mdash; The Body Section</h3>
+    <p>Groups all the data rows. Like <code>&lt;thead&gt;</code>, it is optional but good practice. Browsers can handle long tables more efficiently when <code>&lt;tbody&gt;</code> is present, and screen readers use it to distinguish headers from data.</p>
+    <pre><code>&lt;tbody&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Sugar&lt;/td&gt;
+    &lt;td&gt;2&lt;/td&gt;
+    &lt;td&gt;cups&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Flour&lt;/td&gt;
+    &lt;td&gt;3&lt;/td&gt;
+    &lt;td&gt;cups&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;</code></pre>
+
+    <h3><code>&lt;tr&gt;</code> &mdash; Table Row</h3>
+    <p>Creates a <strong>horizontal row</strong> of cells. Every row must contain the same number of cells for the table to look correct. Think of it as one line across the spreadsheet.</p>
+    <pre><code>&lt;tr&gt;
+  &lt;td&gt;Tokyo&lt;/td&gt;
+  &lt;td&gt;Japan&lt;/td&gt;
+  &lt;td&gt;37.4 million&lt;/td&gt;
+&lt;/tr&gt;</code></pre>
+
+    <h3><code>&lt;th&gt;</code> &mdash; Header Cell</h3>
+    <p>A cell used for column (or row) titles. Rendered <strong>bold</strong> and <strong>centered</strong> by default. You can also use the <code>scope</code> attribute to clarify whether it is a column header or row header:</p>
+    <pre><code>&lt;th scope="col"&gt;City&lt;/th&gt;    &lt;!-- this is a column header --&gt;
+&lt;th scope="row"&gt;Tokyo&lt;/th&gt;  &lt;!-- this is a row header --&gt;</code></pre>
+
+    <h3><code>&lt;td&gt;</code> &mdash; Data Cell</h3>
+    <p>A regular cell that holds actual data. Rendered as normal text, left-aligned by default.</p>
+    <pre><code>&lt;td&gt;37.4 million&lt;/td&gt;</code></pre>
+
+    <div class="tip-box">
+        <strong>Putting it all together:</strong> The nesting order is always: <code>table &gt; thead/tbody &gt; tr &gt; th/td</code>. You never put a <code>&lt;td&gt;</code> directly inside <code>&lt;table&gt;</code> &mdash; it must always be inside a <code>&lt;tr&gt;</code>.
+    </div>
+
+    <!-- ============================================================ -->
+    <h2>5. &lt;caption&gt; Element</h2>
+
+    <p>The <code>&lt;caption&gt;</code> tag adds a title or description to a table. It must be placed <strong>immediately after</strong> the opening <code>&lt;table&gt;</code> tag.</p>
+
+    <h3>Recipe Ingredient Table Example</h3>
+    <pre><code>&lt;table&gt;
+  &lt;caption&gt;Chocolate Cake Ingredients&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Ingredient&lt;/th&gt;
+      &lt;th&gt;Quantity&lt;/th&gt;
+      &lt;th&gt;Notes&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;All-purpose flour&lt;/td&gt;
+      &lt;td&gt;2 cups&lt;/td&gt;
+      &lt;td&gt;Sifted&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Cocoa powder&lt;/td&gt;
+      &lt;td&gt;3/4 cup&lt;/td&gt;
+      &lt;td&gt;Unsweetened&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Eggs&lt;/td&gt;
+      &lt;td&gt;3 large&lt;/td&gt;
+      &lt;td&gt;Room temperature&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+
+    <p>The caption appears above the table by default. It helps users understand what the table contains before they even start reading the data.</p>
+
+    <div class="tip-box">
+        <strong>Why use <code>&lt;caption&gt;</code>?</strong> Unlike a plain heading (<code>&lt;h2&gt;</code>) above the table, a <code>&lt;caption&gt;</code> is <strong>semantically tied</strong> to the table. Screen readers announce it as part of the table, so users immediately know the table's purpose. It is the correct, accessible way to title a table.
+    </div>
+
+    <!-- ============================================================ -->
+    <h2>6. Common Mistakes</h2>
+
+    <h3>Mistake 1: Forgetting to Close &lt;tr&gt; Before Starting a New Row</h3>
+    <div class="danger-box">
+        <strong>Wrong:</strong>
+        <code>&lt;tr&gt;&lt;td&gt;Tokyo&lt;/td&gt;&lt;td&gt;Japan&lt;/td&gt;&lt;td&gt;37.4M&lt;/td&gt;&lt;tr&gt;&lt;td&gt;Delhi&lt;/td&gt;...</code><br>
+        <strong>Right:</strong>
+        <code>&lt;tr&gt;&lt;td&gt;Tokyo&lt;/td&gt;&lt;td&gt;Japan&lt;/td&gt;&lt;td&gt;37.4M&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Delhi&lt;/td&gt;...</code><br>
+        Notice the difference: the first row must be closed with <code>&lt;/tr&gt;</code> <strong>before</strong> opening the next <code>&lt;tr&gt;</code>. Missing the closing tag causes the browser to merge rows together unpredictably.
+    </div>
+
+    <h3>Mistake 2: Mixing Up &lt;th&gt; and &lt;td&gt;</h3>
+    <div class="danger-box">
+        <strong>Wrong:</strong> Using <code>&lt;th&gt;</code> for data cells just because you want them bold.<br>
+        <strong>Right:</strong> Use <code>&lt;th&gt;</code> <strong>only</strong> for headers (column titles, row titles). Use <code>&lt;td&gt;</code> for all data. If you want a data cell to look bold, use CSS &mdash; do not misuse <code>&lt;th&gt;</code>.<br>
+        Why it matters: Screen readers handle <code>&lt;th&gt;</code> and <code>&lt;td&gt;</code> differently. A <code>&lt;th&gt;</code> is announced as a header, which is confusing if it is actually data.
+    </div>
+
+    <h3>Mistake 3: Uneven Number of Cells Per Row</h3>
+    <div class="danger-box">
+        <strong>Wrong:</strong> The header row has 3 cells, but a data row has only 2:<br>
+        <pre><code>&lt;tr&gt;
+  &lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Age&lt;/th&gt;&lt;th&gt;City&lt;/th&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+  &lt;td&gt;Alice&lt;/td&gt;&lt;td&gt;25&lt;/td&gt;   &lt;!-- missing City cell! --&gt;
+&lt;/tr&gt;</code></pre>
+        <strong>Result:</strong> The last cell will be empty, and the table will look broken. Every row must have the <strong>same number of cells</strong> as the header (unless you are using <code>colspan</code> or <code>rowspan</code>, which you will learn in later labs).
+    </div>
+
+    <h3>Mistake 4: Using Tables for Page Layout Instead of Data</h3>
+    <div class="danger-box">
+        <strong>Wrong:</strong> Creating a 2-column page layout using a table with two <code>&lt;td&gt;</code> cells.<br>
+        <strong>Right:</strong> Use CSS Flexbox or CSS Grid for layout. Tables are <strong>only</strong> for tabular data.<br>
+        Why it matters: Table-based layouts are inflexible, hard to make responsive, and inaccessible. Screen readers read table content cell by cell in order, which makes no sense for layout content.
+    </div>
+
+    <div class="try-it">
+        <strong>Try it yourself:</strong> Create a table for your favorite sports team's match results. Include columns for Opponent, Date, Score, and Result (Win/Loss/Draw). Use <code>&lt;thead&gt;</code> for the header, <code>&lt;tbody&gt;</code> for the data, and add a <code>&lt;caption&gt;</code> with the team name and season. Make sure every row has the same number of cells!
+    </div>
+
+    <script src="../../nav.js"></script>
+</body>
+</html>

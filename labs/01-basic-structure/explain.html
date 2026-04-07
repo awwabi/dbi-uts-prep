@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 01: Basic HTML Structure — Concept Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f8fafc; color: #1e293b; line-height: 1.7;
+            max-width: 820px; margin: 0 auto; padding: 32px 24px;
+        }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #6366f1; text-decoration: none; font-size: 14px;
+            font-weight: 500; margin-bottom: 24px; padding: 6px 14px;
+            background: #eef2ff; border-radius: 6px; transition: background .15s;
+        }
+        .back-link:hover { background: #e0e7ff; }
+        h1 { font-size: 28px; font-weight: 700; color: #1e293b; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 3px solid #6366f1; }
+        .subtitle { font-size: 15px; color: #64748b; margin-bottom: 28px; }
+        h2 { font-size: 20px; font-weight: 700; color: #1e293b; margin: 32px 0 12px; padding: 8px 0 8px 12px; border-left: 4px solid #6366f1; }
+        h3 { font-size: 16px; font-weight: 600; color: #334155; margin: 20px 0 8px; }
+        p { margin-bottom: 12px; font-size: 15px; }
+        ul, ol { margin: 8px 0 16px 24px; font-size: 15px; }
+        li { margin-bottom: 4px; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 16px 20px; border-radius: 8px; overflow-x: auto; margin: 12px 0 16px; font-size: 13px; line-height: 1.6; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        code { background: #e2e8f0; color: #6366f1; padding: 2px 6px; border-radius: 4px; font-size: 13px; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        pre code { background: none; color: inherit; padding: 0; }
+        .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px; margin: 12px 0 16px; overflow-x: auto; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; font-size: 13px; line-height: 1.4; color: #334155; white-space: pre; }
+        .tip-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #22c55e; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .tip-box strong { color: #15803d; }
+        .warning-box { background: #fef3c7; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .warning-box strong { color: #b45309; }
+        .danger-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .danger-box strong { color: #dc2626; }
+        table.compare { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 14px; }
+        table.compare th, table.compare td { border: 1px solid #e2e8f0; padding: 10px 14px; text-align: left; }
+        table.compare th { background: #1e293b; color: #fff; font-weight: 600; }
+        table.compare tr:nth-child(even) { background: #f8fafc; }
+        .try-it { background: #eef2ff; border: 1px dashed #a5b4fc; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .try-it strong { color: #4f46e5; }
+        @media (max-width: 768px) { body { padding: 20px 16px; } h1 { font-size: 22px; } pre, .diagram { font-size: 11px; } }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">&larr; Back to Lab Exercise</a>
+
+    <h1>Lab 01: Basic HTML Structure — Concept Guide</h1>
+    <p class="subtitle">Understanding the foundation every web page is built on.</p>
+
+    <!-- ===== SECTION 1: What is HTML? ===== -->
+    <h2>1. What is HTML?</h2>
+    <p>
+        HTML stands for <strong>HyperText Markup Language</strong>. It is <em>not</em> a programming
+        language &mdash; it is a <strong>markup language</strong>. That means it does not have logic like
+        loops, conditions, or variables. Instead, it uses special labels called <strong>tags</strong> to
+        describe the structure and content of a web page.
+    </p>
+    <p>
+        Think of it this way: if a web page is a <strong>building</strong>, then HTML is the
+        <strong>skeleton</strong> &mdash; the walls, floors, and rooms that give the building its shape.
+        Later on, CSS will be the paint and decoration, and JavaScript will be the electricity and plumbing
+        that make things interactive. But it all starts with the skeleton.
+    </p>
+    <p>
+        When you open an HTML file in a browser (Chrome, Firefox, Safari), the browser reads the tags and
+        <strong>renders</strong> (draws) the page on your screen. Your job as a developer is to write the
+        correct tags so the browser knows what each piece of content is &mdash; a heading, a paragraph, an
+        image, a list, and so on.
+    </p>
+
+    <div class="tip-box">
+        <strong>Key takeaway:</strong> HTML tells the browser <em>what</em> content is, not
+        <em>how</em> it looks. The "how" is handled by CSS.
+    </div>
+
+    <!-- ===== SECTION 2: Anatomy of an HTML Document ===== -->
+    <h2>2. The Anatomy of an HTML Document</h2>
+    <p>
+        Every HTML file follows the same basic blueprint. Here is what a minimal but complete HTML document
+        looks like, broken down piece by piece:
+    </p>
+
+    <div class="diagram">+-------------------------------------------+
+| &lt;!DOCTYPE html&gt;                         |  &lt;- Tells browser: "This is HTML5"
++-------------------------------------------+
+| &lt;html lang="en"&gt;                        |  &lt;- Root element (wraps everything)
+|  +-- &lt;head&gt;                              |  &lt;- Metadata (not visible on page)
+|  |    +-- &lt;meta charset="UTF-8"&gt;         |  &lt;- Character encoding
+|  |    +-- &lt;title&gt;My Page&lt;/title&gt;          |  &lt;- Browser tab title
+|  |                                       |
+|  +-- &lt;body&gt;                              |  &lt;- Visible content goes here
+|       +-- &lt;h1&gt;Hello World!&lt;/h1&gt;          |
+|       +-- &lt;p&gt;Welcome to my first page.&lt;/p&gt;|
+|                                           |
+| &lt;/html&gt;                                  |
++-------------------------------------------+</div>
+
+    <p>Let's look at each part:</p>
+    <ul>
+        <li><code>&lt;!DOCTYPE html&gt;</code> &mdash; A declaration that tells the browser which version of HTML we are using (HTML5).</li>
+        <li><code>&lt;html lang="en"&gt;</code> &mdash; The root element. Everything on the page lives inside this tag. The <code>lang="en"</code> attribute tells the browser the language is English (helpful for screen readers and search engines).</li>
+        <li><code>&lt;head&gt;</code> &mdash; Contains metadata &mdash; information <em>about</em> the page that is not displayed on the page itself.</li>
+        <li><code>&lt;body&gt;</code> &mdash; Contains all the visible content: text, images, links, and everything the user sees.</li>
+    </ul>
+
+    <p>Here is the actual code (without the diagram decorations):</p>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello World!&lt;/h1&gt;
+    &lt;p&gt;Welcome to my first page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <!-- ===== SECTION 3: DOCTYPE Explained ===== -->
+    <h2>3. DOCTYPE Explained</h2>
+    <p>
+        The <code>&lt;!DOCTYPE html&gt;</code> declaration is the very first thing in every HTML file.
+        It is not an HTML tag &mdash; it is an instruction to the browser about which version of HTML
+        the document uses.
+    </p>
+    <p>
+        In the old days of the web (HTML 4 and XHTML), the DOCTYPE was long and complicated because it
+        referenced a DTD (Document Type Definition) file. In HTML5, it was simplified to just
+        <code>&lt;!DOCTYPE html&gt;</code>.
+    </p>
+
+    <div class="warning-box">
+        <strong>What happens without it?</strong> If you omit the DOCTYPE, the browser enters
+        <strong>quirks mode</strong>. In quirks mode, the browser renders the page using outdated rules
+        from the late 1990s. This can cause layouts to break, fonts to look different, and CSS to behave
+        unpredictably. Always include it.
+    </div>
+
+    <div class="tip-box">
+        <strong>Quick rule:</strong> The first line of every HTML file should always be
+        <code>&lt;!DOCTYPE html&gt;</code>. Memorize it, type it without thinking.
+    </div>
+
+    <!-- ===== SECTION 4: Head vs Body ===== -->
+    <h2>4. Head vs Body</h2>
+    <p>
+        The <code>&lt;head&gt;</code> and <code>&lt;body&gt;</code> are the two main sections inside
+        <code>&lt;html&gt;</code>. They serve very different purposes:
+    </p>
+
+    <table class="compare">
+        <tr>
+            <th>Aspect</th>
+            <th>&lt;head&gt;</th>
+            <th>&lt;body&gt;</th>
+        </tr>
+        <tr>
+            <td><strong>Purpose</strong></td>
+            <td>Metadata (information about the page)</td>
+            <td>Visible content (what users see)</td>
+        </tr>
+        <tr>
+            <td><strong>Visible on page?</strong></td>
+            <td>No</td>
+            <td>Yes</td>
+        </tr>
+        <tr>
+            <td><strong>Typical contents</strong></td>
+            <td><code>&lt;title&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;link&gt;</code> (CSS), <code>&lt;script&gt;</code> (JS)</td>
+            <td><code>&lt;h1&gt;</code> headings, <code>&lt;p&gt;</code> paragraphs, <code>&lt;img&gt;</code> images, <code>&lt;ul&gt;</code> lists, etc.</td>
+        </tr>
+        <tr>
+            <td><strong>Analogy</strong></td>
+            <td>The label on a package (what's inside, who made it)</td>
+            <td>The actual contents of the package</td>
+        </tr>
+        <tr>
+            <td><strong>Can have both?</strong></td>
+            <td colspan="2" style="text-align: center;">Every HTML file needs <strong>exactly one</strong> <code>&lt;head&gt;</code> and <strong>exactly one</strong> <code>&lt;body&gt;</code></td>
+        </tr>
+    </table>
+
+    <p>
+        A common analogy: the <code>&lt;head&gt;</code> is like the <strong>cover page</strong> of a book
+        (title, author, publisher info), and the <code>&lt;body&gt;</code> is the actual <strong>chapters</strong>
+        of the book. You see the cover info on the book jacket, but the story is inside.
+    </p>
+
+    <h3>What belongs in the head?</h3>
+    <ul>
+        <li><code>&lt;title&gt;</code> &mdash; The text that appears on the browser tab</li>
+        <li><code>&lt;meta charset="UTF-8"&gt;</code> &mdash; Character encoding</li>
+        <li><code>&lt;link&gt;</code> &mdash; Links to external CSS stylesheets</li>
+        <li><code>&lt;style&gt;</code> &mdash; Internal CSS (embedded styles)</li>
+        <li><code>&lt;script&gt;</code> &mdash; Links to JavaScript files (can also go in body)</li>
+    </ul>
+
+    <h3>What belongs in the body?</h3>
+    <ul>
+        <li>Headings: <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code></li>
+        <li>Paragraphs: <code>&lt;p&gt;</code></li>
+        <li>Images: <code>&lt;img&gt;</code></li>
+        <li>Links: <code>&lt;a&gt;</code></li>
+        <li>Lists: <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code></li>
+        <li>Tables: <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;td&gt;</code></li>
+        <li>Forms: <code>&lt;form&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;button&gt;</code></li>
+    </ul>
+
+    <!-- ===== SECTION 5: meta charset ===== -->
+    <h2>5. The <code>&lt;meta charset="UTF-8"&gt;</code> Tag</h2>
+    <p>
+        The <code>&lt;meta charset="UTF-8"&gt;</code> tag tells the browser which <strong>character
+        encoding</strong> to use when reading the file. UTF-8 is the universal standard that can represent
+        virtually every character from every language in the world.
+    </p>
+    <p>Why does this matter?</p>
+    <ul>
+        <li><strong>Emoji support:</strong> Without UTF-8, characters like &#127775;, &#127846;, and &#9917; would show up as garbled boxes or question marks.</li>
+        <li><strong>International characters:</strong> Letters with accents (&eacute;, &ntilde;, &uuml;), Chinese characters, Arabic script, and more all work with UTF-8.</li>
+        <li><strong>Currency symbols:</strong> The yen (&yen;), euro (&euro;), and other special symbols display correctly.</li>
+    </ul>
+
+    <div class="warning-box">
+        <strong>Always include this tag!</strong> If you forget it, the browser may guess the encoding
+        incorrectly. For example, a recipe page listing "Cr&egrave;me Br&ucirc;l&eacute;e" might display
+        as "Cr?me Br?l?e" &mdash; definitely not appetizing.
+    </div>
+
+    <pre><code>&lt;!-- Always place this inside &lt;head&gt; --&gt;
+&lt;meta charset="UTF-8"&gt;</code></pre>
+
+    <!-- ===== SECTION 6: Headings ===== -->
+    <h2>6. Headings: <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code></h2>
+    <p>
+        HTML provides six levels of headings, from <code>&lt;h1&gt;</code> (most important, largest)
+        to <code>&lt;h6&gt;</code> (least important, smallest). They are used to create a clear hierarchy
+        of content on your page.
+    </p>
+
+    <div class="diagram">h1  ############################  Largest (main title)
+h2  ##########################
+h3  ######################
+h4  ################
+h5  ##############
+h6  ############                    Smallest</div>
+
+    <p>Here is how each level renders:</p>
+    <pre><code>&lt;h1&gt;Main Title of the Page&lt;/h1&gt;
+&lt;h2&gt;A Major Section&lt;/h2&gt;
+  &lt;h3&gt;A Subsection&lt;/h3&gt;
+    &lt;h4&gt;A Detail within the Subsection&lt;/h4&gt;
+      &lt;h5&gt;A Minor Detail&lt;/h5&gt;
+        &lt;h6&gt;The Smallest Heading&lt;/h6&gt;</code></pre>
+
+    <h3>Heading Hierarchy Rules</h3>
+    <ul>
+        <li><strong>One <code>&lt;h1&gt;</code> per page:</strong> The <code>&lt;h1&gt;</code> represents the main topic of the entire page. There should only be one.</li>
+        <li><strong>Don't skip levels:</strong> After <code>&lt;h2&gt;</code>, the next sub-heading should be <code>&lt;h3&gt;</code>, not <code>&lt;h4&gt;</code> or <code>&lt;h5&gt;</code>. Think of it like an outline:</li>
+    </ul>
+
+    <div class="diagram">  1. Chapter (h1)
+     1.1 Section (h2)
+          1.1.1 Subsection (h3)
+     1.2 Section (h2)
+  2. Chapter (h1)</div>
+
+    <div class="tip-box">
+        <strong>Why does hierarchy matter?</strong> Screen readers (used by visually impaired people) and
+        search engines (like Google) rely on heading hierarchy to understand your page's structure. Skipping
+        levels confuses both.
+    </div>
+
+    <h3>Example: Bookstore Page Structure</h3>
+    <pre><code>&lt;h1&gt;Maple Street Bookstore&lt;/h1&gt;
+
+&lt;h2&gt;New Arrivals&lt;/h2&gt;
+&lt;p&gt;Check out this month's newest titles.&lt;/p&gt;
+
+&lt;h2&gt;Staff Picks&lt;/h2&gt;
+&lt;h3&gt;Fiction&lt;/h3&gt;
+&lt;p&gt;Our team's favorite novels this season.&lt;/p&gt;
+&lt;h3&gt;Non-Fiction&lt;/h3&gt;
+&lt;p&gt;The best non-fiction reads hand-picked by our staff.&lt;/p&gt;
+
+&lt;h2&gt;Store Hours &amp; Location&lt;/h2&gt;
+&lt;p&gt;Open daily 9 AM - 9 PM at 42 Maple Street.&lt;/p&gt;</code></pre>
+
+    <!-- ===== SECTION 7: Paragraphs and Line Breaks ===== -->
+    <h2>7. Paragraphs and Line Breaks</h2>
+    <p>
+        The <code>&lt;p&gt;</code> tag defines a <strong>paragraph</strong>. It is a <strong>block
+        element</strong>, which means it takes up the full width of its container and creates space above
+        and below it automatically.
+    </p>
+    <pre><code>&lt;p&gt;The first paragraph of text goes here. It will have space
+above and below it automatically.&lt;/p&gt;
+
+&lt;p&gt;The second paragraph. Notice how the browser adds vertical
+spacing between paragraphs.&lt;/p&gt;</code></pre>
+
+    <p>
+        The <code>&lt;br&gt;</code> tag creates a <strong>line break</strong> within a paragraph. Unlike
+        <code>&lt;p&gt;</code>, it does not create extra spacing &mdash; it simply moves to the next line.
+    </p>
+    <pre><code>&lt;p&gt;
+    Maple Street Bookstore&lt;br&gt;
+    42 Maple Street&lt;br&gt;
+    Open Daily 9 AM - 9 PM
+&lt;/p&gt;</code></pre>
+
+    <p>This renders as:</p>
+    <div class="diagram">Maple Street Bookstore
+42 Maple Street
+Open Daily 9 AM - 9 PM</div>
+
+    <table class="compare">
+        <tr>
+            <th>Tag</th>
+            <th>Purpose</th>
+            <th>Spacing</th>
+            <th>When to use</th>
+        </tr>
+        <tr>
+            <td><code>&lt;p&gt;</code></td>
+            <td>Separate paragraphs of text</td>
+            <td>Large gap above and below</td>
+            <td>Separating distinct blocks of text</td>
+        </tr>
+        <tr>
+            <td><code>&lt;br&gt;</code></td>
+            <td>Line break within text</td>
+            <td>No extra spacing</td>
+            <td>Addresses, poems, short lines</td>
+        </tr>
+    </table>
+
+    <div class="warning-box">
+        <strong>Don't overuse <code>&lt;br&gt;</code>!</strong> Using multiple <code>&lt;br&gt;</code>
+        tags to create space between paragraphs is a bad practice. Use <code>&lt;p&gt;</code> tags for
+        paragraph separation and CSS for spacing control.
+    </div>
+
+    <!-- ===== SECTION 8: Common Mistakes ===== -->
+    <h2>8. Common Mistakes</h2>
+
+    <h3>Mistake 1: Forgetting <code>&lt;!DOCTYPE html&gt;</code></h3>
+    <div class="danger-box">
+        <strong>Wrong:</strong> Starting the file directly with <code>&lt;html&gt;</code>.<br>
+        <strong>Right:</strong> Always put <code>&lt;!DOCTYPE html&gt;</code> on the very first line.
+    </div>
+    <pre><code>&lt;!-- WRONG --&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;...&lt;/head&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;/html&gt;
+
+&lt;!-- RIGHT --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;...&lt;/head&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <h3>Mistake 2: Using <code>&lt;br&gt;</code> instead of <code>&lt;p&gt;</code> to separate paragraphs</h3>
+    <div class="danger-box">
+        <strong>Wrong:</strong> Putting all text in one <code>&lt;p&gt;</code> and using <code>&lt;br&gt;&lt;br&gt;</code> to create gaps.<br>
+        <strong>Right:</strong> Use separate <code>&lt;p&gt;</code> tags for each paragraph.
+    </div>
+    <pre><code>&lt;!-- WRONG --&gt;
+&lt;p&gt;First paragraph.&lt;br&gt;&lt;br&gt;Second paragraph.&lt;br&gt;&lt;br&gt;Third paragraph.&lt;/p&gt;
+
+&lt;!-- RIGHT --&gt;
+&lt;p&gt;First paragraph.&lt;/p&gt;
+&lt;p&gt;Second paragraph.&lt;/p&gt;
+&lt;p&gt;Third paragraph.&lt;/p&gt;</code></pre>
+
+    <h3>Mistake 3: Multiple <code>&lt;h1&gt;</code> tags on one page</h3>
+    <div class="danger-box">
+        <strong>Wrong:</strong> Using <code>&lt;h1&gt;</code> for every section title.<br>
+        <strong>Right:</strong> Only one <code>&lt;h1&gt;</code> for the main page title. Use
+        <code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code>, etc. for sub-sections.
+    </div>
+    <pre><code>&lt;!-- WRONG --&gt;
+&lt;h1&gt;Our Services&lt;/h1&gt;
+&lt;p&gt;We offer many services.&lt;/p&gt;
+&lt;h1&gt;Our Team&lt;/h1&gt;
+&lt;p&gt;Meet our team.&lt;/p&gt;
+
+&lt;!-- RIGHT --&gt;
+&lt;h1&gt;Maple Street Bookstore&lt;/h1&gt;
+&lt;h2&gt;Our Services&lt;/h2&gt;
+&lt;p&gt;We offer many services.&lt;/p&gt;
+&lt;h2&gt;Our Team&lt;/h2&gt;
+&lt;p&gt;Meet our team.&lt;/p&gt;</code></pre>
+
+    <h3>Mistake 4: Putting visible content inside <code>&lt;head&gt;</code></h3>
+    <div class="danger-box">
+        <strong>Wrong:</strong> Putting headings, paragraphs, or images in the <code>&lt;head&gt;</code>.<br>
+        <strong>Right:</strong> All visible content must go inside <code>&lt;body&gt;</code>.
+    </div>
+    <pre><code>&lt;!-- WRONG --&gt;
+&lt;head&gt;
+    &lt;h1&gt;Welcome!&lt;/h1&gt;   &lt;!-- This will NOT show on the page --&gt;
+    &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;!-- RIGHT --&gt;
+&lt;head&gt;
+    &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Welcome!&lt;/h1&gt;   &lt;!-- This WILL show on the page --&gt;
+&lt;/body&gt;</code></pre>
+
+    <div class="tip-box">
+        <strong>Remember:</strong> The <code>&lt;head&gt;</code> is for the browser. The
+        <code>&lt;body&gt;</code> is for the user. If a human should see it, it belongs in
+        <code>&lt;body&gt;</code>.
+    </div>
+
+    <script src="../../nav.js"></script>
+</body>
+</html>

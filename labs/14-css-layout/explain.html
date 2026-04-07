@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 14: CSS Flexbox Layout — Concept Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f8fafc; color: #1e293b; line-height: 1.7;
+            max-width: 820px; margin: 0 auto; padding: 32px 24px;
+        }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #6366f1; text-decoration: none; font-size: 14px;
+            font-weight: 500; margin-bottom: 24px; padding: 6px 14px;
+            background: #eef2ff; border-radius: 6px; transition: background .15s;
+        }
+        .back-link:hover { background: #e0e7ff; }
+        h1 { font-size: 28px; font-weight: 700; color: #1e293b; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 3px solid #6366f1; }
+        .subtitle { font-size: 15px; color: #64748b; margin-bottom: 28px; }
+        h2 { font-size: 20px; font-weight: 700; color: #1e293b; margin: 32px 0 12px; padding: 8px 0 8px 12px; border-left: 4px solid #6366f1; }
+        h3 { font-size: 16px; font-weight: 600; color: #334155; margin: 20px 0 8px; }
+        p { margin-bottom: 12px; font-size: 15px; }
+        ul, ol { margin: 8px 0 16px 24px; font-size: 15px; }
+        li { margin-bottom: 4px; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 16px 20px; border-radius: 8px; overflow-x: auto; margin: 12px 0 16px; font-size: 13px; line-height: 1.6; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        code { background: #e2e8f0; color: #6366f1; padding: 2px 6px; border-radius: 4px; font-size: 13px; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        pre code { background: none; color: inherit; padding: 0; }
+        .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px; margin: 12px 0 16px; overflow-x: auto; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; font-size: 13px; line-height: 1.4; color: #334155; white-space: pre; }
+        .tip-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #22c55e; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .tip-box strong { color: #15803d; }
+        .warning-box { background: #fef3c7; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .warning-box strong { color: #b45309; }
+        .danger-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .danger-box strong { color: #dc2626; }
+        table.compare { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 14px; }
+        table.compare th, table.compare td { border: 1px solid #e2e8f0; padding: 10px 14px; text-align: left; }
+        table.compare th { background: #1e293b; color: #fff; font-weight: 600; }
+        table.compare tr:nth-child(even) { background: #f8fafc; }
+        .try-it { background: #eef2ff; border: 1px dashed #a5b4fc; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .try-it strong { color: #4f46e5; }
+        @media (max-width: 768px) { body { padding: 20px 16px; } h1 { font-size: 22px; } pre, .diagram { font-size: 11px; } }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">&larr; Back to Lab Exercise</a>
+
+    <h1>Lab 14: CSS Flexbox Layout</h1>
+    <p class="subtitle">A beginner-friendly guide to arranging elements on a web page using CSS Flexbox.</p>
+
+    <!-- ============================== -->
+    <h2>1. What is Flexbox?</h2>
+
+    <p><strong>Flexbox</strong> (Flexible Box Layout) is a CSS layout system designed to make it easy to arrange items in a row or a column &mdash; and control how they stretch, shrink, align, and distribute space.</p>
+
+    <p>Before Flexbox, developers used hacks like <code>float</code>, <code>inline-block</code>, and tables to create layouts. These were unreliable and hard to understand. Flexbox was created to solve layout problems in a clean, intuitive way.</p>
+
+    <div class="tip-box">
+        <strong>Analogy:</strong> Imagine you are organizing books on a shelf. Flexbox is like a smart bookend system that automatically arranges, spaces, and aligns your books however you want &mdash; evenly across the shelf, pushed to one side, or centered. You just tell it the rules, and it handles the rest.
+    </div>
+
+    <p>Think of a sports team roster page: you might want player cards arranged in a neat row, all the same height, evenly spaced. Flexbox makes that trivially easy.</p>
+
+    <!-- ============================== -->
+    <h2>2. Flex Container vs Flex Items</h2>
+
+    <p>Flexbox has two main players:</p>
+    <ul>
+        <li><strong>Flex Container</strong> &mdash; The parent element. You turn it into a flex container by setting <code>display: flex</code>. The container controls <em>how</em> its children are arranged.</li>
+        <li><strong>Flex Items</strong> &mdash; The direct children of the flex container. They are the things being arranged.</li>
+    </ul>
+
+    <div class="diagram">.roster { display: flex; }       &lt;-- This is the CONTAINER
++----------------------------------------------+
+|  +------+ +------+ +------+ +------+         |
+|  | Alex |  | Beth |  | Carl |  | Dana | &lt;- ITEMS |
+|  +------+ +------+ +------+ +------+         |
++----------------------------------------------+</div>
+
+    <pre><code>&lt;!-- A travel agency's destination cards --&gt;
+&lt;div class="destinations"&gt;     &lt;!-- CONTAINER --&gt;
+  &lt;div class="card"&gt;Paris&lt;/div&gt;    &lt;!-- ITEM --&gt;
+  &lt;div class="card"&gt;Tokyo&lt;/div&gt;    &lt;!-- ITEM --&gt;
+  &lt;div class="card"&gt;Cairo&lt;/div&gt;    &lt;!-- ITEM --&gt;
+  &lt;div class="card"&gt;Sydney&lt;/div&gt;   &lt;!-- ITEM --&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+.destinations {
+  display: flex;              /* Turn this into a flex container */
+  gap: 16px;                  /* Space between cards */
+}
+&lt;/style&gt;</code></pre>
+
+    <p>That&rsquo;s it! With just <code>display: flex</code>, the four cards automatically line up side by side in a row. No floats, no tricky positioning needed.</p>
+
+    <!-- ============================== -->
+    <h2>3. flex-direction</h2>
+
+    <p>The <code>flex-direction</code> property controls which direction the items are laid out. It also determines which axis is the <strong>main axis</strong> (important for understanding justify-content and align-items later).</p>
+
+    <div class="diagram">flex-direction: row (default)         flex-direction: column
++---------------------------+          +------------------+
+| [Paris] [Tokyo] [Cairo]   |          | [Paris]          |
+| [Sydney]                  |          | [Tokyo]          |
++---------------------------+          | [Cairo]          |
+                                     | [Sydney]          |
+                                     +------------------+
+
+flex-direction: row-reverse        flex-direction: column-reverse
++---------------------------+          +------------------+
+| [Sydney] [Cairo] [Tokyo]  |          | [Sydney]         |
+| [Paris]                   |          | [Cairo]          |
++---------------------------+          | [Tokyo]          |
+                                     | [Paris]          |
+                                     +------------------+</div>
+
+    <pre><code>/* Horizontal row (default) - items flow left to right */
+.nav-bar {
+  display: flex;
+  flex-direction: row;
+}
+
+/* Vertical column - items flow top to bottom */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+}</code></pre>
+
+    <table class="compare">
+        <tr>
+            <th>Value</th>
+            <th>Direction</th>
+            <th>Main Axis</th>
+            <th>Use Case</th>
+        </tr>
+        <tr>
+            <td><code>row</code></td>
+            <td>Left to right</td>
+            <td>Horizontal</td>
+            <td>Navigation bars, card grids, image galleries</td>
+        </tr>
+        <tr>
+            <td><code>row-reverse</code></td>
+            <td>Right to left</td>
+            <td>Horizontal</td>
+            <td>RTL layouts, reversed order</td>
+        </tr>
+        <tr>
+            <td><code>column</code></td>
+            <td>Top to bottom</td>
+            <td>Vertical</td>
+            <td>Sidebars, form fields, stacked sections</td>
+        </tr>
+        <tr>
+            <td><code>column-reverse</code></td>
+            <td>Bottom to top</td>
+            <td>Vertical</td>
+            <td>Chat messages (newest at bottom)</td>
+        </tr>
+    </table>
+
+    <!-- ============================== -->
+    <h2>4. justify-content</h2>
+
+    <p><code>justify-content</code> controls how items are distributed along the <strong>main axis</strong> (the direction set by <code>flex-direction</code>). Think of it as horizontal alignment when <code>flex-direction</code> is <code>row</code>.</p>
+
+    <div class="diagram">justify-content: flex-start (default)
++----------------------------------------------+
+| [Paris]  [Tokyo]  [Cairo]  [Sydney]          |
++----------------------------------------------+
+
+justify-content: center
++----------------------------------------------+
+|      [Paris]  [Tokyo]  [Cairo]  [Sydney]     |
++----------------------------------------------+
+
+justify-content: flex-end
++----------------------------------------------+
+|                 [Paris]  [Tokyo]  [Cairo]  [Sydney]
++----------------------------------------------+
+
+justify-content: space-between
++----------------------------------------------+
+| [Paris]       [Tokyo]       [Cairo]     [Sydney]
++----------------------------------------------+
+  ^equal gaps between items, no gap at edges^
+
+justify-content: space-around
++----------------------------------------------+
+|  [Paris]    [Tokyo]    [Cairo]    [Sydney]   |
++----------------------------------------------+
+  ^equal gaps around each item (half gap at edges)^
+
+justify-content: space-evenly
++----------------------------------------------+
+|   [Paris]     [Tokyo]     [Cairo]     [Sydney]
++----------------------------------------------+
+  ^absolutely equal gaps everywhere^</div>
+
+    <pre><code>/* A music playlist app - center the song list */
+.playlist-header {
+  display: flex;
+  justify-content: center;   /* Center items horizontally */
+}
+
+/* A recipe website - spread navigation links apart */
+.recipe-nav {
+  display: flex;
+  justify-content: space-between;  /* First item left, last item right */
+}</code></pre>
+
+    <!-- ============================== -->
+    <h2>5. align-items</h2>
+
+    <p><code>align-items</code> controls how items are positioned along the <strong>cross axis</strong> (perpendicular to the main axis). When <code>flex-direction</code> is <code>row</code>, the cross axis is vertical.</p>
+
+    <div class="diagram">align-items: stretch (default)
++----------------------------------------------+
+| +----------+ +----------+ +----------+        |
+| |          | |  Tokyo   | |          |        |
+| |  Paris   | |          | |  Cairo   |        |
+| |          | |          | |          |        |
+| +----------+ +----------+ +----------+        |
++----------------------------------------------+
+  All items stretch to the same height
+
+align-items: center
++----------------------------------------------+
+|                                              |
+| +--------+ +--------+ +--------+             |
+| | Paris  | | Tokyo  | | Cairo  |             |
+| +--------+ +--------+ +--------+             |
+|                                              |
++----------------------------------------------+
+  Items are vertically centered
+
+align-items: flex-start
++----------------------------------------------+
+| +--------+ +--------+ +--------+             |
+| | Paris  | | Tokyo  | | Cairo  |             |
+| +--------+ +--------+ +--------+             |
+|                                              |
++----------------------------------------------+
+  Items align to the top
+
+align-items: flex-end
++----------------------------------------------+
+|                                              |
+|                                              |
+| +--------+ +--------+ +--------+             |
+| | Paris  | | Tokyo  | | Cairo  |             |
+| +--------+ +--------+ +--------+             |
++----------------------------------------------+
+  Items align to the bottom</div>
+
+    <pre><code>/* A bookstore - vertically center book covers in a row */
+.featured-books {
+  display: flex;
+  align-items: center;       /* Vertically center all items */
+  gap: 24px;
+}</code></pre>
+
+    <div class="warning-box">
+        <strong>Key distinction:</strong> <code>justify-content</code> works on the <strong>main axis</strong>, <code>align-items</code> works on the <strong>cross axis</strong>. When <code>flex-direction: row</code>, justify-content is horizontal and align-items is vertical. When <code>flex-direction: column</code>, they swap &mdash; justify-content becomes vertical and align-items becomes horizontal!
+    </div>
+
+    <!-- ============================== -->
+    <h2>6. flex-wrap</h2>
+
+    <p>By default, flex items try to fit on a single line. If the container is too narrow, items will shrink or overflow. <code>flex-wrap</code> lets items wrap onto multiple lines.</p>
+
+    <div class="diagram">flex-wrap: nowrap (default)
++-------------------------+
+| [Paris][Tokyo][Cairo][Sydney][Rome][Oslo]
+| (items shrink to fit, may overflow)
++-------------------------+
+
+flex-wrap: wrap
++-------------------------+
+| [Paris]  [Tokyo]  [Cairo]     |
+| [Sydney] [Rome]   [Oslo]      |
+| (items flow to next line)     |
++-------------------------+</div>
+
+    <pre><code>/* A photo gallery - let images wrap naturally */
+.photo-gallery {
+  display: flex;
+  flex-wrap: wrap;          /* Allow items to wrap to new lines */
+  gap: 12px;
+}
+
+.photo-gallery img {
+  width: 200px;             /* Each photo is 200px wide */
+  /* When the row runs out of space, the next photo wraps down */
+}</code></pre>
+
+    <div class="tip-box">
+        <strong>Almost always use <code>flex-wrap: wrap</code></strong> when you have a variable number of items (like product cards, photo galleries, or search results). This makes your layout responsive &mdash; items automatically rearrange when the screen size changes.
+    </div>
+
+    <!-- ============================== -->
+    <h2>7. flex-grow</h2>
+
+    <p><code>flex-grow</code> controls how much an item should <strong>grow</strong> to fill available extra space. Think of it as a share ratio.</p>
+
+    <pre><code>/* A fitness app dashboard */
+.dashboard {
+  display: flex;
+  gap: 16px;
+}
+
+.stats-panel {
+  flex-grow: 0;    /* Does NOT grow - keeps its natural size */
+  width: 200px;
+}
+
+.workout-area {
+  flex-grow: 1;    /* Takes ALL remaining space */
+}</code></pre>
+
+    <div class="diagram">Without flex-grow:
++----------------------------------------------+
+| [Stats 200px]  [Workout 300px]    [empty]    |
++----------------------------------------------+
+
+With flex-grow: 1 on Workout:
++----------------------------------------------+
+| [Stats 200px]  [    Workout fills rest    ]   |
++----------------------------------------------+</div>
+
+    <h3>Multiple Items with flex-grow</h3>
+    <p>When multiple items have <code>flex-grow</code>, they share the extra space proportionally:</p>
+    <pre><code>/* A news website layout */
+.sidebar   { flex-grow: 1; }   /* Gets 1 share of extra space */
+.main-content { flex-grow: 2; }   /* Gets 2 shares (twice as much as sidebar) */
+.ad-column { flex-grow: 1; }   /* Gets 1 share */
+
+/* Extra space is divided in a 1 : 2 : 1 ratio */</code></pre>
+
+    <div class="diagram">flex-grow ratio 1 : 2 : 1
++------------------------------------------------+
+| [Sidebar]  |     [Main Content]      | [Ads]  |
+|  1 share   |      2 shares           |1 share |
++------------------------------------------------+</div>
+
+    <!-- ============================== -->
+    <h2>8. gap</h2>
+
+    <p>The <code>gap</code> property adds space <strong>between</strong> flex items. It is much simpler and cleaner than using margins on each item.</p>
+
+    <pre><code>/* A restaurant menu - cards with spacing */
+.menu-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;              /* 20px gap between every card */
+}
+
+/* You can set different horizontal and vertical gaps */
+.menu-section {
+  gap: 20px 12px;         /* 20px horizontal, 12px vertical */
+}
+
+/* Shorthand for all directions */
+.menu-section {
+  row-gap: 20px;          /* Vertical gap only */
+  column-gap: 12px;       /* Horizontal gap only */
+}</code></pre>
+
+    <div class="tip-box">
+        <strong>Why use <code>gap</code> instead of margins?</strong> With margins, you need to worry about the first/last item having unwanted outer margin. With <code>gap</code>, spacing is <em>only</em> applied between items &mdash; never on the outside edges. Much cleaner!
+    </div>
+
+    <!-- ============================== -->
+    <h2>9. Putting It Together: A Full Page Layout</h2>
+
+    <p>Let&rsquo;s see how Flexbox can create an entire page layout for a travel blog:</p>
+
+    <pre><code>&lt;!-- HTML structure --&gt;
+&lt;div class="page"&gt;
+  &lt;header class="page-header"&gt;Wanderlust Travel&lt;/header&gt;
+  &lt;nav class="page-nav"&gt;
+    &lt;a href="#"&gt;Home&lt;/a&gt;
+    &lt;a href="#"&gt;Destinations&lt;/a&gt;
+    &lt;a href="#"&gt;About&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;main class="page-body"&gt;
+    &lt;article class="content"&gt;Main article here...&lt;/article&gt;
+    &lt;aside class="sidebar"&gt;Related links...&lt;/aside&gt;
+  &lt;/main&gt;
+  &lt;footer class="page-footer"&gt;&amp;copy; 2026 Wanderlust&lt;/footer&gt;
+&lt;/div&gt;</code></pre>
+
+    <pre><code>/* CSS - the whole page is a vertical flex column */
+.page {
+  display: flex;
+  flex-direction: column;     /* Stack everything vertically */
+  min-height: 100vh;          /* Full viewport height */
+}
+
+/* Navigation links in a row */
+.page-nav {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  background: #1a1a2e;
+  padding: 12px;
+}
+
+.page-nav a {
+  color: #e0e0e0;
+  text-decoration: none;
+}
+
+/* Main content area: article + sidebar side by side */
+.page-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 24px;
+  flex-grow: 1;               /* Fill all available vertical space */
+}
+
+.content {
+  flex-grow: 3;               /* Takes 3/4 of the space */
+}
+
+.sidebar {
+  flex-grow: 1;               /* Takes 1/4 of the space */
+}
+
+/* Footer stays at the bottom */
+.page-footer {
+  background: #16213e;
+  color: #a0a0a0;
+  text-align: center;
+  padding: 16px;
+}</code></pre>
+
+    <div class="diagram">+------------------------------------------+
+|            Wanderlust Travel              |  &lt;-- header
++------------------------------------------+
+|     Home    Destinations    About         |  &lt;-- nav (row)
++------------------------------------------+
+|                         |                 |
+|     Main Article        |    Sidebar      |  &lt;-- body (row)
+|     (flex-grow: 3)      | (flex-grow: 1)  |
+|                         |                 |
++------------------------------------------+
+|          (c) 2026 Wanderlust              |  &lt;-- footer
++------------------------------------------+</div>
+
+    <div class="try-it">
+        <strong>Try it yourself:</strong> Create a simple HTML file with a few <code>&lt;div&gt;</code> elements inside a container. Add <code>display: flex</code> to the container and experiment with <code>flex-direction</code>, <code>justify-content</code>, <code>align-items</code>, and <code>gap</code>. Change the values and watch how the items rearrange. The best way to learn Flexbox is to play with it!
+    </div>
+
+    <!-- ============================== -->
+    <h2>10. Common Mistakes</h2>
+
+    <h3>Mistake 1: Applying Flex Properties to the Wrong Element</h3>
+    <p>Flexbox properties are divided into two groups: <strong>container properties</strong> (like <code>display</code>, <code>flex-direction</code>, <code>justify-content</code>, <code>align-items</code>, <code>flex-wrap</code>, <code>gap</code>) and <strong>item properties</strong> (like <code>flex-grow</code>, <code>flex-shrink</code>, <code>flex-basis</code>, <code>align-self</code>). Mixing them up causes confusion.</p>
+    <pre><code>/* WRONG - justify-content is a CONTAINER property, not an item property */
+.card {
+  justify-content: center;   /* This does nothing on a flex item! */
+}
+
+/* CORRECT - put justify-content on the container */
+.card-container {
+  display: flex;
+  justify-content: center;   /* This centers the cards */
+}</code></pre>
+
+    <div class="danger-box">
+        <strong>Rule of thumb:</strong> If a property controls <em>how the group is arranged</em> (<code>flex-direction</code>, <code>justify-content</code>, <code>align-items</code>, <code>flex-wrap</code>, <code>gap</code>), it goes on the <strong>container</strong>. If a property controls <em>how a single item behaves</em> (<code>flex-grow</code>, <code>flex-shrink</code>, <code>flex-basis</code>, <code>align-self</code>, <code>order</code>), it goes on the <strong>item</strong>.
+    </div>
+
+    <h3>Mistake 2: Confusing Main Axis and Cross Axis</h3>
+    <p>The main axis and cross axis <strong>swap</strong> when you change <code>flex-direction</code>. This is the #1 source of confusion for Flexbox beginners.</p>
+    <pre><code>/* When flex-direction is ROW: */
+/*   Main axis  = horizontal  -> justify-content moves things left/right */
+/*   Cross axis = vertical    -> align-items moves things top/bottom */
+
+/* When flex-direction is COLUMN: */
+/*   Main axis  = vertical    -> justify-content moves things top/bottom */
+/*   Cross axis = horizontal  -> align-items moves things left/right */</code></pre>
+
+    <table class="compare">
+        <tr>
+            <th><code>flex-direction</code></th>
+            <th>Main Axis</th>
+            <th>Cross Axis</th>
+            <th><code>justify-content</code></th>
+            <th><code>align-items</code></th>
+        </tr>
+        <tr>
+            <td><code>row</code></td>
+            <td>Horizontal</td>
+            <td>Vertical</td>
+            <td>Left/Right</td>
+            <td>Top/Bottom</td>
+        </tr>
+        <tr>
+            <td><code>column</code></td>
+            <td>Vertical</td>
+            <td>Horizontal</td>
+            <td>Top/Bottom</td>
+            <td>Left/Right</td>
+        </tr>
+    </table>
+
+    <h3>Mistake 3: Items Not Wrapping</h3>
+    <p>If your items are overflowing or shrinking to nothing, you probably forgot <code>flex-wrap: wrap</code>.</p>
+    <pre><code>/* PROBLEM: 8 recipe cards on a narrow screen, all crammed into one row */
+.recipe-grid {
+  display: flex;
+  /* Missing flex-wrap: wrap! Cards shrink to fit or overflow */
+}
+
+/* FIX: */
+.recipe-grid {
+  display: flex;
+  flex-wrap: wrap;       /* Cards now wrap to the next line */
+  gap: 16px;
+}
+
+.recipe-card {
+  width: 250px;          /* Fixed width, wraps when row is full */
+}</code></pre>
+
+    <h3>Mistake 4: Forgetting That <code>align-items: stretch</code> Is the Default</h3>
+    <p>When <code>flex-direction: row</code>, all items stretch to the height of the tallest item by default. This surprises people who expect items to keep their natural height.</p>
+    <pre><code>/* If your short items are stretching to match the tall one: */
+.container {
+  display: flex;
+  align-items: flex-start;   /* Override: items keep their natural height */
+}
+
+/* Or center them vertically: */
+.container {
+  display: flex;
+  align-items: center;       /* Items are vertically centered */
+}</code></pre>
+
+    <div class="warning-box">
+        <strong>Quick debug checklist:</strong> If your Flexbox layout isn&rsquo;t working, check these in order:
+        <ol>
+            <li>Did you add <code>display: flex</code> to the <strong>parent</strong> (container)?</li>
+            <li>Are the items <strong>direct children</strong> of the container? (Flexbox only affects direct children.)</li>
+            <li>Are container properties on the container and item properties on the items?</li>
+            <li>Is <code>flex-direction</code> set the way you expect? (This swaps the axes!)</li>
+            <li>Do you need <code>flex-wrap: wrap</code>?</li>
+        </ol>
+    </div>
+
+    <script src="../../nav.js"></script>
+</body>
+</html>

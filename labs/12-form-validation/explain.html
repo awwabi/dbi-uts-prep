@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 12: HTML5 Form Validation — Concept Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f8fafc; color: #1e293b; line-height: 1.7;
+            max-width: 820px; margin: 0 auto; padding: 32px 24px;
+        }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #6366f1; text-decoration: none; font-size: 14px;
+            font-weight: 500; margin-bottom: 24px; padding: 6px 14px;
+            background: #eef2ff; border-radius: 6px; transition: background .15s;
+        }
+        .back-link:hover { background: #e0e7ff; }
+        h1 { font-size: 28px; font-weight: 700; color: #1e293b; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 3px solid #6366f1; }
+        .subtitle { font-size: 15px; color: #64748b; margin-bottom: 28px; }
+        h2 { font-size: 20px; font-weight: 700; color: #1e293b; margin: 32px 0 12px; padding: 8px 0 8px 12px; border-left: 4px solid #6366f1; }
+        h3 { font-size: 16px; font-weight: 600; color: #334155; margin: 20px 0 8px; }
+        p { margin-bottom: 12px; font-size: 15px; }
+        ul, ol { margin: 8px 0 16px 24px; font-size: 15px; }
+        li { margin-bottom: 4px; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 16px 20px; border-radius: 8px; overflow-x: auto; margin: 12px 0 16px; font-size: 13px; line-height: 1.6; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        code { background: #e2e8f0; color: #6366f1; padding: 2px 6px; border-radius: 4px; font-size: 13px; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        pre code { background: none; color: inherit; padding: 0; }
+        .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px; margin: 12px 0 16px; overflow-x: auto; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; font-size: 13px; line-height: 1.4; color: #334155; white-space: pre; }
+        .tip-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #22c55e; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .tip-box strong { color: #15803d; }
+        .warning-box { background: #fef3c7; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .warning-box strong { color: #b45309; }
+        .danger-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .danger-box strong { color: #dc2626; }
+        table.compare { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 14px; }
+        table.compare th, table.compare td { border: 1px solid #e2e8f0; padding: 10px 14px; text-align: left; }
+        table.compare th { background: #1e293b; color: #fff; font-weight: 600; }
+        table.compare tr:nth-child(even) { background: #f8fafc; }
+        .try-it { background: #eef2ff; border: 1px dashed #a5b4fc; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .try-it strong { color: #4f46e5; }
+        @media (max-width: 768px) { body { padding: 20px 16px; } h1 { font-size: 22px; } pre, .diagram { font-size: 11px; } }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">&larr; Back to Lab Exercise</a>
+
+    <h1>Lab 12: HTML5 Form Validation</h1>
+    <p class="subtitle">Ensuring users submit correct data before the form is processed &mdash; using only HTML attributes, no JavaScript required.</p>
+
+    <!-- ===== SECTION 1: Why Validate? ===== -->
+    <h2>1. Why Validate?</h2>
+
+    <p>There is a saying in computer science: <strong>"Garbage in, garbage out."</strong> If your website accepts any data the user types without checking it, you end up with useless or harmful information in your system.</p>
+
+    <p>Imagine a recipe contest website. If someone submits a recipe with an email like <code>hello</code> (no @ sign, no domain), you have no way to contact them if they win. If someone enters their age as <code>-5</code> or <code>9999</code>, that data is clearly wrong.</p>
+
+    <p>Validation is the process of <strong>checking that data meets certain rules before accepting it</strong>. Think of it like a bouncer at a club &mdash; the bouncer checks IDs at the door so only people who meet the requirements get in.</p>
+
+    <h3>Real-World Examples of Bad Data</h3>
+    <ul>
+        <li>A hotel booking system receives a check-in date in the past.</li>
+        <li>A marathon registration accepts "abc" as a runner's age.</li>
+        <li>A flight booking form gets a phone number that is only 2 digits long.</li>
+        <li>A charity donation page receives a negative amount.</li>
+    </ul>
+
+    <p>Validation catches all of these problems <strong>before</strong> the data reaches your server. This saves you from storing bad data and saves users from confusing error messages later.</p>
+
+    <div class="tip-box">
+        <strong>Two layers of validation:</strong> Front-end validation (HTML5, which you learn in this lab) provides instant feedback. Back-end validation (server-side code) is the security net. Both should be used in real applications &mdash; front-end for user experience, back-end for security.
+    </div>
+
+
+    <!-- ===== SECTION 2: HTML5 Built-in Validation ===== -->
+    <h2>2. HTML5 Built-in Validation</h2>
+
+    <p>Before HTML5, validating a form required writing JavaScript code. Now, the browser can do basic validation automatically &mdash; <strong>no JavaScript needed at all</strong>.</p>
+
+    <p>Here is how it works:</p>
+
+    <ol>
+        <li>The user fills out the form and clicks the Submit button.</li>
+        <li>The browser checks all inputs against their validation attributes.</li>
+        <li>If everything passes, the form is submitted normally.</li>
+        <li>If something fails, the browser <strong>blocks submission</strong> and shows an error message next to the offending field.</li>
+    </ol>
+
+    <h3>Example &mdash; Sports League Registration</h3>
+    <pre><code>&lt;form&gt;
+  &lt;label for="player-name"&gt;Player Name:&lt;/label&gt;
+  &lt;input type="text" id="player-name" name="name" required&gt;
+
+  &lt;label for="player-age"&gt;Age:&lt;/label&gt;
+  &lt;input type="number" id="player-age" name="age"
+         min="16" max="60" required&gt;
+
+  &lt;label for="player-email"&gt;Email:&lt;/label&gt;
+  &lt;input type="email" id="player-email" name="email" required&gt;
+
+  &lt;button type="submit"&gt;Register&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+    <p>If the user leaves the name blank and clicks Submit, the browser highlights the name field and shows a message like <em>"Please fill out this field."</em> No JavaScript was needed &mdash; the <code>required</code> attribute did all the work.</p>
+
+    <div class="tip-box">
+        <strong>Zero-effort validation:</strong> Simply by setting the correct <code>type</code> on an input (like <code>type="email"</code> or <code>type="number"</code>), the browser automatically validates the format. You get free validation just by choosing the right type.
+    </div>
+
+
+    <!-- ===== SECTION 3: Validation Attributes ===== -->
+    <h2>3. Validation Attributes</h2>
+
+    <p>HTML5 provides several attributes you can add to <code>&lt;input&gt;</code> elements to enforce rules. Here is a comprehensive reference table.</p>
+
+    <table class="compare">
+        <thead>
+            <tr>
+                <th>Attribute</th>
+                <th>Works On</th>
+                <th>Purpose</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>required</code></td>
+                <td>All input types</td>
+                <td>Field cannot be left empty</td>
+            </tr>
+            <tr>
+                <td><code>minlength</code></td>
+                <td>text, email, password, url, textarea</td>
+                <td>Minimum number of characters</td>
+            </tr>
+            <tr>
+                <td><code>maxlength</code></td>
+                <td>text, email, password, url, textarea</td>
+                <td>Maximum number of characters</td>
+            </tr>
+            <tr>
+                <td><code>min</code></td>
+                <td>number, date, month, range</td>
+                <td>Minimum numeric value or earliest date</td>
+            </tr>
+            <tr>
+                <td><code>max</code></td>
+                <td>number, date, month, range</td>
+                <td>Maximum numeric value or latest date</td>
+            </tr>
+            <tr>
+                <td><code>step</code></td>
+                <td>number, range</td>
+                <td>Allowed increments (e.g., step="5" means only 0, 5, 10, 15...)</td>
+            </tr>
+            <tr>
+                <td><code>pattern</code></td>
+                <td>text, tel, email, url, password</td>
+                <td>Value must match a regular expression (regex)</td>
+            </tr>
+            <tr>
+                <td><code>type="email"</code></td>
+                <td>input</td>
+                <td>Must contain @ and a valid domain (e.g., user@example.com)</td>
+            </tr>
+            <tr>
+                <td><code>type="url"</code></td>
+                <td>input</td>
+                <td>Must be a valid URL starting with http:// or https://</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Code Example &mdash; Event Venue Booking Form</h3>
+    <pre><code>&lt;form&gt;
+  &lt;label for="event-name"&gt;Event Name:&lt;/label&gt;
+  &lt;input type="text" id="event-name" name="event_name"
+         required minlength="3" maxlength="100"
+         placeholder="Annual Company Gala"&gt;
+
+  &lt;label for="attendees"&gt;Number of Attendees:&lt;/label&gt;
+  &lt;input type="number" id="attendees" name="attendees"
+         required min="10" max="500" step="10"
+         placeholder="e.g. 50"&gt;
+
+  &lt;label for="event-date"&gt;Event Date:&lt;/label&gt;
+  &lt;input type="date" id="event-date" name="event_date"
+         required&gt;
+
+  &lt;label for="contact-phone"&gt;Contact Phone:&lt;/label&gt;
+  &lt;input type="tel" id="contact-phone" name="phone"
+         required pattern="^(08|\\+62)[0-9]{8,12}$"
+         placeholder="081234567890"&gt;
+
+  &lt;label for="website"&gt;Organization Website:&lt;/label&gt;
+  &lt;input type="url" id="website" name="website"
+         placeholder="https://example.com"&gt;
+
+  &lt;button type="submit"&gt;Check Availability&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+    <div class="tip-box">
+        <strong>Combining attributes:</strong> You can stack multiple validation attributes on a single input. The event name field above uses <code>required</code> + <code>minlength</code> + <code>maxlength</code> all together. The browser checks all of them.
+    </div>
+
+
+    <!-- ===== SECTION 4: Pattern Attribute ===== -->
+    <h2>4. Pattern Attribute</h2>
+
+    <p>The <code>pattern</code> attribute is the most powerful validation tool in HTML5. It lets you define a <strong>regular expression (regex)</strong> &mdash; a pattern that the input value must match. If the value does not match, the browser blocks submission.</p>
+
+    <p>Regex looks intimidating at first, but the basics are straightforward. Let's break it down.</p>
+
+    <h3>Regex Building Blocks</h3>
+    <table class="compare">
+        <thead>
+            <tr>
+                <th>Symbol</th>
+                <th>Meaning</th>
+                <th>Example</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>[...]</code></td>
+                <td>Allowed characters &mdash; any one character from the brackets</td>
+                <td><code>[A-Z]</code> = any uppercase letter</td>
+            </tr>
+            <tr>
+                <td><code>{n}</code></td>
+                <td>Exactly n characters</td>
+                <td><code>{5}</code> = exactly 5 characters</td>
+            </tr>
+            <tr>
+                <td><code>{n,m}</code></td>
+                <td>Between n and m characters</td>
+                <td><code>{8,12}</code> = between 8 and 12 characters</td>
+            </tr>
+            <tr>
+                <td><code>+</code></td>
+                <td>One or more of the preceding character/group</td>
+                <td><code>[0-9]+</code> = one or more digits</td>
+            </tr>
+            <tr>
+                <td><code>*</code></td>
+                <td>Zero or more of the preceding character/group</td>
+                <td><code>[a-z]*</code> = zero or more lowercase letters</td>
+            </tr>
+            <tr>
+                <td><code>^</code></td>
+                <td>Start of string</td>
+                <td><code>^08</code> = must start with "08"</td>
+            </tr>
+            <tr>
+                <td><code>$</code></td>
+                <td>End of string</td>
+                <td><code>.com$</code> = must end with ".com"</td>
+            </tr>
+            <tr>
+                <td><code>-</code></td>
+                <td>Range (used inside brackets)</td>
+                <td><code>[0-9]</code> = digits 0 through 9</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Common Patterns</h3>
+    <pre><code>"[A-Z0-9-]+"
+  Only uppercase letters, digits, and hyphens.
+  Matches: "ABC-123", "HELLO", "X-1"
+  Rejects: "abc", "hello!", "A B C"
+
+"[0-9]{5}"
+  Exactly 5 digits (useful for postal codes).
+  Matches: "12345", "10110"
+  Rejects: "1234", "123456", "abcde"
+
+"^(08|\\+62)[0-9]{8,12}$"
+  Indonesian phone number: starts with 08 or +62,
+  followed by 8 to 12 more digits.
+  Matches: "081234567890", "+6281234567890"
+  Rejects: "0812", "12345678", "+12345"
+
+"[a-zA-Z0-9]+"
+  Only letters (upper or lower) and digits, no spaces.
+  Matches: "JohnDoe123", "hello", "ABC123"
+  Rejects: "John Doe", "john@doe", "john_doe"
+
+"[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$"
+  Basic email format pattern (lowercase).
+  Matches: "jane@example.com", "user.name@mail.co.id"
+  Rejects: "jane@", "@example.com", "plain-text"</code></pre>
+
+    <h3>Code Example &mdash; Travel Visa Application</h3>
+    <pre><code>&lt;form&gt;
+  &lt;label for="passport"&gt;Passport Number:&lt;/label&gt;
+  &lt;!-- Must be exactly 9 characters: 1 letter + 8 digits --&gt;
+  &lt;input type="text" id="passport" name="passport"
+         required pattern="[A-Z][0-9]{8}"
+         placeholder="A12345678"
+         title="Format: 1 uppercase letter followed by 8 digits"&gt;
+
+  &lt;label for="postal-code"&gt;Home Postal Code:&lt;/label&gt;
+  &lt;!-- Must be exactly 5 digits --&gt;
+  &lt;input type="text" id="postal-code" name="postal_code"
+         required pattern="[0-9]{5}"
+         placeholder="10110"&gt;
+
+  &lt;label for="nationality"&gt;Nationality Code:&lt;/label&gt;
+  &lt;!-- 2-3 uppercase letters only --&gt;
+  &lt;input type="text" id="nationality" name="nationality"
+         required pattern="[A-Z]{2,3}"
+         placeholder="IDN"&gt;
+
+  &lt;button type="submit"&gt;Submit Application&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+    <div class="warning-box">
+        <strong>The title attribute is your friend.</strong> When a pattern validation fails, the browser shows a generic message like "Please match the requested format." Adding a <code>title</code> attribute to the input gives the user a hint about what format is expected.
+    </div>
+
+    <div class="danger-box">
+        <strong>Double backslashes in HTML:</strong> In JavaScript regex, you write <code>^08|+62</code>. But in an HTML attribute, the backslash itself must be escaped. So in HTML you write <code>^(08|\\+62)</code> &mdash; note the double backslash before the plus sign. This is a common source of confusion.
+    </div>
+
+
+    <!-- ===== SECTION 5: Disabling Validation ===== -->
+    <h2>5. Disabling Validation</h2>
+
+    <p>Sometimes you actually want to <strong>skip</strong> validation. The most common case is a "Save as Draft" button. The user is not finished filling out the form yet, so you do not want the browser to block submission just because required fields are empty.</p>
+
+    <p>HTML5 provides two ways to do this:</p>
+
+    <h3>Method 1: novalidate on the form element</h3>
+    <p>Add <code>novalidate</code> to the <code>&lt;form&gt;</code> tag. This disables validation for <strong>all</strong> fields and <strong>all</strong> submit buttons in that form.</p>
+
+    <pre><code>&lt;!-- No validation at all for this entire form --&gt;
+&lt;form action="/save-draft" method="post" novalidate&gt;
+  &lt;label for="title"&gt;Blog Post Title:&lt;/label&gt;
+  &lt;input type="text" id="title" name="title" required&gt;
+  &lt;!-- required is ignored because of novalidate --&gt;
+
+  &lt;button type="submit"&gt;Save Draft&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+    <h3>Method 2: formnovalidate on a specific submit button</h3>
+    <p>Add <code>formnovalidate</code> to a specific <code>&lt;button&gt;</code> or <code>&lt;input type="submit"&gt;</code>. This is more precise &mdash; only that button skips validation. Other submit buttons in the same form still validate normally.</p>
+
+    <pre><code>&lt;form action="/publish" method="post"&gt;
+  &lt;label for="title"&gt;Blog Post Title:&lt;/label&gt;
+  &lt;input type="text" id="title" name="title" required&gt;
+
+  &lt;label for="content"&gt;Content:&lt;/label&gt;
+  &lt;textarea id="content" name="content" required&gt;&lt;/textarea&gt;
+
+  &lt;!-- This button skips validation --&gt;
+  &lt;button type="submit" formaction="/save-draft" formnovalidate&gt;
+    Save Draft
+  &lt;/button&gt;
+
+  &lt;!-- This button still validates --&gt;
+  &lt;button type="submit"&gt;
+    Publish
+  &lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+    <h3>When to Use Each Method</h3>
+    <table class="compare">
+        <thead>
+            <tr>
+                <th>Attribute</th>
+                <th>Where to Put It</th>
+                <th>Effect</th>
+                <th>Use Case</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>novalidate</code></td>
+                <td>On the <code>&lt;form&gt;</code></td>
+                <td>All buttons skip validation</td>
+                <td>Multi-step forms, internal tools, debugging</td>
+            </tr>
+            <tr>
+                <td><code>formnovalidate</code></td>
+                <td>On a specific submit button</td>
+                <td>Only that button skips validation</td>
+                <td>"Save Draft" alongside "Submit"</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="tip-box">
+        <strong>Best practice:</strong> Use <code>formnovalidate</code> on individual buttons rather than <code>novalidate</code> on the entire form. It gives you more control &mdash; you can have one button that validates and another that does not, all in the same form.
+    </div>
+
+
+    <!-- ===== SECTION 6: Common Mistakes ===== -->
+    <h2>6. Common Mistakes</h2>
+
+    <h3>Mistake 1: Pattern on optional fields does not prevent empty values</h3>
+    <p>The <code>pattern</code> attribute only validates when the user has typed <strong>something</strong>. If the field is empty and not required, the pattern is completely ignored. This is actually the intended behavior, but it surprises many beginners.</p>
+
+    <pre><code>&lt;!-- This field is optional --&gt;
+&lt;input type="tel" name="fax"
+       pattern="[0-9]{10}"
+       placeholder="10-digit fax number"&gt;
+
+&lt;!-- If the user leaves it empty: PASSES (pattern is ignored on empty) --&gt;
+&lt;!-- If the user types "abc":    FAILS (does not match pattern) --&gt;
+&lt;!-- If the user types "12345":  FAILS (only 5 digits, needs 10) --&gt;
+&lt;!-- If the user types "1234567890": PASSES (matches pattern) --&gt;</code></pre>
+
+    <div class="warning-box">
+        <strong>Remember:</strong> <code>pattern</code> only checks format, not presence. If a field must be filled in AND match a pattern, use <strong>both</strong> <code>required</code> and <code>pattern</code> together.
+    </div>
+
+    <h3>Mistake 2: Confusing minlength with pattern</h3>
+    <p>These two attributes serve different purposes. <code>minlength</code> only checks the <strong>length</strong> (number of characters). <code>pattern</code> checks the <strong>format</strong> (which characters are allowed and in what arrangement).</p>
+
+    <pre><code>&lt;!-- minlength only cares about length --&gt;
+&lt;input type="text" name="coupon" minlength="5"&gt;
+&lt;!-- "abcde"  PASSES (5 characters) --&gt;
+&lt;!-- "!@#$%"  PASSES (5 characters) --&gt;
+&lt;!-- "ab"     FAILS  (only 2 characters) --&gt;
+
+&lt;!-- pattern cares about which characters are used --&gt;
+&lt;input type="text" name="coupon" pattern="[A-Z0-9]{5}"&gt;
+&lt;!-- "ABC12"  PASSES (uppercase + digits, exactly 5) --&gt;
+&lt;!-- "abcde"  FAILS  (lowercase not allowed) --&gt;
+&lt;!-- "!@#$%"  FAILS  (special characters not allowed) --&gt;</code></pre>
+
+    <h3>Mistake 3: step causes unexpected rounding</h3>
+    <p>The <code>step</code> attribute on number inputs restricts which values are valid. If you set <code>step="5"</code> and the user types <code>7</code>, the browser will show a validation error. This can be confusing because the user does not understand why their number is "wrong."</p>
+
+    <pre><code>&lt;!-- Only allows multiples of 5: 0, 5, 10, 15, 20, ... --&gt;
+&lt;input type="number" name="group-size" min="5" max="100" step="5"&gt;
+
+&lt;!-- User types 7:   FAILS ("Value must be a multiple of 5") --&gt;
+&lt;!-- User types 10:  PASSES --&gt;
+&lt;!-- User types 12:  FAILS ("Value must be a multiple of 5") --&gt;</code></pre>
+
+    <div class="warning-box">
+        <strong>Tip:</strong> If you want to allow any integer, set <code>step="1"</code>. If you want to allow decimal numbers with two places (like prices), set <code>step="0.01"</code>. If you want to allow any value at all, set <code>step="any"</code>.
+    </div>
+
+    <h3>Mistake 4: Browser validation messages look different across browsers</h3>
+    <p>The text and style of validation error messages are controlled by the <strong>browser</strong>, not by you. Chrome, Firefox, Safari, and Edge all show slightly different messages and styles.</p>
+
+    <ul>
+        <li>Chrome might say: <em>"Please fill out this field."</em></li>
+        <li>Firefox might say: <em>"Please fill in this field."</em></li>
+        <li>Safari might show a small popover with different wording.</li>
+    </ul>
+
+    <p>This is normal and expected. You cannot change the text of the browser's built-in validation message with HTML alone (that requires JavaScript). For this lab, just rely on the browser's default messages.</p>
+
+    <div class="tip-box">
+        <strong>Testing tip:</strong> Always test your forms in multiple browsers. A validation that works perfectly in Chrome might behave slightly differently in Firefox. The core functionality is the same, but the user experience can vary.
+    </div>
+
+    <div class="try-it">
+        <strong>Try it:</strong> Create a simple HTML file with a form that uses <code>required</code>, <code>minlength</code>, <code>pattern</code>, and <code>type="email"</code>. Open it in your browser and try submitting with invalid data. Watch how the browser shows different error messages for each failed validation. Then add <code>formnovalidate</code> to the submit button and try again &mdash; notice that all errors disappear.
+    </div>
+
+    <script src="../../nav.js"></script>
+</body>
+</html>

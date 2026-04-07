@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 19: Final Project — Concept Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f8fafc; color: #1e293b; line-height: 1.7;
+            max-width: 820px; margin: 0 auto; padding: 32px 24px;
+        }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #6366f1; text-decoration: none; font-size: 14px;
+            font-weight: 500; margin-bottom: 24px; padding: 6px 14px;
+            background: #eef2ff; border-radius: 6px; transition: background .15s;
+        }
+        .back-link:hover { background: #e0e7ff; }
+        h1 { font-size: 28px; font-weight: 700; color: #1e293b; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 3px solid #6366f1; }
+        .subtitle { font-size: 15px; color: #64748b; margin-bottom: 28px; }
+        h2 { font-size: 20px; font-weight: 700; color: #1e293b; margin: 32px 0 12px; padding: 8px 0 8px 12px; border-left: 4px solid #6366f1; }
+        h3 { font-size: 16px; font-weight: 600; color: #334155; margin: 20px 0 8px; }
+        p { margin-bottom: 12px; font-size: 15px; }
+        ul, ol { margin: 8px 0 16px 24px; font-size: 15px; }
+        li { margin-bottom: 4px; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 16px 20px; border-radius: 8px; overflow-x: auto; margin: 12px 0 16px; font-size: 13px; line-height: 1.6; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        code { background: #e2e8f0; color: #6366f1; padding: 2px 6px; border-radius: 4px; font-size: 13px; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        pre code { background: none; color: inherit; padding: 0; }
+        .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px; margin: 12px 0 16px; overflow-x: auto; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; font-size: 13px; line-height: 1.4; color: #334155; white-space: pre; }
+        .tip-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #22c55e; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .tip-box strong { color: #15803d; }
+        .warning-box { background: #fef3c7; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .warning-box strong { color: #b45309; }
+        .danger-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .danger-box strong { color: #dc2626; }
+        table.compare { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 14px; }
+        table.compare th, table.compare td { border: 1px solid #e2e8f0; padding: 10px 14px; text-align: left; }
+        table.compare th { background: #1e293b; color: #fff; font-weight: 600; }
+        table.compare tr:nth-child(even) { background: #f8fafc; }
+        .try-it { background: #eef2ff; border: 1px dashed #a5b4fc; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .try-it strong { color: #4f46e5; }
+        @media (max-width: 768px) { body { padding: 20px 16px; } h1 { font-size: 22px; } pre, .diagram { font-size: 11px; } }
+        .checklist { list-style: none; padding-left: 0; margin: 8px 0 16px 0; }
+        .checklist li { padding: 6px 0 6px 28px; position: relative; font-size: 15px; }
+        .checklist li::before { content: "\2610"; position: absolute; left: 0; font-size: 18px; color: #6366f1; top: 5px; }
+        .link-list { list-style: none; padding-left: 0; margin: 8px 0 16px 0; }
+        .link-list li { padding: 8px 0; }
+        .link-list a { color: #6366f1; text-decoration: none; font-weight: 500; font-size: 15px; }
+        .link-list a:hover { text-decoration: underline; }
+        .link-list .lab-tag { display: inline-block; background: #eef2ff; color: #6366f1; font-size: 12px; padding: 2px 8px; border-radius: 4px; margin-left: 8px; font-weight: 600; }
+        .category-block { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px; margin: 12px 0; }
+        .category-block h3 { margin-top: 0; color: #6366f1; }
+        .category-block ul { margin-bottom: 0; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">&larr; Back to Lab Exercise</a>
+
+    <h1>Lab 19: Final Project — Concept Guide</h1>
+    <p class="subtitle">Capstone Reference Guide &amp; Checklist — No new concepts, just putting it all together.</p>
+
+    <!-- ============================================ -->
+    <!-- SECTION 1: What You've Learned               -->
+    <!-- ============================================ -->
+
+    <h2>1. What You've Learned</h2>
+    <p>
+        Over the past 18 labs, you have built a solid foundation in web development.
+        This final project brings everything together into one complete website.
+        Here is every lab organized by topic so you can quickly find what you need.
+    </p>
+
+    <div class="category-block">
+        <h3>HTML Structure — Labs 01-04</h3>
+        <ul>
+            <li><strong>Lab 01:</strong> Basic HTML structure (DOCTYPE, html, head, body)</li>
+            <li><strong>Lab 02:</strong> Headings, paragraphs, and text elements</li>
+            <li><strong>Lab 03:</strong> Lists (ordered, unordered) and other elements</li>
+            <li><strong>Lab 04:</strong> Links, images, and semantic elements (header, nav, main, footer)</li>
+        </ul>
+    </div>
+
+    <div class="category-block">
+        <h3>HTML Tables — Labs 05-08</h3>
+        <ul>
+            <li><strong>Lab 05:</strong> Basic tables (table, thead, tbody, tr, th, td)</li>
+            <li><strong>Lab 06:</strong> Rowspan — merging cells vertically</li>
+            <li><strong>Lab 07:</strong> Colspan — merging cells horizontally</li>
+            <li><strong>Lab 08:</strong> Complex tables combining rowspan and colspan</li>
+        </ul>
+    </div>
+
+    <div class="category-block">
+        <h3>HTML Forms — Labs 09-12</h3>
+        <ul>
+            <li><strong>Lab 09:</strong> Basic forms (form, input types, labels)</li>
+            <li><strong>Lab 10:</strong> Selection inputs (select, option, radio, checkbox)</li>
+            <li><strong>Lab 11:</strong> Complete forms with multiple input types</li>
+            <li><strong>Lab 12:</strong> Form validation (required, minlength, pattern, type checking)</li>
+        </ul>
+    </div>
+
+    <div class="category-block">
+        <h3>CSS Styling — Labs 13-14</h3>
+        <ul>
+            <li><strong>Lab 13:</strong> CSS selectors, properties, the box model, and flexbox basics</li>
+            <li><strong>Lab 14:</strong> Advanced CSS styling and layout techniques</li>
+        </ul>
+    </div>
+
+    <div class="category-block">
+        <h3>JavaScript — Labs 15-18</h3>
+        <ul>
+            <li><strong>Lab 15:</strong> JavaScript basics (variables, functions, events)</li>
+            <li><strong>Lab 16:</strong> DOM manipulation (selecting and changing elements)</li>
+            <li><strong>Lab 17:</strong> JavaScript with forms (reading values, validation)</li>
+            <li><strong>Lab 18:</strong> Shopping cart project (calculating totals, dynamic updates)</li>
+        </ul>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SECTION 2: Project Requirements Checklist    -->
+    <!-- ============================================ -->
+
+    <h2>2. Project Requirements Checklist</h2>
+    <p>
+        Your TechShop website must include every item below. Use this as your
+        personal checklist — check off each item as you complete it.
+    </p>
+
+    <h3>HTML Structure</h3>
+    <ul class="checklist">
+        <li>Semantic <code>&lt;header&gt;</code> element with TechShop logo/title — <em>Review <strong>Lab 04</strong></em></li>
+        <li>Semantic <code>&lt;nav&gt;</code> element with navigation links (Home, Products, About, Contact) — <em>Review <strong>Lab 04</strong></em></li>
+        <li>Semantic <code>&lt;main&gt;</code> element containing the page content — <em>Review <strong>Lab 04</strong></em></li>
+        <li>Semantic <code>&lt;footer&gt;</code> element with copyright and contact info — <em>Review <strong>Lab 04</strong></em></li>
+    </ul>
+
+    <h3>Product Table</h3>
+    <ul class="checklist">
+        <li>A <code>&lt;table&gt;</code> displaying product data — <em>Review <strong>Lab 05</strong></em></li>
+        <li>At least 3 products listed — <em>Review <strong>Lab 05</strong></em></li>
+        <li>Columns for: product name, price, stock status, and category — <em>Review <strong>Lab 05</strong></em></li>
+        <li>Proper use of <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;th&gt;</code>, and <code>&lt;td&gt;</code> — <em>Review <strong>Lab 05</strong></em></li>
+    </ul>
+
+    <h3>Order Form</h3>
+    <ul class="checklist">
+        <li>A <code>&lt;form&gt;</code> element with appropriate action/method — <em>Review <strong>Lab 09</strong></em></li>
+        <li>Text input for customer name — <em>Review <strong>Lab 09</strong></em></li>
+        <li>Email input for customer email — <em>Review <strong>Lab 09</strong></em></li>
+        <li>Select/dropdown to choose a product — <em>Review <strong>Lab 10</strong></em></li>
+        <li>Number input for quantity — <em>Review <strong>Lab 09</strong></em></li>
+        <li>Radio buttons or checkboxes (e.g., shipping method) — <em>Review <strong>Lab 10</strong></em></li>
+        <li>Submit button — <em>Review <strong>Lab 09</strong></em></li>
+        <li>Proper <code>&lt;label&gt;</code> elements for all inputs — <em>Review <strong>Lab 09</strong></em></li>
+        <li>Form validation (required fields, valid email, etc.) — <em>Review <strong>Lab 12</strong></em></li>
+    </ul>
+
+    <h3>CSS Styling</h3>
+    <ul class="checklist">
+        <li>A <code>&lt;style&gt;</code> tag in the <code>&lt;head&gt;</code> — <em>Review <strong>Lab 13</strong></em></li>
+        <li>Styling for the body (background, font, colors) — <em>Review <strong>Lab 13</strong></em></li>
+        <li>Styling for the header and navigation — <em>Review <strong>Lab 13</strong></em></li>
+        <li>Styling for the table (borders, padding, header colors) — <em>Review <strong>Lab 13</strong></em></li>
+        <li>Styling for the form (spacing, input sizes, button style) — <em>Review <strong>Lab 13</strong></em></li>
+        <li>Use of the box model (margin, padding, border) — <em>Review <strong>Lab 13</strong></em></li>
+        <li>Use of flexbox for layout if desired — <em>Review <strong>Lab 13</strong></em></li>
+    </ul>
+
+    <h3>JavaScript Interactivity</h3>
+    <ul class="checklist">
+        <li>A <code>&lt;script&gt;</code> tag with JavaScript code — <em>Review <strong>Lab 15</strong></em></li>
+        <li>Calculate order total when product or quantity changes — <em>Review <strong>Lab 18</strong></em></li>
+        <li>Validate the form before submission — <em>Review <strong>Lab 17</strong></em></li>
+        <li>Show a confirmation message when the form is submitted — <em>Review <strong>Lab 17</strong></em></li>
+        <li>Use <code>addEventListener</code> to respond to user actions — <em>Review <strong>Lab 16</strong></em></li>
+    </ul>
+
+    <div class="tip-box">
+        <strong>Pro tip:</strong> Print this page or keep it open in a second tab.
+        Check off each item as you build. When every box is done, your project is complete!
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SECTION 3: Suggested Approach                 -->
+    <!-- ============================================ -->
+
+    <h2>3. Suggested Approach</h2>
+    <p>
+        The biggest mistake students make is trying to build everything at once.
+        Instead, follow this step-by-step strategy. Complete each step fully before
+        moving to the next one. Test in your browser after every step.
+    </p>
+
+    <h3>Step 1: Start with HTML Structure</h3>
+    <p>
+        Build the skeleton of your page using semantic elements. Do not worry about
+        how it looks yet — focus on getting the right elements in the right places.
+    </p>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;TechShop - Final Project&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;header&gt;
+        &lt;h1&gt;TechShop&lt;/h1&gt;
+    &lt;/header&gt;
+
+    &lt;nav&gt;
+        &lt;a href="#"&gt;Home&lt;/a&gt;
+        &lt;a href="#"&gt;Products&lt;/a&gt;
+        &lt;a href="#"&gt;About&lt;/a&gt;
+        &lt;a href="#"&gt;Contact&lt;/a&gt;
+    &lt;/nav&gt;
+
+    &lt;main&gt;
+        &lt;!-- Products and form go here (Steps 2 and 3) --&gt;
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;&amp;copy; 2026 TechShop&lt;/p&gt;
+    &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    <p><strong>Review:</strong> <a href="../04-links-and-images/explain.html">Lab 04 — Links, Images &amp; Semantic Elements</a></p>
+
+    <h3>Step 2: Add the Product Table</h3>
+    <p>
+        Inside your <code>&lt;main&gt;</code> element, add a <code>&lt;section&gt;</code> with
+        a heading and a table listing at least 3 products.
+    </p>
+    <pre><code>&lt;section&gt;
+    &lt;h2&gt;Our Products&lt;/h2&gt;
+    &lt;table&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Product&lt;/th&gt;
+                &lt;th&gt;Price&lt;/th&gt;
+                &lt;th&gt;Stock&lt;/th&gt;
+                &lt;th&gt;Category&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Wireless Mouse&lt;/td&gt;
+                &lt;td&gt;$25.00&lt;/td&gt;
+                &lt;td&gt;In Stock&lt;/td&gt;
+                &lt;td&gt;Accessories&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;!-- Add at least 2 more rows --&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/section&gt;</code></pre>
+    <p><strong>Review:</strong> <a href="../05-basic-table/explain.html">Lab 05 — Basic Tables</a> through <a href="../08-table-complex/explain.html">Lab 08 — Complex Tables</a></p>
+
+    <h3>Step 3: Build the Order Form</h3>
+    <p>
+        Add another <code>&lt;section&gt;</code> inside <code>&lt;main&gt;</code> with a form
+        that collects customer information and order details.
+    </p>
+    <pre><code>&lt;section&gt;
+    &lt;h2&gt;Place an Order&lt;/h2&gt;
+    &lt;form id="orderForm"&gt;
+
+        &lt;label for="customerName"&gt;Name:&lt;/label&gt;
+        &lt;input type="text" id="customerName" name="name" required&gt;
+
+        &lt;label for="customerEmail"&gt;Email:&lt;/label&gt;
+        &lt;input type="email" id="customerEmail" name="email" required&gt;
+
+        &lt;label for="product"&gt;Product:&lt;/label&gt;
+        &lt;select id="product" name="product" required&gt;
+            &lt;option value=""&gt;-- Choose a product --&lt;/option&gt;
+            &lt;option value="25"&gt;Wireless Mouse ($25)&lt;/option&gt;
+            &lt;!-- Add more options --&gt;
+        &lt;/select&gt;
+
+        &lt;label for="quantity"&gt;Quantity:&lt;/label&gt;
+        &lt;input type="number" id="quantity" name="quantity"
+               min="1" value="1" required&gt;
+
+        &lt;p&gt;Shipping:&lt;/p&gt;
+        &lt;label&gt;&lt;input type="radio" name="shipping" value="regular" checked&gt; Regular&lt;/label&gt;
+        &lt;label&gt;&lt;input type="radio" name="shipping" value="express"&gt; Express&lt;/label&gt;
+
+        &lt;button type="submit"&gt;Place Order&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/section&gt;</code></pre>
+    <p><strong>Review:</strong> <a href="../09-basic-form/explain.html">Lab 09 — Basic Forms</a> through <a href="../12-form-validation/explain.html">Lab 12 — Form Validation</a></p>
+
+    <h3>Step 4: Style with CSS</h3>
+    <p>
+        Add a <code>&lt;style&gt;</code> tag inside your <code>&lt;head&gt;</code> and start
+        making everything look polished. Start with broad styles (body, fonts) and work
+        your way down to specific elements (table cells, form inputs).
+    </p>
+    <pre><code>&lt;style&gt;
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        color: #333;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    header {
+        background: #1a73e8;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    nav a {
+        margin: 0 10px;
+        color: white;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: left;
+    }
+
+    th {
+        background: #1a73e8;
+        color: white;
+    }
+
+    /* Add more styles for form, inputs, button, etc. */
+&lt;/style&gt;</code></pre>
+    <p><strong>Review:</strong> <a href="../13-css-selectors-box-model/explain.html">Lab 13 — CSS Selectors &amp; Box Model</a> and <a href="../14-css-styling/explain.html">Lab 14 — CSS Styling</a></p>
+
+    <h3>Step 5: Add JavaScript Interactivity</h3>
+    <p>
+        Add a <code>&lt;script&gt;</code> tag at the bottom of your <code>&lt;body&gt;</code>
+        (before the closing <code>&lt;/body&gt;</code> tag). Use JavaScript to calculate
+        totals, validate the form, and show confirmation messages.
+    </p>
+    <pre><code>&lt;script&gt;
+    // Get references to form elements
+    var productSelect = document.getElementById("product");
+    var quantityInput = document.getElementById("quantity");
+    var totalDisplay = document.getElementById("total");
+    var orderForm = document.getElementById("orderForm");
+
+    // Calculate total when product or quantity changes
+    function calculateTotal() {
+        var price = parseFloat(productSelect.value) || 0;
+        var quantity = parseInt(quantityInput.value) || 0;
+        var total = price * quantity;
+        totalDisplay.textContent = "Total: $" + total.toFixed(2);
+    }
+
+    productSelect.addEventListener("change", calculateTotal);
+    quantityInput.addEventListener("input", calculateTotal);
+
+    // Show confirmation when form is submitted
+    orderForm.addEventListener("submit", function(event) {
+        event.preventDefault(); // Prevent page reload
+        var name = document.getElementById("customerName").value;
+
+        if (name.trim() === "") {
+            alert("Please enter your name.");
+            return;
+        }
+
+        alert("Thank you, " + name + "! Your order has been placed.");
+        orderForm.reset();
+        totalDisplay.textContent = "Total: $0.00";
+    });
+&lt;/script&gt;</code></pre>
+    <p><strong>Review:</strong> <a href="../15-js-basics/explain.html">Lab 15 — JS Basics</a> through <a href="../18-js-shopping-cart/explain.html">Lab 18 — Shopping Cart</a></p>
+
+    <h3>Step 6: Test and Polish</h3>
+    <p>
+        Once everything is built, go through this testing routine:
+    </p>
+    <ol>
+        <li>Open the page in your browser and check that all sections are visible</li>
+        <li>Verify the table displays correctly with proper headers and data</li>
+        <li>Fill out the form and test every input type</li>
+        <li>Try submitting the form with empty required fields (validation should stop it)</li>
+        <li>Select a product and change the quantity (total should update)</li>
+        <li>Submit a complete form (confirmation message should appear)</li>
+        <li>Check that the page looks good on different screen sizes</li>
+        <li>Fix any bugs or styling issues you find</li>
+    </ol>
+
+    <div class="warning-box">
+        <strong>Important:</strong> Keep the existing <code>&lt;script src="checks.js"&gt;&lt;/script&gt;</code>,
+        <code>&lt;script src="../../nav.js"&gt;&lt;/script&gt;</code>, and
+        <code>&lt;script src="../../correction.js"&gt;&lt;/script&gt;</code> tags at the bottom
+        of your file. Do not remove them — they are used for grading.
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SECTION 4: Quick Reference                   -->
+    <!-- ============================================ -->
+
+    <h2>4. Quick Reference: "If You're Stuck On..."</h2>
+    <p>
+        Hit a wall? Click the link that matches your problem to jump straight to the
+        concept explanation for that topic.
+    </p>
+
+    <ul class="link-list">
+        <li>
+            <a href="../01-basic-structure/explain.html">Stuck on HTML structure? (DOCTYPE, head, body, basic elements)</a>
+            <span class="lab-tag">Lab 01</span>
+        </li>
+        <li>
+            <a href="../04-links-and-images/explain.html">Stuck on semantic elements? (header, nav, main, footer)</a>
+            <span class="lab-tag">Lab 04</span>
+        </li>
+        <li>
+            <a href="../05-basic-table/explain.html">Stuck on tables? (table, thead, tbody, tr, th, td)</a>
+            <span class="lab-tag">Lab 05</span>
+        </li>
+        <li>
+            <a href="../06-table-rowspan/explain.html">Stuck on rowspan or colspan? (merging table cells)</a>
+            <span class="lab-tag">Labs 06-07</span>
+        </li>
+        <li>
+            <a href="../09-basic-form/explain.html">Stuck on forms? (form, input, label, button)</a>
+            <span class="lab-tag">Lab 09</span>
+        </li>
+        <li>
+            <a href="../10-form-selection/explain.html">Stuck on dropdowns, radio buttons, or checkboxes?</a>
+            <span class="lab-tag">Lab 10</span>
+        </li>
+        <li>
+            <a href="../12-form-validation/explain.html">Stuck on form validation? (required, pattern, minlength)</a>
+            <span class="lab-tag">Lab 12</span>
+        </li>
+        <li>
+            <a href="../13-css-selectors-box-model/explain.html">Stuck on CSS? (selectors, properties, box model, flexbox)</a>
+            <span class="lab-tag">Lab 13</span>
+        </li>
+        <li>
+            <a href="../14-css-styling/explain.html">Stuck on CSS styling? (colors, fonts, layout)</a>
+            <span class="lab-tag">Lab 14</span>
+        </li>
+        <li>
+            <a href="../15-js-basics/explain.html">Stuck on JavaScript basics? (variables, functions, events)</a>
+            <span class="lab-tag">Lab 15</span>
+        </li>
+        <li>
+            <a href="../16-js-dom/explain.html">Stuck on DOM manipulation? (getElementById, addEventListener)</a>
+            <span class="lab-tag">Lab 16</span>
+        </li>
+        <li>
+            <a href="../17-js-forms/explain.html">Stuck on JavaScript with forms? (reading values, preventing submission)</a>
+            <span class="lab-tag">Lab 17</span>
+        </li>
+        <li>
+            <a href="../18-js-shopping-cart/explain.html">Stuck on calculating totals or dynamic updates?</a>
+            <span class="lab-tag">Lab 18</span>
+        </li>
+    </ul>
+
+    <!-- ============================================ -->
+    <!-- SECTION 5: Common Mistakes                   -->
+    <!-- ============================================ -->
+
+    <h2>5. Common Mistakes</h2>
+    <p>
+        These are the most frequent problems students run into during the final project.
+        Read through them now so you can avoid them.
+    </p>
+
+    <h3>Mistake 1: Trying to do everything at once</h3>
+    <p>
+        It is tempting to open the file and try to write all the HTML, CSS, and JavaScript
+        at the same time. This leads to a massive file full of bugs that is nearly impossible
+        to debug. <strong>Build incrementally.</strong> Get the HTML working first, then add
+        CSS, then add JavaScript. Test after each step.
+    </p>
+    <div class="tip-box">
+        <strong>Do this instead:</strong> Follow the 6-step approach in Section 3 above.
+        Do not move to the next step until the current step works in your browser.
+    </div>
+
+    <h3>Mistake 2: Forgetting to test in the browser frequently</h3>
+    <p>
+        Writing 50 lines of code without checking the browser is a recipe for disaster.
+        A small typo (like a missing closing tag or a misspelled ID) can break everything
+        below it. The sooner you catch the error, the easier it is to fix.
+    </p>
+    <div class="tip-box">
+        <strong>Do this instead:</strong> Save your file and refresh the browser after every
+        few changes. If something breaks, you will know exactly which change caused it.
+    </div>
+
+    <h3>Mistake 3: Copying code without understanding it</h3>
+    <p>
+        It might be tempting to copy code from the earlier labs or from online sources.
+        The problem is that if the code does not work, you will not know how to fix it
+        because you do not understand what it does. Also, the goal of this project is to
+        demonstrate <em>your</em> learning.
+    </p>
+    <div class="warning-box">
+        <strong>Remember:</strong> Type out the code yourself. If you use code from a reference,
+        make sure you can explain what every line does. If you cannot explain it, you do not
+        understand it yet — go back and review the relevant lab.
+    </div>
+
+    <h3>Mistake 4: Overcomplicating the project</h3>
+    <p>
+        Some students try to build an Amazon-level e-commerce site with animations,
+        multiple pages, and complex JavaScript. This is not necessary and often leads to
+        frustration. The requirements are straightforward: a product table, an order form,
+        some CSS styling, and some JavaScript interactivity.
+    </p>
+    <div class="tip-box">
+        <strong>Do this instead:</strong> Keep it simple and focused. A clean, well-structured
+        page that meets all the requirements is far better than a flashy page that is half-finished
+        and full of bugs. You can always add extra features once the basics work.
+    </div>
+
+    <h3>Mistake 5: Not reading the lab requirements carefully before starting</h3>
+    <p>
+        Many students jump straight into coding without reading the full list of requirements
+        in <code>index.html</code>. They then realize at the last minute that they forgot a
+        required element (like radio buttons or form validation).
+    </p>
+    <div class="warning-box">
+        <strong>Do this instead:</strong> Before you write a single line of code, read through
+        all the TODO comments in <code>index.html</code> and review the checklist in Section 2
+        of this guide. Know exactly what you need to build before you start building.
+    </div>
+
+    <div class="danger-box">
+        <strong>Before you submit:</strong> Go through the checklist in Section 2 one final time.
+        Open your page in the browser and verify every single item. Missing even one required
+        element can cost significant points.
+    </div>
+
+    <!-- ============================================ -->
+    <!-- FINAL ENCOURAGEMENT                          -->
+    <!-- ============================================ -->
+
+    <h2>You Are Ready</h2>
+    <p>
+        You have completed 18 labs worth of practice. You know how to structure a page
+        with HTML, create tables and forms, style everything with CSS, and add interactivity
+        with JavaScript. This project is simply a matter of putting those skills together
+        in one file.
+    </p>
+    <p>
+        Take it one step at a time, test frequently, and use the quick-reference links above
+        whenever you get stuck. You have got this. Good luck!
+    </p>
+
+    <script src="../../nav.js"></script>
+</body>
+</html>

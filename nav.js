@@ -42,10 +42,10 @@
     ]}
   ];
 
-  // Detect current lab
+  // Detect current lab (works for both index.html and explain.html)
   var currentPath = window.location.pathname;
   var currentLab = '';
-  var match = currentPath.match(/(\d{2})-[^/]+\/index\.html$/);
+  var match = currentPath.match(/(\d{2})-[^/]+\/(index|explain)\.html$/);
   if (match) currentLab = match[1];
 
   // ── Styles ─────────────────────────────────────────
@@ -58,8 +58,8 @@
 
     /* Header */
     '.ln-head{padding:20px 16px 16px;border-bottom:1px solid #334155}',
-    '.ln-head h2{font-size:15px;font-weight:700;color:#fff;margin:0 0 2px}',
-    '.ln-head p{font-size:11px;color:#64748b;margin:0}',
+    '.ln-head h2{font-size:15px;font-weight:700;color:#fff;margin:0 0 2px;border-left:none;padding:0}',
+    '.ln-head p{font-size:11px;color:#64748b;margin:0;padding:0}',
 
     /* Nav */
     '.ln-nav{flex:1;overflow-y:auto;padding:6px 0}',
@@ -91,7 +91,12 @@
     /* Mobile toggle + overlay (hidden on desktop) */
     '.ln-toggle{display:none;position:fixed;top:12px;left:12px;width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border:none;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(99,102,241,.35);z-index:100001;color:#fff;padding:0}',
     '.ln-toggle svg{width:20px;height:20px}',
-    '.ln-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:99999}'
+    '.ln-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:99999}',
+
+    /* Floating "Learn" button (left of correction button) */
+    '.ln-learn{position:fixed;bottom:24px;right:92px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#d97706);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(245,158,11,.4);z-index:99998;transition:transform .2s,box-shadow .2s;color:#fff;padding:0;text-decoration:none;font-size:26px;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}',
+    '.ln-learn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(245,158,11,.5)}',
+    '@media(max-width:500px){.ln-learn{bottom:16px;right:80px;width:48px;height:48px;font-size:22px}}'
   ].join('\n');
 
   var style = document.createElement('style');
@@ -118,6 +123,17 @@
 
   sidebar.innerHTML = html;
   document.body.appendChild(sidebar);
+
+  // ── Floating "Learn" Button ────────────────────────
+  if (currentLab && /index\.html$/.test(currentPath)) {
+    var explainPath = currentPath.replace('index.html', 'explain.html');
+    var learnBtn = document.createElement('a');
+    learnBtn.className = 'ln-learn';
+    learnBtn.href = explainPath;
+    learnBtn.title = 'Learn This Lab';
+    learnBtn.textContent = '?';
+    document.body.appendChild(learnBtn);
+  }
 
   // ── Mobile Toggle + Overlay ────────────────────────
   var overlay = document.createElement('div');

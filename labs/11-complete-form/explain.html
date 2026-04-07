@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 11: Complete Order Form — Concept Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f8fafc; color: #1e293b; line-height: 1.7;
+            max-width: 820px; margin: 0 auto; padding: 32px 24px;
+        }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #6366f1; text-decoration: none; font-size: 14px;
+            font-weight: 500; margin-bottom: 24px; padding: 6px 14px;
+            background: #eef2ff; border-radius: 6px; transition: background .15s;
+        }
+        .back-link:hover { background: #e0e7ff; }
+        h1 { font-size: 28px; font-weight: 700; color: #1e293b; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 3px solid #6366f1; }
+        .subtitle { font-size: 15px; color: #64748b; margin-bottom: 28px; }
+        h2 { font-size: 20px; font-weight: 700; color: #1e293b; margin: 32px 0 12px; padding: 8px 0 8px 12px; border-left: 4px solid #6366f1; }
+        h3 { font-size: 16px; font-weight: 600; color: #334155; margin: 20px 0 8px; }
+        p { margin-bottom: 12px; font-size: 15px; }
+        ul, ol { margin: 8px 0 16px 24px; font-size: 15px; }
+        li { margin-bottom: 4px; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 16px 20px; border-radius: 8px; overflow-x: auto; margin: 12px 0 16px; font-size: 13px; line-height: 1.6; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        code { background: #e2e8f0; color: #6366f1; padding: 2px 6px; border-radius: 4px; font-size: 13px; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        pre code { background: none; color: inherit; padding: 0; }
+        .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px; margin: 12px 0 16px; overflow-x: auto; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; font-size: 13px; line-height: 1.4; color: #334155; white-space: pre; }
+        .tip-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #22c55e; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .tip-box strong { color: #15803d; }
+        .warning-box { background: #fef3c7; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .warning-box strong { color: #b45309; }
+        .danger-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .danger-box strong { color: #dc2626; }
+        table.compare { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 14px; }
+        table.compare th, table.compare td { border: 1px solid #e2e8f0; padding: 10px 14px; text-align: left; }
+        table.compare th { background: #1e293b; color: #fff; font-weight: 600; }
+        table.compare tr:nth-child(even) { background: #f8fafc; }
+        .try-it { background: #eef2ff; border: 1px dashed #a5b4fc; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .try-it strong { color: #4f46e5; }
+        @media (max-width: 768px) { body { padding: 20px 16px; } h1 { font-size: 22px; } pre, .diagram { font-size: 11px; } }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">&larr; Back to Lab Exercise</a>
+
+    <h1>Lab 11: Complete Order Form</h1>
+    <p class="subtitle">Organizing forms into logical sections with fieldset, legend, and optgroup.</p>
+
+    <!-- ===== SECTION 1: fieldset & legend ===== -->
+    <h2>1. Organizing Forms with fieldset</h2>
+
+    <p>Imagine a restaurant reservation form. It asks for the diner's name, phone number, and email &mdash; then it asks for the reservation date, table size, and preferred seating. These are two <strong>different groups of information</strong>. Instead of dumping all fields into one long form, we use <code>&lt;fieldset&gt;</code> to group related fields together.</p>
+
+    <p>The <code>&lt;fieldset&gt;</code> element draws a visual border around a group of inputs. The <code>&lt;legend&gt;</code> element provides a title for that group, appearing at the top of the border.</p>
+
+    <h3>Visual Diagram</h3>
+    <div class="diagram">
+&lt;fieldset&gt;
++-- &lt;legend&gt;Customer Details&lt;/legend&gt; -----------+
+|  Name:  [____________]                        |
+|  Email: [____________]                        |
+|  Phone: [____________]                        |
++----------------------------------------------+
+&lt;/fieldset&gt;
+
+&lt;fieldset&gt;
++-- &lt;legend&gt;Shipping Address&lt;/legend&gt; ----------+
+|  Address: [________________]                   |
+|  City:     [________v]                        |
++----------------------------------------------+
+&lt;/fieldset&gt;</div>
+
+    <h3>Code Example &mdash; Library Book Request Form</h3>
+    <pre><code>&lt;form action="/submit" method="post"&gt;
+
+  &lt;fieldset&gt;
+    &lt;legend&gt;Borrower Information&lt;/legend&gt;
+
+    &lt;label for="borrower-name"&gt;Full Name:&lt;/label&gt;
+    &lt;input type="text" id="borrower-name" name="borrower_name"&gt;
+
+    &lt;label for="member-id"&gt;Library Card Number:&lt;/label&gt;
+    &lt;input type="text" id="member-id" name="member_id"&gt;
+
+    &lt;label for="phone"&gt;Phone:&lt;/label&gt;
+    &lt;input type="tel" id="phone" name="phone"&gt;
+  &lt;/fieldset&gt;
+
+  &lt;fieldset&gt;
+    &lt;legend&gt;Book Details&lt;/legend&gt;
+
+    &lt;label for="book-title"&gt;Book Title:&lt;/label&gt;
+    &lt;input type="text" id="book-title" name="book_title"&gt;
+
+    &lt;label for="author"&gt;Author:&lt;/label&gt;
+    &lt;input type="text" id="author" name="author"&gt;
+
+    &lt;label for="pickup-date"&gt;Pickup Date:&lt;/label&gt;
+    &lt;input type="date" id="pickup-date" name="pickup_date"&gt;
+  &lt;/fieldset&gt;
+
+  &lt;button type="submit"&gt;Submit Request&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+    <div class="tip-box">
+        <strong>Why use fieldset?</strong> It helps screen readers (assistive technology) understand which fields belong together. It also makes long forms easier to scan visually. Think of it like putting related documents into separate folders instead of one giant pile.
+    </div>
+
+    <div class="danger-box">
+        <strong>Important rule:</strong> <code>&lt;legend&gt;</code> <em>must</em> be the very first child element inside <code>&lt;fieldset&gt;</code>. If you put any other element before it, the HTML is invalid.
+    </div>
+
+
+    <!-- ===== SECTION 2: optgroup ===== -->
+    <h2>2. optgroup in Dropdowns</h2>
+
+    <p>When a <code>&lt;select&gt;</code> dropdown has many options, users can get overwhelmed. The <code>&lt;optgroup&gt;</code> element lets you group related options under a label. The label appears as a non-selectable heading inside the dropdown, and the options underneath it are visually indented.</p>
+
+    <h3>Visual Diagram &mdash; Payment Method Dropdown</h3>
+    <div class="diagram">
++-----------------------------------+
+| Select Payment Method:            |
+|  +-------------------------------+|
+|  | Traditional                   ||  &lt;-- optgroup label (not selectable)
+|  |   Cash                        ||  &lt;-- indented option
+|  |   Bank Transfer               ||
+|  |   Credit Card                 ||
+|  +-------------------------------+|
+|  | E-Wallet                      ||  &lt;-- optgroup label (not selectable)
+|  |   GoPay                       ||  &lt;-- indented option
+|  |   OVO                         ||
+|  |   Dana                        ||
+|  +-------------------------------+|
++-----------------------------------+</div>
+
+    <h3>Code Example &mdash; Gym Membership Registration</h3>
+    <pre><code>&lt;label for="payment"&gt;Payment Method:&lt;/label&gt;
+&lt;select id="payment" name="payment"&gt;
+  &lt;option value=""&gt;-- Choose a method --&lt;/option&gt;
+
+  &lt;optgroup label="Cash / Bank"&gt;
+    &lt;option value="cash"&gt;Cash at Front Desk&lt;/option&gt;
+    &lt;option value="bank-transfer"&gt;Bank Transfer (BCA, Mandiri)&lt;/option&gt;
+    &lt;option value="debit"&gt;Debit Card&lt;/option&gt;
+  &lt;/optgroup&gt;
+
+  &lt;optgroup label="Digital Wallet"&gt;
+    &lt;option value="gopay"&gt;GoPay&lt;/option&gt;
+    &lt;option value="ovo"&gt;OVO&lt;/option&gt;
+    &lt;option value="dana"&gt;Dana&lt;/option&gt;
+  &lt;/optgroup&gt;
+
+  &lt;optgroup label="Credit Card"&gt;
+    &lt;option value="visa"&gt;Visa&lt;/option&gt;
+    &lt;option value="mastercard"&gt;Mastercard&lt;/option&gt;
+  &lt;/optgroup&gt;
+&lt;/select&gt;</code></pre>
+
+    <div class="tip-box">
+        <strong>Key point:</strong> The <code>&lt;optgroup&gt;</code> itself has a <code>label</code> attribute for the group heading. Individual options still go inside the optgroup. The group label is displayed but cannot be selected by the user.
+    </div>
+
+    <div class="warning-box">
+        <strong>Don't nest optgroups.</strong> HTML does not support optgroup inside another optgroup. Keep the grouping flat &mdash; one level of groups is enough.
+    </div>
+
+
+    <!-- ===== SECTION 3: Input Types Recap ===== -->
+    <h2>3. Input Types Recap</h2>
+
+    <p>Over the past few labs, you have learned many different <code>type</code> values for the <code>&lt;input&gt;</code> element. Here is a quick-reference table of every type you should know.</p>
+
+    <table class="compare">
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>What It Looks Like</th>
+                <th>Example Use</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>text</code></td>
+                <td>Standard text box</td>
+                <td>Full name, subject line</td>
+            </tr>
+            <tr>
+                <td><code>email</code></td>
+                <td>Text box with email validation</td>
+                <td>User's email address</td>
+            </tr>
+            <tr>
+                <td><code>number</code></td>
+                <td>Box with up/down arrows</td>
+                <td>Quantity, age, number of tickets</td>
+            </tr>
+            <tr>
+                <td><code>tel</code></td>
+                <td>Text box (mobile may show numpad)</td>
+                <td>Phone number</td>
+            </tr>
+            <tr>
+                <td><code>password</code></td>
+                <td>Text box (characters hidden)</td>
+                <td>Account password</td>
+            </tr>
+            <tr>
+                <td><code>date</code></td>
+                <td>Date picker calendar</td>
+                <td>Event date, birth date</td>
+            </tr>
+            <tr>
+                <td><code>month</code></td>
+                <td>Month/year picker</td>
+                <td>Credit card expiry, membership start</td>
+            </tr>
+            <tr>
+                <td><code>url</code></td>
+                <td>Text box with URL validation</td>
+                <td>Website, portfolio link</td>
+            </tr>
+            <tr>
+                <td><code>range</code></td>
+                <td>Slider bar</td>
+                <td>Volume, price range, difficulty</td>
+            </tr>
+            <tr>
+                <td><code>hidden</code></td>
+                <td>Invisible (not rendered)</td>
+                <td>Database ID, CSRF token</td>
+            </tr>
+            <tr>
+                <td><code>file</code></td>
+                <td>"Choose File" button</td>
+                <td>Profile photo, document upload</td>
+            </tr>
+            <tr>
+                <td><code>color</code></td>
+                <td>Color swatch / picker</td>
+                <td>Theme color, avatar background</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Code Example &mdash; Volunteer Sign-Up Form</h3>
+    <pre><code>&lt;!-- A single form using many different input types --&gt;
+&lt;form action="/volunteer" method="post"&gt;
+
+  &lt;label for="v-name"&gt;Full Name:&lt;/label&gt;
+  &lt;input type="text" id="v-name" name="name" placeholder="Jane Doe"&gt;
+
+  &lt;label for="v-email"&gt;Email:&lt;/label&gt;
+  &lt;input type="email" id="v-email" name="email"
+         placeholder="jane@example.com"&gt;
+
+  &lt;label for="v-phone"&gt;Phone:&lt;/label&gt;
+  &lt;input type="tel" id="v-phone" name="phone"
+         placeholder="0812-3456-7890"&gt;
+
+  &lt;label for="v-dob"&gt;Date of Birth:&lt;/label&gt;
+  &lt;input type="date" id="v-dob" name="dob"&gt;
+
+  &lt;label for="v-start"&gt;Available From (Month):&lt;/label&gt;
+  &lt;input type="month" id="v-start" name="start_month"&gt;
+
+  &lt;label for="v-hours"&gt;Hours per Week: &lt;span id="hours-val"&gt;5&lt;/span&gt;&lt;/label&gt;
+  &lt;input type="range" id="v-hours" name="hours"
+         min="1" max="40" value="5"&gt;
+
+  &lt;label for="v-photo"&gt;Upload Photo:&lt;/label&gt;
+  &lt;input type="file" id="v-photo" name="photo"
+         accept="image/*"&gt;
+
+  &lt;label for="v-fav-color"&gt;Favorite Color:&lt;/label&gt;
+  &lt;input type="color" id="v-fav-color" name="fav_color"
+         value="#4f46e5"&gt;
+
+  &lt;input type="hidden" name="event_id" value="VOL-2026-042"&gt;
+
+  &lt;button type="submit"&gt;Register as Volunteer&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+
+    <!-- ===== SECTION 4: Form Design Best Practices ===== -->
+    <h2>4. Form Design Best Practices</h2>
+
+    <p>Building a form is not just about throwing inputs onto a page. Good form design makes the difference between a form people actually fill out and one they abandon. Here are practical guidelines to follow.</p>
+
+    <h3>Group Related Fields with fieldset</h3>
+    <p>As you learned in Section 1, use <code>&lt;fieldset&gt;</code> to break a long form into logical sections. A marathon registration form, for example, might have sections for "Personal Info," "Emergency Contact," "Running Experience," and "T-Shirt Order."</p>
+
+    <h3>Use required Sparingly</h3>
+    <p>Only mark a field as <code>required</code> when you truly cannot process the form without it. A concert ticket booking form absolutely needs the attendee's name and email, but asking for a phone number might be optional. Every required field you add increases the chance the user will give up.</p>
+
+    <h3>Provide Helpful Placeholders</h3>
+    <p>The <code>placeholder</code> attribute shows grey hint text inside an empty input. Use it to show the expected format.</p>
+    <pre><code>&lt;!-- Good placeholders that show format --&gt;
+&lt;input type="tel" placeholder="0812-3456-7890"&gt;
+&lt;input type="text" placeholder="e.g. Jl. Sudirman No. 45"&gt;
+&lt;input type="url"  placeholder="https://example.com"&gt;
+
+&lt;!-- Bad: placeholder that replaces the label --&gt;
+&lt;input type="text" placeholder="Name"&gt;  &lt;!-- Where is the &lt;label&gt;? --&gt;</code></pre>
+
+    <div class="warning-box">
+        <strong>Placeholder is NOT a label.</strong> Always use a <code>&lt;label&gt;</code> element for accessibility. The placeholder disappears as soon as the user starts typing, so it should only be a formatting hint, not the field's name.
+    </div>
+
+    <h3>Order Fields Logically</h3>
+    <p>Start with easy, familiar fields (name, email) and leave complex or sensitive ones (password, payment) for later. Once users have invested effort in the first few fields, they are more likely to finish the whole form.</p>
+
+    <h3>Keep the Form Short</h3>
+    <p>Ask only for what you need. If your recipe website only needs a name and recipe title for a submission, do not ask for a phone number and mailing address. Every extra field costs you conversions.</p>
+
+    <div class="try-it">
+        <strong>Try it:</strong> Open a website you use regularly (an airline, a food delivery app, etc.) and look at their registration or checkout form. Can you spot where they use fieldset? How many required fields do they have? Do they use placeholders well?
+    </div>
+
+
+    <!-- ===== SECTION 5: Common Mistakes ===== -->
+    <h2>5. Common Mistakes</h2>
+
+    <h3>Mistake 1: legend is not the first child of fieldset</h3>
+    <p>The <code>&lt;legend&gt;</code> element must be the <strong>very first element</strong> inside a <code>&lt;fieldset&gt;</code>. Anything else before it breaks the structure.</p>
+
+    <pre><code>&lt;!-- WRONG: div before legend --&gt;
+&lt;fieldset&gt;
+  &lt;div&gt;&lt;p&gt;Please fill in your details:&lt;/p&gt;&lt;/div&gt;
+  &lt;legend&gt;Personal Info&lt;/legend&gt;
+  ...
+&lt;/fieldset&gt;
+
+&lt;!-- CORRECT: legend comes first --&gt;
+&lt;fieldset&gt;
+  &lt;legend&gt;Personal Info&lt;/legend&gt;
+  &lt;div&gt;&lt;p&gt;Please fill in your details:&lt;/p&gt;&lt;/div&gt;
+  ...
+&lt;/fieldset&gt;</code></pre>
+
+    <h3>Mistake 2: Forgetting to close fieldset before starting a new one</h3>
+    <p>Each <code>&lt;fieldset&gt;</code> must be properly closed with <code>&lt;/fieldset&gt;</code>. If you forget the closing tag, the browser will nest the next fieldset inside the first one, creating a messy visual result.</p>
+
+    <pre><code>&lt;!-- WRONG: missing closing tag --&gt;
+&lt;fieldset&gt;
+  &lt;legend&gt;Section A&lt;/legend&gt;
+  &lt;input type="text" name="field1"&gt;
+
+&lt;fieldset&gt;  &lt;!-- This gets nested inside the first fieldset! --&gt;
+  &lt;legend&gt;Section B&lt;/legend&gt;
+  &lt;input type="text" name="field2"&gt;
+&lt;/fieldset&gt;
+
+&lt;!-- CORRECT: each fieldset is properly closed --&gt;
+&lt;fieldset&gt;
+  &lt;legend&gt;Section A&lt;/legend&gt;
+  &lt;input type="text" name="field1"&gt;
+&lt;/fieldset&gt;
+
+&lt;fieldset&gt;
+  &lt;legend&gt;Section B&lt;/legend&gt;
+  &lt;input type="text" name="field2"&gt;
+&lt;/fieldset&gt;</code></pre>
+
+    <h3>Mistake 3: Too many required fields</h3>
+    <p>Research shows that form abandonment increases significantly with every additional required field. A travel booking site that demands 15 required fields will lose users. Be ruthless &mdash; if a field is nice-to-have rather than need-to-have, leave it optional.</p>
+
+    <pre><code>&lt;!-- This form asks for too much up front --&gt;
+&lt;input type="text" name="name" required&gt;
+&lt;input type="email" name="email" required&gt;
+&lt;input type="tel" name="phone" required&gt;
+&lt;input type="text" name="company" required&gt;
+&lt;input type="text" name="job_title" required&gt;
+&lt;input type="url" name="website" required&gt;
+&lt;input type="text" name="address" required&gt;
+&lt;input type="text" name="city" required&gt;
+
+&lt;!-- Better: only what you truly need right now --&gt;
+&lt;input type="text" name="name" required&gt;
+&lt;input type="email" name="email" required&gt;
+&lt;input type="tel" name="phone"&gt;           &lt;!-- optional --&gt;
+&lt;input type="text" name="company"&gt;         &lt;!-- optional --&gt;</code></pre>
+
+    <div class="tip-box">
+        <strong>Pro tip:</strong> Use browser developer tools (right-click &gt; Inspect) on your forms to verify that fieldsets are properly structured and nested. The Elements panel makes nesting errors easy to spot.
+    </div>
+
+    <script src="../../nav.js"></script>
+</body>
+</html>

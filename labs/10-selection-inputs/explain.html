@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 10: Selection Inputs — Concept Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f8fafc; color: #1e293b; line-height: 1.7;
+            max-width: 820px; margin: 0 auto; padding: 32px 24px;
+        }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #6366f1; text-decoration: none; font-size: 14px;
+            font-weight: 500; margin-bottom: 24px; padding: 6px 14px;
+            background: #eef2ff; border-radius: 6px; transition: background .15s;
+        }
+        .back-link:hover { background: #e0e7ff; }
+        h1 { font-size: 28px; font-weight: 700; color: #1e293b; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 3px solid #6366f1; }
+        .subtitle { font-size: 15px; color: #64748b; margin-bottom: 28px; }
+        h2 { font-size: 20px; font-weight: 700; color: #1e293b; margin: 32px 0 12px; padding: 8px 0 8px 12px; border-left: 4px solid #6366f1; }
+        h3 { font-size: 16px; font-weight: 600; color: #334155; margin: 20px 0 8px; }
+        p { margin-bottom: 12px; font-size: 15px; }
+        ul, ol { margin: 8px 0 16px 24px; font-size: 15px; }
+        li { margin-bottom: 4px; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 16px 20px; border-radius: 8px; overflow-x: auto; margin: 12px 0 16px; font-size: 13px; line-height: 1.6; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        code { background: #e2e8f0; color: #6366f1; padding: 2px 6px; border-radius: 4px; font-size: 13px; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        pre code { background: none; color: inherit; padding: 0; }
+        .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px; margin: 12px 0 16px; overflow-x: auto; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; font-size: 13px; line-height: 1.4; color: #334155; white-space: pre; }
+        .tip-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #22c55e; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .tip-box strong { color: #15803d; }
+        .warning-box { background: #fef3c7; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .warning-box strong { color: #b45309; }
+        .danger-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .danger-box strong { color: #dc2626; }
+        table.compare { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 14px; }
+        table.compare th, table.compare td { border: 1px solid #e2e8f0; padding: 10px 14px; text-align: left; }
+        table.compare th { background: #1e293b; color: #fff; font-weight: 600; }
+        table.compare tr:nth-child(even) { background: #f8fafc; }
+        .try-it { background: #eef2ff; border: 1px dashed #a5b4fc; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .try-it strong { color: #4f46e5; }
+        @media (max-width: 768px) { body { padding: 20px 16px; } h1 { font-size: 22px; } pre, .diagram { font-size: 11px; } }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">&larr; Back to Lab Exercise</a>
+
+    <h1>Lab 10: Selection Inputs &mdash; Concept Guide</h1>
+    <p class="subtitle">Learn about radio buttons, checkboxes, and dropdown menus &mdash; the HTML elements that let users pick from a set of choices.</p>
+
+    <!-- ============================================================ -->
+    <h2>1. Radio Buttons</h2>
+
+    <p>
+        Radio buttons let the user pick <strong>exactly one option</strong> from a list.
+        Think of a car radio: when you press one button to tune to a station, the
+        previous button pops out. You can never have two stations selected at the same time.
+    </p>
+
+    <p>The secret is the <code>name</code> attribute. All radio buttons that share the
+    <strong>same name</strong> form a group &mdash; the browser will only allow one of them
+    to be selected at a time.</p>
+
+    <div class="diagram">Choose your ticket type:
+O Student   (name="ticket" value="student")
+@ Regular   (name="ticket" value="regular")  &lt;- only one selected
+O VIP       (name="ticket" value="vip")
+
+Code:
+&lt;input type="radio" name="ticket" value="student"&gt; Student
+&lt;input type="radio" name="ticket" value="regular" checked&gt; Regular
+&lt;input type="radio" name="ticket" value="vip"&gt; VIP</div>
+
+    <h3>How it works</h3>
+    <ul>
+        <li><code>type="radio"</code> &mdash; Makes the input a radio button.</li>
+        <li><code>name="ticket"</code> &mdash; Groups the three buttons together. Only one can be picked.</li>
+        <li><code>value="student"</code> &mdash; The data sent to the server if this option is chosen.</li>
+        <li><code>checked</code> &mdash; Pre-selects this option when the page loads (no value needed for this attribute).</li>
+    </ul>
+
+    <p>When the form submits with "VIP" selected, the server receives:</p>
+    <pre><code>ticket=vip</code></pre>
+
+    <div class="tip-box">
+        <strong>Key idea:</strong> The <code>value</code> attribute is what gets sent, NOT the text
+        next to the radio button. If you write <code>&lt;input type="radio" name="ticket" value="student"&gt; Student Pass</code>,
+        the server receives <code>ticket=student</code>, not <code>ticket=Student Pass</code>.
+    </div>
+
+    <!-- ============================================================ -->
+    <h2>2. Checkboxes</h2>
+
+    <p>
+        Checkboxes let the user pick <strong>zero, one, or many</strong> options. Unlike radio
+        buttons, checking one box does <em>not</em> uncheck the others. Think of a restaurant
+        menu where you can add as many toppings to your pizza as you want.
+    </p>
+
+    <p>Each checkbox should have a <strong>unique <code>name</code></strong> so the server can
+    tell them apart.</p>
+
+    <div class="diagram">Choose your activities:
+[X] Hiking      (name="hiking"    value="yes")
+[ ] Swimming    (name="swimming"  value="yes")
+[X] Photography (name="photography" value="yes")
+
+Each checkbox has a DIFFERENT name!
+Unchecked checkboxes are NOT sent in form data.</div>
+
+    <p>Here is the HTML for a travel excursion selection:</p>
+    <pre><code>&lt;label&gt;&lt;input type="checkbox" name="hiking" value="yes"&gt; Hiking&lt;/label&gt;
+&lt;label&gt;&lt;input type="checkbox" name="swimming" value="yes"&gt; Swimming&lt;/label&gt;
+&lt;label&gt;&lt;input type="checkbox" name="photography" value="yes"&gt; Photography&lt;/label&gt;</code></pre>
+
+    <h3>What gets sent on submit?</h3>
+    <p>If the user checks "Hiking" and "Photography" but leaves "Swimming" unchecked, the
+    server receives:</p>
+    <pre><code>hiking=yes&amp;photography=yes</code></pre>
+    <p>
+        Notice that <code>swimming</code> is completely absent &mdash; unchecked checkboxes
+        send <strong>no data at all</strong>. This is very different from radio buttons, where
+        one value is <em>always</em> sent (because one option must be selected).
+    </p>
+
+    <div class="warning-box">
+        <strong>Important:</strong> Because unchecked checkboxes produce no data, you cannot
+        rely on a checkbox to send a "no" value. If the server needs to know that the user
+        explicitly chose "no", you need a different approach (like radio buttons with "yes"/"no"
+        options, or a hidden input with a default value).
+    </div>
+
+    <!-- ============================================================ -->
+    <h2>3. Dropdown (<code>&lt;select&gt;</code>)</h2>
+
+    <p>
+        A dropdown (or "select") menu lets the user pick <strong>one option</strong> from a
+        list, but unlike radio buttons the options are hidden behind a clickable menu until the
+        user interacts with it. This is great when you have many options (e.g., a list of all
+        countries) that would take up too much space if displayed as radio buttons.
+    </p>
+
+    <div class="diagram">&lt;select name="city"&gt;
+  &lt;option value="" disabled selected&gt;-- Choose --&lt;/option&gt;
+  &lt;option value="jkt"&gt;Jakarta&lt;/option&gt;
+  &lt;option value="bdg"&gt;Bandung&lt;/option&gt;
+  &lt;optgroup label="Other"&gt;
+    &lt;option value="sby"&gt;Surabaya&lt;/option&gt;
+  &lt;/optgroup&gt;
+&lt;/select&gt;</div>
+
+    <h3>Breaking it down</h3>
+    <ul>
+        <li><code>&lt;select name="city"&gt;</code> &mdash; The container. The <code>name</code> is what the server sees.</li>
+        <li><code>&lt;option value="jkt"&gt;Jakarta&lt;/option&gt;</code> &mdash; One choice. <code>value</code> is sent to the server; "Jakarta" is what the user sees.</li>
+        <li><code>disabled selected</code> on the first option &mdash; Creates a placeholder that the user cannot actually pick. It forces them to make a real selection.</li>
+        <li><code>&lt;optgroup label="Other"&gt;</code> &mdash; Groups options under a heading. Purely visual &mdash; it does not affect submission.</li>
+    </ul>
+
+    <h3>What gets sent?</h3>
+    <p>If the user picks "Bandung", the server receives:</p>
+    <pre><code>city=bdg</code></pre>
+    <p>
+        Again, the <code>value</code> attribute is what gets sent, not the visible text. If you
+        omit <code>value</code>, the text content between the tags is used instead:
+    </p>
+    <pre><code>&lt;!-- No value attribute -- the text "Bandung" becomes the value --&gt;
+&lt;option&gt;Bandung&lt;/option&gt;
+Server receives: city=Bandung</code></pre>
+
+    <div class="tip-box">
+        <strong>When to use a dropdown vs radio buttons?</strong> Use a dropdown when you have
+        many options (more than 5-7) or when screen space is limited. Use radio buttons when
+        you have few options (2-5) and want the user to see all choices at a glance without
+        extra clicking.
+    </div>
+
+    <!-- ============================================================ -->
+    <h2>4. Radio vs Checkbox vs Select</h2>
+
+    <p>Here is a side-by-side comparison of all three selection input types:</p>
+
+    <table class="compare">
+        <tr>
+            <th>Feature</th>
+            <th>Radio Buttons</th>
+            <th>Checkboxes</th>
+            <th>Select (Dropdown)</th>
+        </tr>
+        <tr>
+            <td><strong>How many can be selected?</strong></td>
+            <td>Exactly one</td>
+            <td>Zero, one, or many</td>
+            <td>Exactly one</td>
+        </tr>
+        <tr>
+            <td><strong>Same <code>name</code> for grouping?</strong></td>
+            <td>Yes &mdash; all options share one name</td>
+            <td>No &mdash; each has a unique name</td>
+            <td>N/A &mdash; the <code>&lt;select&gt;</code> has one name</td>
+        </tr>
+        <tr>
+            <td><strong>Options always visible?</strong></td>
+            <td>Yes &mdash; all shown on page</td>
+            <td>Yes &mdash; all shown on page</td>
+            <td>No &mdash; hidden until clicked</td>
+        </tr>
+        <tr>
+            <td><strong>Best for</strong></td>
+            <td>2-5 mutually exclusive choices</td>
+            <td>Toggles, add-ons, preferences</td>
+            <td>Many options, limited space</td>
+        </tr>
+        <tr>
+            <td><strong>HTML element</strong></td>
+            <td><code>&lt;input type="radio"&gt;</code></td>
+            <td><code>&lt;input type="checkbox"&gt;</code></td>
+            <td><code>&lt;select&gt;</code> + <code>&lt;option&gt;</code></td>
+        </tr>
+        <tr>
+            <td><strong>Data sent if nothing selected?</strong></td>
+            <td>Always sends one value (the selected option)</td>
+            <td>Nothing is sent for unchecked boxes</td>
+            <td>Always sends one value (the selected option)</td>
+        </tr>
+    </table>
+
+    <p>Here is a sports event registration form that uses all three:</p>
+    <pre><code>&lt;form method="post" action="#"&gt;
+
+  &lt;!-- Radio buttons: pick ONE sport --&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Choose your sport:&lt;/legend&gt;
+    &lt;label&gt;&lt;input type="radio" name="sport" value="basketball"&gt; Basketball&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="sport" value="futsal"&gt; Futsal&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="sport" value="badminton"&gt; Badminton&lt;/label&gt;
+  &lt;/fieldset&gt;
+
+  &lt;!-- Checkboxes: pick ANY number of extras --&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Optional extras:&lt;/legend&gt;
+    &lt;label&gt;&lt;input type="checkbox" name="jersey" value="yes"&gt; Rent a jersey&lt;/label&gt;
+    &lt;label&gt;&lt;input type="checkbox" name="insurance" value="yes"&gt; Buy insurance&lt;/label&gt;
+    &lt;label&gt;&lt;input type="checkbox" name="photos" value="yes"&gt; Event photos&lt;/label&gt;
+  &lt;/fieldset&gt;
+
+  &lt;!-- Dropdown: pick ONE shirt size --&gt;
+  &lt;label for="size"&gt;Shirt size:&lt;/label&gt;
+  &lt;select id="size" name="size"&gt;
+    &lt;option value="" disabled selected&gt;-- Select --&lt;/option&gt;
+    &lt;option value="s"&gt;Small&lt;/option&gt;
+    &lt;option value="m"&gt;Medium&lt;/option&gt;
+    &lt;option value="l"&gt;Large&lt;/option&gt;
+    &lt;option value="xl"&gt;Extra Large&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;button type="submit"&gt;Register&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+    <!-- ============================================================ -->
+    <h2>5. Common Mistakes</h2>
+
+    <h3>Mistake 1: Giving radio buttons different names</h3>
+    <pre><code>&lt;!-- WRONG: each radio has a different name, so ALL can be selected! --&gt;
+&lt;input type="radio" name="color-red" value="red"&gt; Red
+&lt;input type="radio" name="color-blue" value="blue"&gt; Blue
+&lt;input type="radio" name="color-green" value="green"&gt; Green
+
+&lt;!-- CORRECT: all share the same name -- only one can be selected --&gt;
+&lt;input type="radio" name="color" value="red"&gt; Red
+&lt;input type="radio" name="color" value="blue"&gt; Blue
+&lt;input type="radio" name="color" value="green"&gt; Green</code></pre>
+    <p>
+        If each radio button has a different <code>name</code>, the browser treats each one as
+        its own independent group. The user can select all of them, which defeats the purpose of
+        a radio button.
+    </p>
+
+    <h3>Mistake 2: Giving checkboxes the same name</h3>
+    <pre><code>&lt;!-- WRONG: same name means the browser may only keep the last checked value --&gt;
+&lt;input type="checkbox" name="topping" value="cheese"&gt; Cheese
+&lt;input type="checkbox" name="topping" value="pepperoni"&gt; Pepperoni
+
+&lt;!-- CORRECT: each checkbox gets its own unique name --&gt;
+&lt;input type="checkbox" name="cheese" value="yes"&gt; Cheese
+&lt;input type="checkbox" name="pepperoni" value="yes"&gt; Pepperoni</code></pre>
+    <p>
+        When multiple inputs share the same <code>name</code> and are submitted, only the last
+        value may survive on the server (depending on the server-side language). Give each
+        checkbox its own name so every checked option arrives safely.
+    </p>
+
+    <div class="danger-box">
+        <strong>Exception:</strong> Some server-side frameworks (like PHP with <code>name="topping[]"</code>)
+        can handle multiple values with the same name. But as a beginner, it is safer and clearer
+        to use unique names for each checkbox.
+    </div>
+
+    <h3>Mistake 3: Forgetting the <code>value</code> attribute</h3>
+    <pre><code>&lt;!-- WRONG: no value -- the server receives "on" instead of something useful --&gt;
+&lt;input type="radio" name="sport" checked&gt; Basketball
+Server receives: sport=on   &lt;-- not helpful!
+
+&lt;!-- CORRECT: value tells the server exactly what was picked --&gt;
+&lt;input type="radio" name="sport" value="basketball" checked&gt; Basketball
+Server receives: sport=basketball   &lt;-- clear and useful</code></pre>
+    <p>
+        When you omit <code>value</code> on a radio button or checkbox, the browser sends the
+        string <code>"on"</code> as the value. That tells the server <em>something</em> was
+        selected, but not <em>what</em>. Always include a meaningful <code>value</code>.
+    </p>
+
+    <h3>Mistake 4: Expecting unchecked checkboxes to send data</h3>
+    <pre><code>&lt;input type="checkbox" name="newsletter" value="yes"&gt;
+&lt;!-- If the user does NOT check this box, "newsletter" is completely absent
+     from the submitted data. The server receives nothing about it. --&gt;</code></pre>
+    <p>
+        This is not a bug &mdash; it is how HTML works by design. If your server logic needs to
+        know the difference between "user said no" and "user didn't answer", use radio buttons
+        instead:
+    </p>
+    <pre><code>&lt;label&gt;&lt;input type="radio" name="newsletter" value="yes"&gt; Yes, sign me up&lt;/label&gt;
+&lt;label&gt;&lt;input type="radio" name="newsletter" value="no"&gt; No thanks&lt;/label&gt;</code></pre>
+    <p>With radio buttons, the server always receives <code>newsletter=yes</code> or
+    <code>newsletter=no</code> &mdash; never nothing.</p>
+
+    <div class="try-it">
+        <strong>Try it yourself:</strong> Build a pizza ordering form that uses all three
+        selection types: radio buttons for crust type (thin, thick, stuffed), checkboxes for
+        toppings (cheese, pepperoni, mushrooms, olives, onions), and a dropdown for drink
+        choice (cola, iced tea, water, lemonade). Submit with <code>method="get"</code> and
+        check the URL to see exactly what data each input type sends.
+    </div>
+
+    <script src="../../nav.js"></script>
+</body>
+</html>

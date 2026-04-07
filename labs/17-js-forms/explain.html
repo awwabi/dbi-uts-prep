@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 17: JavaScript Form Handling — Concept Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f8fafc; color: #1e293b; line-height: 1.7;
+            max-width: 820px; margin: 0 auto; padding: 32px 24px;
+        }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #6366f1; text-decoration: none; font-size: 14px;
+            font-weight: 500; margin-bottom: 24px; padding: 6px 14px;
+            background: #eef2ff; border-radius: 6px; transition: background .15s;
+        }
+        .back-link:hover { background: #e0e7ff; }
+        h1 { font-size: 28px; font-weight: 700; color: #1e293b; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 3px solid #6366f1; }
+        .subtitle { font-size: 15px; color: #64748b; margin-bottom: 28px; }
+        h2 { font-size: 20px; font-weight: 700; color: #1e293b; margin: 32px 0 12px; padding: 8px 0 8px 12px; border-left: 4px solid #6366f1; }
+        h3 { font-size: 16px; font-weight: 600; color: #334155; margin: 20px 0 8px; }
+        p { margin-bottom: 12px; font-size: 15px; }
+        ul, ol { margin: 8px 0 16px 24px; font-size: 15px; }
+        li { margin-bottom: 4px; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 16px 20px; border-radius: 8px; overflow-x: auto; margin: 12px 0 16px; font-size: 13px; line-height: 1.6; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        code { background: #e2e8f0; color: #6366f1; padding: 2px 6px; border-radius: 4px; font-size: 13px; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        pre code { background: none; color: inherit; padding: 0; }
+        .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px; margin: 12px 0 16px; overflow-x: auto; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; font-size: 13px; line-height: 1.4; color: #334155; white-space: pre; }
+        .tip-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #22c55e; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .tip-box strong { color: #15803d; }
+        .warning-box { background: #fef3c7; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .warning-box strong { color: #b45309; }
+        .danger-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .danger-box strong { color: #dc2626; }
+        table.compare { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 14px; }
+        table.compare th, table.compare td { border: 1px solid #e2e8f0; padding: 10px 14px; text-align: left; }
+        table.compare th { background: #1e293b; color: #fff; font-weight: 600; }
+        table.compare tr:nth-child(even) { background: #f8fafc; }
+        .try-it { background: #eef2ff; border: 1px dashed #a5b4fc; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .try-it strong { color: #4f46e5; }
+        @media (max-width: 768px) { body { padding: 20px 16px; } h1 { font-size: 22px; } pre, .diagram { font-size: 11px; } }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">&larr; Back to Lab Exercise</a>
+
+    <h1>Lab 17: JavaScript Form Handling &mdash; Concept Guide</h1>
+    <p class="subtitle">How to read form inputs, validate data, and respond to user actions &mdash; all without reloading the page.</p>
+
+    <!-- ===================== SECTION 1 ===================== -->
+    <h2>1. Form Events in JavaScript</h2>
+    <p>When a user interacts with a form, the browser fires <strong>events</strong>. Your JavaScript code can <em>listen</em> for these events and run code in response. The three most important form events are:</p>
+
+    <ul>
+        <li><code>submit</code> &mdash; Fires when the user clicks a submit button or presses Enter inside a text field.</li>
+        <li><code>input</code> &mdash; Fires <em>every single time</em> the value of an input changes (each keystroke, each slider move).</li>
+        <li><code>change</code> &mdash; Fires when an input <em>finishes</em> changing (when the user tabs away, closes a dropdown, etc.).</li>
+    </ul>
+
+    <div class="diagram">User types into field
+  |
+  v
+'input' event fires -----------> JavaScript reads the current value
+  |                                  |
+  v                                  v
+Display updates instantly      e.g. show a live character count
+
+User clicks "Submit" button
+  |
+  v
+'submit' event fires ---------> event.preventDefault() stops page reload
+  |                                  |
+  v                                  v
+Browser would normally          JavaScript validates the data
+reload the page (bad!)          and shows success/error message</div>
+
+    <h3>Example: Listening for form events</h3>
+    <p>Imagine a <strong>book reservation form</strong> at a public library. Here is how you attach event listeners:</p>
+    <pre><code>&lt;form id="reservationForm"&gt;
+    &lt;input type="text" id="bookTitle" placeholder="Enter book title"&gt;
+    &lt;input type="number" id="copies" min="1" max="5"&gt;
+    &lt;button type="submit"&gt;Reserve&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+var form = document.getElementById('reservationForm');
+var titleInput = document.getElementById('bookTitle');
+
+// Fires on every keystroke
+titleInput.addEventListener('input', function() {
+    console.log('User typed:', titleInput.value);
+});
+
+// Fires when the form is submitted
+form.addEventListener('submit', function(event) {
+    event.preventDefault();   // stop the page from reloading
+    console.log('Form submitted!');
+});
+&lt;/script&gt;</code></pre>
+
+    <!-- ===================== SECTION 2 ===================== -->
+    <h2>2. event.preventDefault()</h2>
+    <p>By default, when a form is submitted, the browser <strong>reloads the page</strong> and sends the data to a server. In this lab, we want to handle everything in JavaScript on the client side, so we must call <code>event.preventDefault()</code> to stop that default behavior.</p>
+
+    <h3>What happens WITHOUT event.preventDefault()?</h3>
+    <table class="compare">
+        <tr>
+            <th>Without preventDefault()</th>
+            <th>With preventDefault()</th>
+        </tr>
+        <tr>
+            <td>Page reloads instantly</td>
+            <td>Page stays exactly where it is</td>
+        </tr>
+        <tr>
+            <td>All JavaScript variables are reset to their initial values</td>
+            <td>All JavaScript variables keep their current values</td>
+        </tr>
+        <tr>
+            <td>User loses anything they typed into other fields</td>
+            <td>User sees their data preserved</td>
+        </tr>
+        <tr>
+            <td>Any dynamic content you generated disappears</td>
+            <td>Dynamic content stays on screen</td>
+        </tr>
+    </table>
+
+    <div class="danger-box">
+        <strong>Always call event.preventDefault() first!</strong><br>
+        Put it as the <em>very first line</em> inside your submit handler. If you forget it, none of your JavaScript logic will appear to work because the page keeps reloading and erasing everything.
+    </div>
+
+    <h3>Example: Event registration form</h3>
+    <pre><code>var signupForm = document.getElementById('eventSignup');
+
+signupForm.addEventListener('submit', function(event) {
+    // Step 1: ALWAYS prevent the default reload
+    event.preventDefault();
+
+    // Step 2: Now safely read values and do your logic
+    var name = document.getElementById('attendeeName').value;
+    var email = document.getElementById('attendeeEmail').value;
+
+    if (name.length &lt; 2) {
+        document.getElementById('message').textContent = 'Name is too short!';
+        return;  // stop here, don't proceed
+    }
+
+    document.getElementById('message').textContent =
+        'Thank you, ' + name + '! You are registered for the event.';
+});</code></pre>
+
+    <!-- ===================== SECTION 3 ===================== -->
+    <h2>3. Reading Input Values</h2>
+    <p>Different types of form inputs store their values differently. Here is a quick reference for how to read each type:</p>
+
+    <h3>Text, email, password, textarea</h3>
+    <pre><code>var nameInput = document.getElementById('travelerName');
+console.log(nameInput.value);  // "Sarah"</code></pre>
+
+    <h3>Number input</h3>
+    <pre><code>var passengersInput = document.getElementById('passengers');
+console.log(passengersInput.value);        // "3"  &lt;-- STRING, not a number!
+console.log(typeof passengersInput.value);  // "string"
+
+// Convert to a real number:
+var passengers = Number(passengersInput.value);
+console.log(passengers);       // 3
+console.log(typeof passengers); // "number"</code></pre>
+
+    <div class="danger-box">
+        <strong>input.value ALWAYS returns a string!</strong><br>
+        Even if you have <code>&lt;input type="number"&gt;</code>, the <code>.value</code> property is still a string like <code>"42"</code>. You must use <code>Number()</code>, <code>parseInt()</code>, or <code>parseFloat()</code> to convert it before doing any math.
+    </div>
+
+    <h3>Select (dropdown)</h3>
+    <pre><code>var destinationSelect = document.getElementById('destination');
+console.log(destinationSelect.value);  // "paris" (the value attribute of the selected option)</code></pre>
+
+    <h3>Checkbox</h3>
+    <pre><code>var insuranceCheckbox = document.getElementById('travelInsurance');
+console.log(insuranceCheckbox.checked);  // true or false
+console.log(insuranceCheckbox.value);    // "on" (the value attribute, usually not useful)</code></pre>
+
+    <div class="warning-box">
+        <strong>Use .checked, not .value for checkboxes!</strong><br>
+        <code>checkbox.value</code> only tells you the <code>value="..."</code> attribute, which is <code>"on"</code> by default. To know whether the user actually checked the box, use <code>checkbox.checked</code> which returns <code>true</code> or <code>false</code>.
+    </div>
+
+    <h3>Radio buttons</h3>
+    <pre><code>// Radio buttons share the same name, only one can be selected
+var classOption = document.querySelector('input[name="seatClass"]:checked');
+if (classOption) {
+    console.log(classOption.value);  // "economy", "business", or "first"
+} else {
+    console.log('No seat class selected');
+}</code></pre>
+
+    <h3>Complete summary</h3>
+    <table class="compare">
+        <tr>
+            <th>Input Type</th>
+            <th>How to Read Value</th>
+            <th>Returns</th>
+        </tr>
+        <tr>
+            <td>text, email, password, textarea</td>
+            <td><code>input.value</code></td>
+            <td>String: <code>"Hello"</code></td>
+        </tr>
+        <tr>
+            <td>number</td>
+            <td><code>Number(input.value)</code></td>
+            <td>Number: <code>42</code></td>
+        </tr>
+        <tr>
+            <td>select / dropdown</td>
+            <td><code>select.value</code></td>
+            <td>String: <code>"option_value"</code></td>
+        </tr>
+        <tr>
+            <td>checkbox</td>
+            <td><code>checkbox.checked</code></td>
+            <td>Boolean: <code>true</code> / <code>false</code></td>
+        </tr>
+        <tr>
+            <td>radio buttons</td>
+            <td><code>document.querySelector('input[name="group"]:checked').value</code></td>
+            <td>String: <code>"option_value"</code></td>
+        </tr>
+    </table>
+
+    <!-- ===================== SECTION 4 ===================== -->
+    <h2>4. Real-Time Validation</h2>
+    <p>Good user experience means giving feedback <strong>immediately</strong> as the user types &mdash; not waiting until they click submit. You do this by listening to the <code>input</code> event.</p>
+
+    <h3>input vs. change: When do they fire?</h3>
+    <table class="compare">
+        <tr>
+            <th>Event</th>
+            <th>When It Fires</th>
+            <th>Best For</th>
+        </tr>
+        <tr>
+            <td><code>input</code></td>
+            <td>Every keystroke, every slider move, every checkbox toggle</td>
+            <td>Live feedback: character count, password strength, instant error messages</td>
+        </tr>
+        <tr>
+            <td><code>change</code></td>
+            <td>When the user finishes editing and moves away (blur) or closes a dropdown</td>
+            <td>Dropdowns, color pickers, date inputs</td>
+        </tr>
+        <tr>
+            <td><code>submit</code></td>
+            <td>When the form is submitted (button click or Enter key)</td>
+            <td>Final validation, sending data, showing a confirmation</td>
+        </tr>
+    </table>
+
+    <h3>Example: Live validation on a recipe ingredient form</h3>
+    <pre><code>&lt;form id="recipeForm"&gt;
+    &lt;label&gt;Ingredient name: &lt;input type="text" id="ingredientName"&gt;&lt;/label&gt;
+    &lt;span id="nameError"&gt;&lt;/span&gt;
+
+    &lt;label&gt;Quantity (grams): &lt;input type="number" id="quantity" min="1"&gt;&lt;/label&gt;
+    &lt;span id="qtyError"&gt;&lt;/span&gt;
+
+    &lt;button type="submit"&gt;Add Ingredient&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+var ingredientInput = document.getElementById('ingredientName');
+var nameError = document.getElementById('nameError');
+
+// Validate on EVERY keystroke (input event)
+ingredientInput.addEventListener('input', function() {
+    var value = ingredientInput.value.trim();
+
+    if (value.length === 0) {
+        nameError.textContent = '';
+    } else if (value.length &lt; 2) {
+        nameError.textContent = 'Name must be at least 2 characters';
+        nameError.style.color = 'red';
+    } else {
+        nameError.textContent = 'Looks good!';
+        nameError.style.color = 'green';
+    }
+});
+
+// Also validate on submit (final check)
+var form = document.getElementById('recipeForm');
+form.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    var name = ingredientInput.value.trim();
+    if (name.length &lt; 2) {
+        nameError.textContent = 'Please enter a valid ingredient name';
+        return;
+    }
+
+    // If we get here, everything is valid
+    console.log('Ingredient added:', name);
+});
+&lt;/script&gt;</code></pre>
+
+    <div class="tip-box">
+        <strong>Best practice:</strong> Use <code>input</code> events for live feedback (showing errors as the user types) AND <code>submit</code> events for a final validation check before processing. Both work together.
+    </div>
+
+    <!-- ===================== SECTION 5 ===================== -->
+    <h2>5. Dynamic Order Summary</h2>
+    <p>A common pattern in web forms is calculating and displaying a summary that updates <strong>automatically</strong> whenever the user changes any input. The pattern is always the same:</p>
+
+    <div class="diagram">1. Attach 'input' listeners to all relevant form fields
+2. In each listener, read ALL current values
+3. Perform the calculation
+4. Update the display element(s) with the result</div>
+
+    <h3>Example: Fitness membership calculator</h3>
+    <pre><code>&lt;label&gt;Membership type:
+    &lt;select id="membershipType"&gt;
+        &lt;option value="basic"&gt;Basic - $10/month&lt;/option&gt;
+        &lt;option value="premium"&gt;Premium - $25/month&lt;/option&gt;
+        &lt;option value="vip"&gt;VIP - $50/month&lt;/option&gt;
+    &lt;/select&gt;
+&lt;/label&gt;
+
+&lt;label&gt;Personal training sessions: &lt;input type="number" id="sessions" value="0" min="0"&gt;&lt;/label&gt;
+
+&lt;label&gt;&lt;input type="checkbox" id="locker"&gt; Rent a locker (+$5/month)&lt;/label&gt;
+
+&lt;h3&gt;Your Monthly Total: $&lt;span id="totalDisplay"&gt;10&lt;/span&gt;&lt;/h3&gt;
+
+&lt;script&gt;
+var typeSelect  = document.getElementById('membershipType');
+var sessionsInput = document.getElementById('sessions');
+var lockerCheckbox = document.getElementById('locker');
+var totalDisplay = document.getElementById('totalDisplay');
+
+// Prices for each membership type
+var prices = { basic: 10, premium: 25, vip: 50 };
+
+// This function reads all values and updates the total
+function calculateTotal() {
+    var basePrice = prices[typeSelect.value];
+    var sessions = Number(sessionsInput.value) || 0;  // default to 0 if empty
+    var lockerFee = lockerCheckbox.checked ? 5 : 0;
+
+    var sessionCost = sessions * 15;  // $15 per personal training session
+    var total = basePrice + sessionCost + lockerFee;
+
+    totalDisplay.textContent = total;
+}
+
+// Attach the SAME function to every input that affects the total
+typeSelect.addEventListener('change', calculateTotal);
+sessionsInput.addEventListener('input', calculateTotal);
+lockerCheckbox.addEventListener('change', calculateTotal);
+
+// Run once on page load to set the initial value
+calculateTotal();
+&lt;/script&gt;</code></pre>
+
+    <div class="tip-box">
+        <strong>Key insight:</strong> The <code>calculateTotal</code> function does not care <em>which</em> input changed. It simply reads all current values and recalculates everything from scratch. This is the simplest and most reliable approach &mdash; no need to track what changed.
+    </div>
+
+    <h3>Another example: Travel package summary</h3>
+    <pre><code>function updateSummary() {
+    var destination = document.getElementById('destSelect').value;
+    var travelers = Number(document.getElementById('travelers').value) || 1;
+    var insurance = document.getElementById('insurance').checked;
+    var mealPlan = document.getElementById('mealSelect').value;
+
+    var baseCost = { bali: 800, tokyo: 1200, paris: 1500 }[destination] || 0;
+    var mealCost = { none: 0, standard: 150, premium: 300 }[mealPlan] || 0;
+    var insuranceCost = insurance ? 200 : 0;
+
+    var subtotal = baseCost * travelers;
+    var extras = (mealCost + insuranceCost) * travelers;
+    var total = subtotal + extras;
+
+    document.getElementById('summaryDest').textContent = destination;
+    document.getElementById('summaryTravelers').textContent = travelers;
+    document.getElementById('summaryBase').textContent = '$' + subtotal;
+    document.getElementById('summaryExtras').textContent = '$' + extras;
+    document.getElementById('summaryTotal').textContent = '$' + total;
+}
+
+// Listen for changes on all inputs
+document.getElementById('destSelect').addEventListener('change', updateSummary);
+document.getElementById('travelers').addEventListener('input', updateSummary);
+document.getElementById('insurance').addEventListener('change', updateSummary);
+document.getElementById('mealSelect').addEventListener('change', updateSummary);</code></pre>
+
+    <!-- ===================== SECTION 6 ===================== -->
+    <h2>6. Common Mistakes</h2>
+
+    <h3>Mistake 1: Forgetting event.preventDefault() on form submit</h3>
+    <pre><code>// WRONG - page reloads, nothing works
+form.addEventListener('submit', function(event) {
+    var name = document.getElementById('name').value;
+    console.log(name);  // you briefly see this, then page reloads
+});
+
+// CORRECT - page stays, you can show results
+form.addEventListener('submit', function(event) {
+    event.preventDefault();  // MUST be first!
+    var name = document.getElementById('name').value;
+    console.log(name);
+});</code></pre>
+
+    <h3>Mistake 2: Forgetting that input.value is always a string</h3>
+    <pre><code>// WRONG - string concatenation instead of addition!
+var tickets = document.getElementById('tickets').value;  // "3" (string)
+var price = 50;
+var total = price * tickets;  // "150" -- actually works due to JS auto-conversion
+
+// BUT this breaks:
+var discount = document.getElementById('discount').value;  // "10"
+var finalPrice = price - discount;  // 40 -- works here too
+
+// HOWEVER, this will surprise you:
+var quantity = "3";
+var result = quantity + 10;   // "310" !! (string concatenation)
+var result2 = 10 + quantity;  // "103" !! (string concatenation)
+
+// CORRECT - always convert to a number first
+var tickets = Number(document.getElementById('tickets').value);  // 3 (number)
+var result = tickets + 10;  // 13 (correct addition)</code></pre>
+
+    <div class="danger-box">
+        <strong>Always use Number() on number inputs!</strong><br>
+        Even though <code>"3" * 50</code> works in JavaScript (auto-converts to number for multiplication), <code>"3" + 10</code> gives <code>"310"</code> (string concatenation). Save yourself headaches and always convert explicitly.
+    </div>
+
+    <h3>Mistake 3: Checking checkbox.value instead of checkbox.checked</h3>
+    <pre><code>// WRONG - checkbox.value is "on" (a string), not true/false
+var giftWrap = document.getElementById('giftWrap');
+if (giftWrap.value) {        // this is ALWAYS truthy (the string "on")
+    // This block always runs, even if the box is unchecked!
+}
+
+// CORRECT - use .checked to see if it is actually checked
+var giftWrap = document.getElementById('giftWrap');
+if (giftWrap.checked) {      // true only if the user checked the box
+    total += 5;              // add gift wrap fee
+}</code></pre>
+
+    <h3>Mistake 4: Validating only on submit (bad UX)</h3>
+    <pre><code>// BAD UX - user types wrong data, clicks submit, THEN sees the error
+// They have to scroll back up and fix it
+form.addEventListener('submit', function(event) {
+    event.preventDefault();
+    if (document.getElementById('email').value === '') {
+        alert('Email is required!');  // annoying popup after clicking submit
+    }
+});
+
+// GOOD UX - user sees the error WHILE typing, before submitting
+emailInput.addEventListener('input', function() {
+    var value = emailInput.value.trim();
+    if (value === '') {
+        emailError.textContent = 'Email is required';
+    } else if (!value.includes('@')) {
+        emailError.textContent = 'Must include @ symbol';
+    } else {
+        emailError.textContent = '';
+    }
+});</code></pre>
+
+    <div class="tip-box">
+        <strong>Rule of thumb:</strong> Use <code>input</code> / <code>change</code> events to show errors <em>as the user types</em> (instant feedback). Use <code>submit</code> event for a final check before processing the form. Both together give the best user experience.
+    </div>
+
+    <div class="try-it">
+        <strong>Try it yourself:</strong> Open your browser console on any website with a form. Try typing <code>document.querySelector('input').value</code> and see what it returns. Then try <code>document.querySelector('input[type="checkbox"]').checked</code> on a checkbox. Observing real websites is a great way to learn!
+    </div>
+
+    <script src="../../nav.js"></script>
+</body>
+</html>

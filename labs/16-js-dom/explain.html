@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 16: DOM Manipulation — Concept Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f8fafc; color: #1e293b; line-height: 1.7;
+            max-width: 820px; margin: 0 auto; padding: 32px 24px;
+        }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: #6366f1; text-decoration: none; font-size: 14px;
+            font-weight: 500; margin-bottom: 24px; padding: 6px 14px;
+            background: #eef2ff; border-radius: 6px; transition: background .15s;
+        }
+        .back-link:hover { background: #e0e7ff; }
+        h1 { font-size: 28px; font-weight: 700; color: #1e293b; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 3px solid #6366f1; }
+        .subtitle { font-size: 15px; color: #64748b; margin-bottom: 28px; }
+        h2 { font-size: 20px; font-weight: 700; color: #1e293b; margin: 32px 0 12px; padding: 8px 0 8px 12px; border-left: 4px solid #6366f1; }
+        h3 { font-size: 16px; font-weight: 600; color: #334155; margin: 20px 0 8px; }
+        p { margin-bottom: 12px; font-size: 15px; }
+        ul, ol { margin: 8px 0 16px 24px; font-size: 15px; }
+        li { margin-bottom: 4px; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 16px 20px; border-radius: 8px; overflow-x: auto; margin: 12px 0 16px; font-size: 13px; line-height: 1.6; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        code { background: #e2e8f0; color: #6366f1; padding: 2px 6px; border-radius: 4px; font-size: 13px; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+        pre code { background: none; color: inherit; padding: 0; }
+        .diagram { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px; margin: 12px 0 16px; overflow-x: auto; font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; font-size: 13px; line-height: 1.4; color: #334155; white-space: pre; }
+        .tip-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #22c55e; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .tip-box strong { color: #15803d; }
+        .warning-box { background: #fef3c7; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .warning-box strong { color: #b45309; }
+        .danger-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+        .danger-box strong { color: #dc2626; }
+        table.compare { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 14px; }
+        table.compare th, table.compare td { border: 1px solid #e2e8f0; padding: 10px 14px; text-align: left; }
+        table.compare th { background: #1e293b; color: #fff; font-weight: 600; }
+        table.compare tr:nth-child(even) { background: #f8fafc; }
+        .try-it { background: #eef2ff; border: 1px dashed #a5b4fc; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        .try-it strong { color: #4f46e5; }
+        @media (max-width: 768px) { body { padding: 20px 16px; } h1 { font-size: 22px; } pre, .diagram { font-size: 11px; } }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">&larr; Back to Lab Exercise</a>
+
+    <h1>Lab 16: DOM Manipulation</h1>
+    <p class="subtitle">A beginner-friendly guide to the DOM &mdash; how JavaScript reads and changes HTML elements on a web page.</p>
+
+    <!-- ============================== -->
+    <h2>1. What is the DOM?</h2>
+
+    <p>The <strong>DOM</strong> (Document Object Model) is the browser's internal, tree-shaped representation of your HTML. When the browser loads an HTML file, it parses the tags and builds a structured hierarchy of objects &mdash; and that hierarchy is the DOM.</p>
+
+    <p>JavaScript interacts with the page <em>through</em> the DOM. You cannot directly edit the HTML text, but you can ask the DOM to find an element, change its text, add a new element, remove one, or change its styling.</p>
+
+    <div class="diagram">HTML:
+&lt;h1 id="title"&gt;Hello&lt;/h1&gt;
+&lt;p class="desc"&gt;Some text&lt;/p&gt;
+
+DOM Tree:
+document
++-- html
+    +-- body
+        +-- h1 (id="title")  -&gt; "Hello"
+        +-- p  (class="desc") -&gt; "Some text"</div>
+
+    <p>Think of the DOM as a family tree for your web page. The <code>&lt;html&gt;</code> element is the root ancestor, <code>&lt;body&gt;</code> is its child, and every heading, paragraph, and button is a descendant. JavaScript can navigate this tree to find and modify any element.</p>
+
+    <div class="tip-box">
+        <strong>Analogy:</strong> Imagine a recipe card file. The HTML is the printed recipe. The DOM is the index system &mdash; it lets you quickly find "the third ingredient" or "the step that mentions oven temperature" and change it without rewriting the whole card.
+    </div>
+
+    <!-- ============================== -->
+    <h2>2. Selecting Elements</h2>
+
+    <p>Before you can change an element, you need to <strong>find it</strong> in the DOM. JavaScript provides several methods for this:</p>
+
+    <div class="diagram">getElementById("title")           -&gt; One element by ID
+querySelector(".desc")             -&gt; First match (CSS selector)
+querySelectorAll(".item")          -&gt; All matches (NodeList)
+querySelector("div.card &gt; h3")    -&gt; Complex CSS selector</div>
+
+    <h3><code>document.getElementById()</code></h3>
+    <p>Returns the <strong>single</strong> element with the specified ID. Fast and simple, but only works for IDs.</p>
+    <pre><code>&lt;h1 id="main-heading"&gt;Sports News Today&lt;/h1&gt;
+
+const heading = document.getElementById("main-heading");
+console.log(heading.textContent);  // "Sports News Today"</code></pre>
+
+    <h3><code>document.querySelector()</code></h3>
+    <p>Returns the <strong>first</strong> element that matches any CSS selector. This is the most versatile method &mdash; it accepts the same selectors you use in CSS.</p>
+    <pre><code>&lt;h2 class="recipe-title"&gt;Pancakes&lt;/h2&gt;
+&lt;h2 class="recipe-title"&gt;Waffles&lt;/h2&gt;
+
+// Gets the FIRST element with class "recipe-title"
+const first = document.querySelector(".recipe-title");
+console.log(first.textContent);  // "Pancakes"
+
+// You can use any CSS selector
+const firstLi = document.querySelector("ul.ingredients li:first-child");</code></pre>
+
+    <h3><code>document.querySelectorAll()</code></h3>
+    <p>Returns <strong>all</strong> matching elements as a NodeList (similar to an array). Use this when you need to work with multiple elements.</p>
+    <pre><code>&lt;li class="destination"&gt;Paris&lt;/li&gt;
+&lt;li class="destination"&gt;Rome&lt;/li&gt;
+&lt;li class="destination"&gt;Tokyo&lt;/li&gt;
+
+const items = document.querySelectorAll(".destination");
+console.log(items.length);  // 3
+
+items.forEach(function(item) {
+  console.log(item.textContent);
+});
+// "Paris"
+// "Rome"
+// "Tokyo"</code></pre>
+
+    <table class="compare">
+        <tr>
+            <th>Method</th>
+            <th>Returns</th>
+            <th>Best For</th>
+        </tr>
+        <tr>
+            <td><code>getElementById()</code></td>
+            <td>One element (or <code>null</code>)</td>
+            <td>When you know the exact ID</td>
+        </tr>
+        <tr>
+            <td><code>querySelector()</code></td>
+            <td>First match (or <code>null</code>)</td>
+            <td>Any CSS selector, single result</td>
+        </tr>
+        <tr>
+            <td><code>querySelectorAll()</code></td>
+            <td>NodeList of all matches</td>
+            <td>Any CSS selector, multiple results</td>
+        </tr>
+    </table>
+
+    <div class="tip-box">
+        <strong>When to use which?</strong> <code>querySelector</code> and <code>querySelectorAll</code> are the modern, recommended approach because they accept any CSS selector (classes, tags, attribute selectors, combinators). Use <code>getElementById</code> only when you specifically need to select by ID and want the slightly faster lookup.
+    </div>
+
+    <!-- ============================== -->
+    <h2>3. <code>innerHTML</code> vs <code>textContent</code></h2>
+
+    <p>Once you have selected an element, you often want to read or change its content. JavaScript gives you two main properties for this &mdash; and the difference between them is critical.</p>
+
+    <pre><code>const box = document.querySelector(".message");
+
+// innerHTML: parses HTML tags
+box.innerHTML = "&lt;strong&gt;Hi&lt;/strong&gt;";
+// The page shows:  Hi  (in bold)
+
+// textContent: treats everything as plain text
+box.textContent = "&lt;strong&gt;Hi&lt;/strong&gt;";
+// The page shows:  &lt;strong&gt;Hi&lt;/strong&gt;  (literally, including the tags)</code></pre>
+
+    <table class="compare">
+        <tr>
+            <th>Property</th>
+            <th>Parses HTML?</th>
+            <th>Safety</th>
+            <th>Use When</th>
+        </tr>
+        <tr>
+            <td><code>innerHTML</code></td>
+            <td>Yes &mdash; renders HTML tags</td>
+            <td>Risk of XSS attacks</td>
+            <td>Building HTML structures you control</td>
+        </tr>
+        <tr>
+            <td><code>textContent</code></td>
+            <td>No &mdash; everything is plain text</td>
+            <td>Safe from XSS</td>
+            <td>Setting or reading text content</td>
+        </tr>
+    </table>
+
+    <h3>Reading Content</h3>
+    <pre><code>&lt;p id="bio"&gt;Lionel Messi is an &lt;em&gt;Argentine&lt;/em&gt; footballer.&lt;/p&gt;
+
+const bio = document.getElementById("bio");
+
+console.log(bio.innerHTML);
+// "Lionel Messi is an &lt;em&gt;Argentine&lt;/em&gt; footballer."
+
+console.log(bio.textContent);
+// "Lionel Messi is an Argentine footballer."</code></pre>
+
+    <div class="danger-box">
+        <strong>XSS Warning:</strong> Never use <code>innerHTML</code> with user-provided input (like form submissions or URL parameters). An attacker could inject malicious scripts that run in the user's browser. Always use <code>textContent</code> for anything that comes from users. Only use <code>innerHTML</code> when you are hardcoding the HTML yourself.
+    </div>
+
+    <!-- ============================== -->
+    <h2>4. Creating Elements</h2>
+
+    <p>Besides modifying existing elements, JavaScript can <strong>create brand-new elements</strong> and add them to the page. This is a three-step process:</p>
+
+    <div class="diagram">Step 1:  createElement()     -&gt; Create a new element in memory
+Step 2:  Set properties       -&gt; Add text, classes, attributes
+Step 3:  appendChild()        -&gt; Insert it into the DOM (visible on page)</div>
+
+    <pre><code>// Step 1: Create the element
+const newItem = document.createElement("li");
+
+// Step 2: Set its content and classes
+newItem.textContent = "Saffron";
+newItem.className = "spice-item";
+
+// Step 3: Add it to an existing element on the page
+const spiceList = document.querySelector(".spice-list");
+spiceList.appendChild(newItem);
+
+// Now the new &lt;li&gt; appears on the page!</code></pre>
+
+    <h3>Complete Example: Building a List of Hiking Trails</h3>
+    <pre><code>const trails = [
+  { name: "Mount Rinjani", difficulty: "Hard" },
+  { name: "Bromo Crater", difficulty: "Easy" },
+  { name: "Kerinci Valley", difficulty: "Medium" }
+];
+
+const list = document.querySelector(".trail-list");
+
+trails.forEach(function(trail) {
+  // Create elements
+  const li = document.createElement("li");
+  li.textContent = `${trail.name} - ${trail.difficulty}`;
+  li.className = "trail-item";
+
+  // Add to the page
+  list.appendChild(li);
+});</code></pre>
+
+    <div class="warning-box">
+        <strong>Forgetting Step 3 is the #1 DOM mistake.</strong> If you <code>createElement()</code> but never <code>appendChild()</code>, the element exists in JavaScript's memory but is <strong>invisible</strong> on the page. It is like writing a letter and never mailing it &mdash; the letter exists, but nobody sees it.
+    </div>
+
+    <!-- ============================== -->
+    <h2>5. Event Listeners</h2>
+
+    <p>An <strong>event</strong> is something that happens on the page &mdash; a user clicks a button, types in a field, moves the mouse, or the page finishes loading. An <strong>event listener</strong> is JavaScript's way of saying "when this event happens, run this code."</p>
+
+    <pre><code>// Find the button
+const orderBtn = document.querySelector("#order-btn");
+
+// Attach a click listener
+orderBtn.addEventListener("click", function() {
+  alert("Your pizza order has been placed!");
+});</code></pre>
+
+    <h3>How It Works</h3>
+    <div class="diagram">1.  Select the element      document.querySelector("#order-btn")
+2.  Call addEventListener  element.addEventListener("click", function() { ... })
+       |
+       +-- Event type:  "click", "input", "submit", "keydown", etc.
+       +-- Handler:     the function that runs when the event fires</div>
+
+    <h3>Common Event Types</h3>
+    <table class="compare">
+        <tr>
+            <th>Event</th>
+            <th>When It Fires</th>
+        </tr>
+        <tr>
+            <td><code>click</code></td>
+            <td>User clicks the element</td>
+        </tr>
+        <tr>
+            <td><code>dblclick</code></td>
+            <td>User double-clicks the element</td>
+        </tr>
+        <tr>
+            <td><code>input</code></td>
+            <td>User types in an input field (every keystroke)</td>
+        </tr>
+        <tr>
+            <td><code>change</code></td>
+            <td>Form field value changes (after user leaves the field)</td>
+        </tr>
+        <tr>
+            <td><code>submit</code></td>
+            <td>Form is submitted</td>
+        </tr>
+        <tr>
+            <td><code>mouseover</code></td>
+            <td>Mouse cursor enters the element</td>
+        </tr>
+        <tr>
+            <td><code>keydown</code></td>
+            <td>User presses a key</td>
+        </tr>
+    </table>
+
+    <h3>Example: A Simple Score Counter</h3>
+    <pre><code>let score = 0;
+const scoreDisplay = document.querySelector("#score");
+const addBtn = document.querySelector("#add-point");
+
+addBtn.addEventListener("click", function() {
+  score = score + 1;
+  scoreDisplay.textContent = `Score: ${score}`;
+});</code></pre>
+
+    <div class="tip-box">
+        <strong>The event-driven model:</strong> Most JavaScript in the browser is event-driven. Instead of running top-to-bottom like a script, your code sets up listeners and then <em>waits</em>. When an event fires, the corresponding handler function runs. This is why you can click a button hours after the page loaded and it still works &mdash; the listener was set up and is still waiting.
+    </div>
+
+    <!-- ============================== -->
+    <h2>6. <code>setTimeout</code></h2>
+
+    <p><code>setTimeout</code> is a built-in JavaScript function that runs a piece of code after a specified delay (in milliseconds). It is useful for creating timed effects like auto-hiding notifications, delayed redirects, or simple animations.</p>
+
+    <pre><code>// Run a function after 3000 milliseconds (3 seconds)
+setTimeout(function() {
+  console.log("This message appears after 3 seconds");
+}, 3000);</code></pre>
+
+    <h3>Example: Auto-Hide a Notification</h3>
+    <pre><code>// Show a welcome notification
+const notification = document.querySelector(".notification");
+notification.textContent = "Welcome back, Chef!";
+notification.style.display = "block";
+
+// Automatically hide it after 4 seconds
+setTimeout(function() {
+  notification.style.display = "none";
+}, 4000);</code></pre>
+
+    <h3>How It Works</h3>
+    <div class="diagram">setTimeout(function() { ... }, delay);
+            |                      |
+            |                      +-- delay in milliseconds
+            |                          1000 ms = 1 second
+            |                          3000 ms = 3 seconds
+            |
+            +-- the function to run after the delay</div>
+
+    <div class="warning-box">
+        <strong><code>setTimeout</code> does not pause your code.</strong> It schedules the function to run later and then immediately moves on to the next line. This is called <em>asynchronous</em> behavior. The rest of your code keeps running while the timer counts down in the background.
+    </div>
+
+    <pre><code>// This demonstrates that setTimeout does NOT block
+console.log("1 - Start");
+setTimeout(function() {
+  console.log("3 - This runs after 2 seconds");
+}, 2000);
+console.log("2 - This runs immediately");
+
+// Output order:
+// 1 - Start
+// 2 - This runs immediately
+// (2 second pause)
+// 3 - This runs after 2 seconds</code></pre>
+
+    <!-- ============================== -->
+    <h2>7. Common Mistakes</h2>
+
+    <h3>Mistake 1: Querying an Element Before It Exists</h3>
+    <p>If your <code>&lt;script&gt;</code> tag is in the <code>&lt;head&gt;</code> and tries to select an element from the <code>&lt;body&gt;</code>, the element does not exist yet when the script runs. The result is <code>null</code>, and any attempt to use it will crash.</p>
+    <pre><code>&lt;head&gt;
+  &lt;script&gt;
+    const box = document.querySelector(".my-box");
+    box.textContent = "Hello";  // ERROR! box is null
+  &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="my-box"&gt;&lt;/div&gt;
+&lt;/body&gt;
+
+/* SOLUTIONS:
+   1. Move the &lt;script&gt; to the END of &lt;body&gt; (recommended)
+   2. Add the "defer" attribute: &lt;script src="app.js" defer&gt;&lt;/script&gt;
+   3. Wrap in DOMContentLoaded: */</code></pre>
+    <pre><code>// Solution 3: Wait for the DOM to fully load
+document.addEventListener("DOMContentLoaded", function() {
+  const box = document.querySelector(".my-box");
+  box.textContent = "Hello";  // Works! The element exists now
+});</code></pre>
+
+    <h3>Mistake 2: Forgetting <code>appendChild</code> After <code>createElement</code></h3>
+    <p>As mentioned in Section 4, creating an element does not put it on the page. You must explicitly append it to a parent element.</p>
+    <pre><code>// WRONG - the element is created but never added to the page
+const li = document.createElement("li");
+li.textContent = "Salt";
+
+// CORRECT - create AND append
+const li = document.createElement("li");
+li.textContent = "Salt";
+document.querySelector(".ingredient-list").appendChild(li);</code></pre>
+
+    <h3>Mistake 3: Using <code>innerHTML</code> with User Input (XSS)</h3>
+    <p>If a user types <code>&lt;script&gt;alert("hacked")&lt;/script&gt;</code> into a comment form and you insert it with <code>innerHTML</code>, the script will execute in every visitor's browser. This is a <strong>Cross-Site Scripting (XSS)</strong> attack.</p>
+    <pre><code>// DANGEROUS - never do this with user input!
+commentDiv.innerHTML = userInput;
+
+// SAFE - textContent treats everything as plain text
+commentDiv.textContent = userInput;</code></pre>
+
+    <h3>Mistake 4: <code>querySelectorAll</code> Returns a NodeList, Not an Array</h3>
+    <p>A NodeList <em>looks</em> like an array, but it does not have all array methods (like <code>.map()</code>, <code>.filter()</code>, or <code>.reduce()</code>). It does have <code>.forEach()</code> and <code>.length</code>, which cover most needs.</p>
+    <pre><code>const items = document.querySelectorAll(".player-name");
+
+// This WORKS - NodeList has forEach
+items.forEach(function(item) {
+  console.log(item.textContent);
+});
+
+// This FAILS - NodeList does NOT have .map()
+const names = items.map(function(item) {   // TypeError!
+  return item.textContent;
+});
+
+// WORKAROUND: Convert to a real array first
+const names = Array.from(items).map(function(item) {
+  return item.textContent;
+});
+
+// OR use the spread operator
+const names = [...items].map(function(item) {
+  return item.textContent;
+});</code></pre>
+
+    <div class="tip-box">
+        <strong>Modern browsers are improving:</strong> In recent browsers, <code>querySelectorAll</code> returns a NodeList that supports <code>.forEach()</code>. But it still does not support <code>.map()</code>, <code>.filter()</code>, or <code>.reduce()</code>. If you need those methods, convert the NodeList to an array first with <code>Array.from()</code> or the spread operator <code>[...items]</code>.
+    </div>
+
+    <div class="try-it">
+        <strong>Try it yourself:</strong> Open any webpage, press F12 to open DevTools, go to the Console tab, and try these commands:<br><br>
+        <code>document.querySelectorAll("p").length;</code><br>
+        <code>document.querySelector("h1").textContent;</code><br>
+        <code>document.querySelector("h1").style.color = "red";</code><br><br>
+        Watch the heading on the page turn red in real time! You are manipulating the DOM.
+    </div>
+
+    <script src="../../nav.js"></script>
+</body>
+</html>
