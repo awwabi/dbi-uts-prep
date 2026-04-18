@@ -25,49 +25,45 @@
 
     <h1>Add New Product</h1>
 
-    <!-- TODO 1: Create a form that uses GET method.
-         Action can be "#" (stays on same page).
-         <form method="get" action="#"> -->
+    <!-- TODO 1 -->
+    <form method="post" action="#">
 
-    <!-- TODO 2: Create a text input for "Product Name"
-         Use <label> connected to the input via "for" attribute.
-         Add placeholder="e.g. Wireless Mouse"
-         Make it required. -->
+        <!-- TODO 2 -->
+        <label for="product-name">Product Name:</label><br>
+        <input type="text" id="product-name" name="product_name" placeholder="e.g. Wireless Mouse" required><br><br>
+<!--        ?product_name=adasdas-->
+        <!-- TODO 3 -->
+        <label for="brand">Brand:</label><br>
+        <input type="text" id="brand" name="brand" placeholder="e.g. Logitech"><br><br>
 
-    <!-- TODO 3: Create a text input for "Brand"
-         Placeholder: "e.g. Logitech"
-         Not required. -->
+        <!-- TODO 4 -->
+        <label for="price">Price (Rp):</label><br>
+        <input type="number" id="price" name="price" min="0" placeholder="e.g. 350000"><br><br>
 
-    <!-- TODO 4: Create a number input for "Price (Rp)"
-         Minimum value: 0
-         Placeholder: "e.g. 350000"
-         Required. -->
+        <!-- TODO 5 -->
+        <label for="stock">Stock Quantity:</label><br>
+        <input type="number" id="stock" name="stock" min="0" placeholder="e.g. 100"><br><br>
 
-    <!-- TODO 5: Create a number input for "Stock Quantity"
-         Minimum value: 0
-         Placeholder: "e.g. 100"
-         Required. -->
+        <!-- TODO 6 -->
+        <label for="description">Product Description:</label><br>
+        <textarea id="description" name="description" rows="4" cols="50" placeholder="Describe the product features..."></textarea><br><br>
 
-    <!-- TODO 6: Create a text input for "Product Description"
-         This should be a <textarea> instead of <input>!
-         Add rows="4" and cols="50"
-         Placeholder: "Describe the product features..."
-         Required. -->
+        <!-- TODO 7 -->
+        <label for="sku">Product Code / SKU:</label><br>
+        <input type="text" id="sku" name="sku" placeholder="e.g. TS-MOUSE-001" pattern="[A-Z0-9-]+"><br><br>
 
-    <!-- TODO 7: Create a text input for "Product Code / SKU"
-         Placeholder: "e.g. TS-MOUSE-001"
-         Use the pattern attribute to require uppercase letters and numbers only.
-         Hint: pattern="[A-Z0-9-]+" -->
+        <!-- TODO 8 -->
+        <label for="email">Supplier Email:</label><br>
+        <input type="email" id="email" name="supplier_email" required><br><br>
 
-    <!-- TODO 8: Create an email input for "Supplier Email"
-         Type should be "email" for automatic validation
-         Required. -->
+        <!-- TODO 9 -->
+        <button type="submit">Add Product</button>
 
-    <!-- TODO 9: Add a Submit button with value "Add Product" -->
-
-    <!-- TODO 10: Add a Reset button to clear the form -->
+        <!-- TODO 10 -->
+        <button type="reset">Reset</button>
 
     <!-- End form -->
+    </form>
 
     <!--
     ╔══════════════════════════════════════════════════════╗

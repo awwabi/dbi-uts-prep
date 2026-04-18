@@ -168,100 +168,197 @@
         // DOM ELEMENTS
         // ═══════════════════════════════════════════════
 
-        // TODO 1: Get references to all form elements:
-        // - form (id: "order-form")
-        // - nameInput, emailInput, productSelect, quantityInput
-        // - couponInput, shippingSelect
-        // - giftWrap, insurance, warranty (checkboxes)
-        // - All summary display elements
+        // TODO 1
+        const form = document.getElementById("order-form");
+        const nameInput = document.getElementById("customer-name");
+        const emailInput = document.getElementById("customer-email");
+        const productSelect = document.getElementById("product");
+        const quantityInput = document.getElementById("quantity");
+        const couponInput = document.getElementById("coupon");
+        const shippingSelect = document.getElementById("shipping");
+        const giftWrap = document.getElementById("gift-wrap");
+        const insurance = document.getElementById("insurance");
+        const warranty = document.getElementById("warranty");
 
-        // ═══════════════════════════════════════════════
-        // FORMAT HELPER
-        // ═══════════════════════════════════════════════
+        // var, let, const
+        const summaryProduct = document.getElementById("summary-product");
+        const summaryPrice = document.getElementById("summary-price");
+        const summaryQty = document.getElementById("summary-qty");
+        const summarySubtotal = document.getElementById("summary-subtotal");
+        const summaryDiscount = document.getElementById("summary-discount");
+        const summaryAddons = document.getElementById("summary-addons");
+        const summaryShipping = document.getElementById("summary-shipping");
+        const summaryTotal = document.getElementById("summary-total");
+        const resultMessage = document.getElementById("result-message");
 
-        // TODO 2: Create formatRupiah(amount) function
+        // TODO 2
+        function formatRupiah(amount) {
+            return "Rp " + amount.toLocaleString("id-ID");
+        }
 
-        // ═══════════════════════════════════════════════
-        // CALCULATION FUNCTIONS
-        // ═══════════════════════════════════════════════
+        // TODO 3
+        function calculateOrder() {
+            const selectedOption = productSelect.options[productSelect.selectedIndex];
+            const productName = productSelect.value ? selectedOption.getAttribute("data-name") : "-";
+            const unitPrice = parseInt(productSelect.value) || 0;
+            const quantity = Number(quantityInput.value) || 0;
+            const subtotal = unitPrice * quantity;
 
-        // TODO 3: Create a function calculateOrder() that returns an object:
-        // {
-        //   productName: string,
-        //   unitPrice: number,
-        //   quantity: number,
-        //   subtotal: number,
-        //   discountPercent: number (0-100),
-        //   discountAmount: number,
-        //   addonsTotal: number,
-        //   shippingCost: number,
-        //   total: number
-        // }
-        // Read all values from the form inputs to calculate this!
+            const couponCode = couponInput.value.trim().toUpperCase();
+            const coupon = coupons[couponCode];
+            const discountPercent = coupon ? coupon.discount * 100 : 0;
+            const discountAmount = Math.round(subtotal * discountPercent / 100);
 
-        // ═══════════════════════════════════════════════
-        // UPDATE SUMMARY DISPLAY
-        // ═══════════════════════════════════════════════
+            let addonsTotal = 0;
+            if (giftWrap.checked) addonsTotal += parseInt(giftWrap.value);
+            if (insurance.checked) addonsTotal += parseInt(insurance.value);
+            if (warranty.checked) addonsTotal += parseInt(warranty.value);
 
-        // TODO 4: Create a function updateSummary() that:
-        // - Calls calculateOrder() to get the order data
-        // - Updates all summary display elements with formatted values
-        // - Shows the discount description if a coupon is applied
+            const shippingCost = parseInt(shippingSelect.value) || 0;
+            const total = subtotal - discountAmount + addonsTotal + shippingCost;
 
-        // TODO 5: Add event listeners to update the summary WHENEVER
-        // any input changes:
-        // - product, quantity, coupon, shipping → 'change' event
-        // - all checkboxes → 'change' event
-        // - coupon → also 'input' event for real-time updates
+            return {
+                productName,
+                unitPrice,
+                quantity,
+                subtotal,
+                discountPercent,
+                discountAmount,
+                addonsTotal,
+                shippingCost,
+                total
+            };
+        }
 
-        // ═══════════════════════════════════════════════
-        // VALIDATION FUNCTIONS
-        // ═══════════════════════════════════════════════
+        // TODO 4
+        function updateSummary() {
+            const order = calculateOrder();
+            summaryProduct.textContent = order.productName;
+            summaryPrice.textContent = formatRupiah(order.unitPrice);
+            summaryQty.textContent = order.quantity;
+            summarySubtotal.textContent = formatRupiah(order.subtotal);
 
-        // TODO 6: Create a function showError(inputEl, errorEl) that:
-        // - Adds "input-error" class to the input
-        // - Removes "input-success" class from the input
-        // - Sets display of error element to "block"
+            const couponCode = couponInput.value.trim().toUpperCase();
+            const coupon = coupons[couponCode];
+            if (coupon) {
+                summaryDiscount.textContent = "-" + formatRupiah(order.discountAmount) + " (" + coupon.description + ")";
+            } else {
+                summaryDiscount.textContent = formatRupiah(0);
+            }
 
-        // TODO 7: Create a function showSuccess(inputEl, errorEl) that:
-        // - Removes "input-error" class from the input
-        // - Adds "input-success" class to the input
-        // - Sets display of error element to "none"
+            summaryAddons.textContent = formatRupiah(order.addonsTotal);
+            summaryShipping.textContent = order.shippingCost === 0 ? "Free" : formatRupiah(order.shippingCost);
+            summaryTotal.textContent = formatRupiah(order.total);
+        }
 
-        // TODO 8: Create a function validateName() that:
-        // - Returns true if name is at least 3 characters
-        // - Calls showError or showSuccess accordingly
+        // TODO 5
+        productSelect.addEventListener("change", updateSummary);
+        quantityInput.addEventListener("change", updateSummary);
+        couponInput.addEventListener("change", updateSummary);
+        couponInput.addEventListener("input", updateSummary);
+        shippingSelect.addEventListener("change", updateSummary);
+        giftWrap.addEventListener("change", updateSummary);
+        insurance.addEventListener("change", updateSummary);
+        warranty.addEventListener("change", updateSummary);
 
-        // TODO 9: Create a function validateEmail() that:
-        // - Returns true if email contains "@" and "."
-        // - Calls showError or showSuccess accordingly
+        // TODO 6
+        function showError(inputEl, errorEl) {
+            inputEl.classList.add("input-error");
+            inputEl.classList.remove("input-success");
+            errorEl.style.display = "block";
+        }
 
-        // TODO 10: Create a function validateQuantity() that:
-        // - Returns true if quantity is between 1 and 99
+        // TODO 7
+        function showSuccess(inputEl, errorEl) {
+            inputEl.classList.remove("input-error");
+            inputEl.classList.add("input-success");
+            errorEl.style.display = "none";
+        }
 
-        // TODO 11: Create a function validateCoupon() that:
-        // - Returns true if coupon is empty OR if it's a valid coupon code
-        // - Calls showError or showSuccess accordingly
+        // TODO 8
+        function validateName() {
+            const nameError = document.getElementById("name-error");
+            if (nameInput.value.trim().length >= 3) {
+                showSuccess(nameInput, nameError);
+                return true;
+            }
+            showError(nameInput, nameError);
+            return false;
+        }
 
-        // TODO 12: Add real-time validation:
-        // - nameInput → 'input' event → validateName()
-        // - emailInput → 'input' event → validateEmail()
-        // - quantityInput → 'input' event → validateQuantity()
-        // - couponInput → 'input' event → validateCoupon()
+        // TODO 9
+        function validateEmail() {
+            const emailError = document.getElementById("email-error");
+            const email = emailInput.value.trim();
+            if (email.includes("@") && email.includes(".")) {
+                showSuccess(emailInput, emailError);
+                return true;
+            }
+            showError(emailInput, emailError);
+            return false;
+        }
 
-        // ═══════════════════════════════════════════════
-        // FORM SUBMISSION
-        // ═══════════════════════════════════════════════
+        // TODO 10
+        function validateQuantity() {
+            const quantityError = document.getElementById("quantity-error");
+            const qty = parseInt(quantityInput.value);
+            if (qty >= 1 && qty <= 99) {
+                showSuccess(quantityInput, quantityError);
+                return true;
+            }
+            showError(quantityInput, quantityError);
+            return false;
+        }
 
-        // TODO 13: Add a 'submit' event listener to the form that:
-        // - Prevents default form submission (event.preventDefault())
-        // - Runs ALL validations
-        // - If any validation fails, shows an alert "Please fix the errors above"
-        // - If all pass, shows a success message in #result-message:
-        //   "Order placed successfully! [Customer Name], your order for
-        //    [Quantity] x [Product Name] totals Rp [Total].
-        //    Thank you for shopping at TechShop!"
-        // - Also clear the form after successful submission
+        // TODO 11
+        function validateCoupon() {
+            const couponError = document.getElementById("coupon-error");
+            const code = couponInput.value.trim();
+            if (code === "" || coupons[code.toUpperCase()]) {
+                showSuccess(couponInput, couponError);
+                return true;
+            }
+            showError(couponInput, couponError);
+            return false;
+        }
+
+        // TODO 12
+        nameInput.addEventListener("input", validateName);
+        emailInput.addEventListener("input", validateEmail);
+        quantityInput.addEventListener("input", validateQuantity);
+        couponInput.addEventListener("input", validateCoupon);
+
+        // TODO 13
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const nameValid = validateName();
+            const emailValid = validateEmail();
+            const quantityValid = validateQuantity();
+            const couponValid = validateCoupon();
+
+            if (!productSelect.value) {
+                const productError = document.getElementById("product-error");
+                showError(productSelect, productError);
+            }
+
+            if (!nameValid || !emailValid || !quantityValid || !couponValid || !productSelect.value) {
+                alert("Please fix the errors above");
+                return;
+            }
+
+            const order = calculateOrder();
+            resultMessage.textContent =
+                "Order placed successfully! " + nameInput.value.trim() +
+                ", your order for " + order.quantity + " x " + order.productName +
+                " totals " + formatRupiah(order.total) +
+                ". Thank you for shopping at TechShop!";
+            resultMessage.className = "success";
+            resultMessage.style.display = "block";
+
+            form.reset();
+            updateSummary();
+        });
 
     </script>
 

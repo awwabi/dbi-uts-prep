@@ -33,7 +33,14 @@
     createButton();
     createPanel();
     bindGlobalEvents();
-    setTimeout(runChecks, 400);
+    setTimeout(function () {
+      runChecks();
+      if (sessionStorage.getItem('lc-open') === '1') {
+        sessionStorage.removeItem('lc-open');
+        isOpen = true;
+        document.getElementById('lc-panel').classList.add('open');
+      }
+    }, 400);
   }
 
   // ── Styles ──────────────────────────────────────────────────
@@ -283,7 +290,10 @@
     panel.addEventListener('click', function (e) { e.stopPropagation(); });
     document.body.appendChild(panel);
 
-    document.getElementById('lc-rerun-btn').addEventListener('click', runChecks);
+    document.getElementById('lc-rerun-btn').addEventListener('click', function () {
+      sessionStorage.setItem('lc-open', '1');
+      location.reload();
+    });
     document.getElementById('lc-close-btn').addEventListener('click', toggle);
   }
 
